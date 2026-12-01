@@ -1,9 +1,12 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import {
   BANK_CALCULATOR_PAGES,
   computeNetReturnPreview,
   getBankCalculatorPage,
   getTiersForBankPage
 } from '../../src/data/bankCalculatorPages'
+import { RouteName } from '../../src/constants/RouteName'
 import { normalizeCanonicalUrl } from '../../src/hooks/useSEO'
 
 describe('SEO & Programmatic Bank Pages', () => {
@@ -16,6 +19,31 @@ describe('SEO & Programmatic Bank Pages', () => {
     expect(normalizeCanonicalUrl('/kalkulator-deposito/bca/')).toBe(
       'https://investtcount.mattrmost.com/kalkulator-deposito/bca/'
     )
+  })
+
+  test('all RouteName constants use trailing slashes to avoid Cloudflare 308 redirects', () => {
+    for (const routePath of Object.values(RouteName)) {
+      expect(routePath.endsWith('/')).toBe(true)
+    }
+  })
+
+  test('all internal links inside MDX blog posts use trailing slashes', () => {
+    const blogDir = path.resolve(__dirname, '../../src/content/blog')
+    const files = fs.readdirSync(blogDir).filter((file) => file.endsWith('.mdx'))
+    expect(files.length).toBeGreaterThan(0)
+
+    const linkRegex = /\]\((\/[^)#?]+)\)/g
+    for (const file of files) {
+      const content = fs.readFileSync(path.join(blogDir, file), 'utf-8')
+      const matches = Array.from(content.matchAll(linkRegex), (m) => m[1])
+      for (const href of matches) {
+        expect({ file, href, endsWithSlash: href.endsWith('/') }).toEqual({
+          file,
+          href,
+          endsWithSlash: true
+        })
+      }
+    }
   })
 
   test('all 12 programmatic bank pages have valid metadata lengths and audited tiers', () => {

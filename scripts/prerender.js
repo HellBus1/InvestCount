@@ -420,6 +420,47 @@ async function prerender() {
     }
   }
 
+  console.log('  → Pre-rendering: /404.html')
+  const { html: notFoundHtml } = render('/404')
+  const notFoundTitle = escapeHtmlAttr('Halaman Tidak Ditemukan (404) | InvestCount')
+  const notFoundDesc = escapeHtmlAttr(
+    'Halaman yang Anda cari tidak tersedia di InvestCount. Gunakan kalkulator deposito atau baca panduan finansial terbaru.'
+  )
+  const notFoundPageHtml = template
+    .replace(
+      '<div id="root"></div>',
+      `<div id="root" data-ssg-not-found="true">${notFoundHtml}</div>`
+    )
+    .replace(/<title>[\s\S]*?<\/title>/i, `<title>${notFoundTitle}</title>`)
+    .replace(
+      /<meta\s+name=["']description["'][\s\S]*?\/>/i,
+      `<meta name="description" content="${notFoundDesc}" />`
+    )
+    .replace(
+      /<meta\s+name=["']robots["'][\s\S]*?\/>/i,
+      '<meta name="robots" content="noindex, follow" data-route-noindex="true" />'
+    )
+    .replace(/\s*<link\s+rel=["']canonical["'][\s\S]*?\/>/i, '')
+    .replace(/\s*<link\s+rel=["']alternate["']\s+hreflang=["']id-ID["'][\s\S]*?\/>/i, '')
+    .replace(/\s*<link\s+rel=["']alternate["']\s+hreflang=["']x-default["'][\s\S]*?\/>/i, '')
+    .replace(
+      /<meta\s+property=["']og:title["'][\s\S]*?\/>/i,
+      `<meta property="og:title" content="${notFoundTitle}" />`
+    )
+    .replace(
+      /<meta\s+name=["']twitter:title["'][\s\S]*?\/>/i,
+      `<meta name="twitter:title" content="${notFoundTitle}" />`
+    )
+    .replace(
+      /<meta\s+property=["']og:description["'][\s\S]*?\/>/i,
+      `<meta property="og:description" content="${notFoundDesc}" />`
+    )
+    .replace(
+      /<meta\s+name=["']twitter:description["'][\s\S]*?\/>/i,
+      `<meta name="twitter:description" content="${notFoundDesc}" />`
+    )
+  fs.writeFileSync(path.resolve(distPath, '404.html'), notFoundPageHtml, 'utf-8')
+
   console.log('📄 Generating sitemap.xml...')
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

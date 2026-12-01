@@ -16,11 +16,15 @@ const Navbar = () => {
     { to: RouteName.TRANSPARENCY, label: 'Sumber Data' }
   ]
 
+  const normalizePath = (p: string) => (p === '/' ? '/' : p.replace(/\/+$/, ''))
+
   const isActive = (path: string) => {
     if (path === RouteName.HOME) {
       return location.pathname === '/'
     }
-    return location.pathname.startsWith(path)
+    const current = normalizePath(location.pathname)
+    const target = normalizePath(path)
+    return current === target || current.startsWith(`${target}/`)
   }
 
   return (
