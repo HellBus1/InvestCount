@@ -26,7 +26,7 @@ async function bootstrap() {
     </React.StrictMode>
   )
 
-  if (rootElement.hasChildNodes()) {
+  if (rootElement.hasChildNodes() && rootElement.dataset.ssgNotFound !== 'true') {
     ReactDOM.hydrateRoot(rootElement, app)
   } else {
     ReactDOM.createRoot(rootElement).render(app)

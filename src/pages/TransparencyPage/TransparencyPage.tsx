@@ -7,15 +7,40 @@ import { LPS_RATES, formatPercentId } from '@/constants/lpsRates'
 
 const TransparencyPage = () => {
   useSEO({
-    title: 'Sumber Data & Metodologi Perhitungan Bunga Deposito | InvestCount',
+    title: 'Sumber Data & Formula Perhitungan Bunga Deposito | InvestCount',
     description:
-      'Penjelasan formula perhitungan bunga deposito, rujukan suku bunga resmi bank & BPR, regulasi PPh Final 20%, dan batas penjaminan simpanan LPS terbaru.',
-    canonicalUrl: '/sumber-data',
+      'Penjelasan formula perhitungan bunga deposito 30/365, rujukan RIPLAY resmi 35 bank & BPR, aturan PPh Final 20%, dan batas TBP LPS terbaru.',
+    canonicalUrl: '/sumber-data/',
     keywords: [
       'sumber data deposito',
       'metodologi investcount',
       'regulasi lps',
       'pajak deposito ojk'
+    ],
+    schema: [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Beranda',
+            item: 'https://investtcount.mattrmost.com/'
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Sumber Data',
+            item: 'https://investtcount.mattrmost.com/sumber-data/'
+          }
+        ]
+      },
+      {
+        '@type': 'WebPage',
+        name: 'Sumber Data & Metodologi Perhitungan Bunga Deposito',
+        url: 'https://investtcount.mattrmost.com/sumber-data/',
+        inLanguage: 'id-ID'
+      }
     ]
   })
 
