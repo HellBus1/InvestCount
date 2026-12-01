@@ -28,3 +28,10 @@ description: Core frontend design and architectural standards for InvestCount so
 ## 5. Copy & Text Density
 - Keep copy concise, human, and direct. Avoid repeating the same explanation across multiple sections.
 - Prioritize high breathing room, clean padding, and responsive touch targets.
+
+## 6. Technical SEO & Google Search Console (GSC) Compliance
+- **Trailing-Slash URL Contract**: Cloudflare Pages serves pre-rendered folder routes (`dist/<route>/index.html`) with trailing slashes and issues `HTTP 308` on non-slash requests. Every internal `<Link>`, Markdown link, `<link rel="canonical">`, `hreflang`, `og:url`, JSON-LD `@id`/`url`, and `sitemap.xml` `<loc>` MUST end with `/` (root stays `/`).
+- **SSR & Hydration SEO Parity**: Every page's client-side `useSEO()` call (title, description, canonical, and JSON-LD `@graph`) MUST match `scripts/prerender.js` 1:1. Never omit `schema` on an indexable page (it would remove `#dynamic-seo-schema` on hydration), and never strip `max-image-preview:large, max-snippet:-1` from `meta[name="robots"]`.
+- **No Soft-404s**: Unknown routes and invalid dynamic slugs must render `noIndex: true` (removing canonical/hreflang and setting `noindex, follow`), and `scripts/prerender.js` must emit `dist/404.html` (excluded from `sitemap.xml`) so Cloudflare Pages returns a real `HTTP 404`.
+- **Redirect Hygiene**: When removing or renaming a route, add explicit `301` rules (both `/old` and `/old/`) in `public/_redirects`, remove it from `sitemap.xml` and internal links, and do NOT click "Validate Fix" on expected redirects in GSC.
+- **Core Web Vitals (LCP/CLS/Hydration)**: Never apply `initial="hidden"` (`opacity: 0`) to above-the-fold hero content, always declare explicit image `width`/`height`, and keep `npm run build` + `npx jest` green with zero hydration errors.

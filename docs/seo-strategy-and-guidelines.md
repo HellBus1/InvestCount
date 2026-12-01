@@ -1,9 +1,10 @@
 # InvestCount — SEO, PageRank & Web Performance Strategy & Guidelines
 
-**Date:** November 25, 2026  
+**Date:** November 25, 2026 *(Updated: December 1, 2026)*  
 **Target Primary Keyword:** `kalkulator deposito`  
 **Live Domain:** `https://investtcount.mattrmost.com/`  
-**Shipped In:** `v1.8.0` (PR #47 / #48) & `v1.8.1` hotfix (PR #49 / #50)
+**Shipped In:** `v1.8.0` (PR #47 / #48), `v1.8.1` hotfix (PR #49 / #50), & `v1.8.2` GSC Compliance Hardening  
+**Reusable New-Project Blueprint (for AI):** [`docs/plan.md`](./plan.md)
 
 ---
 
@@ -171,9 +172,32 @@ Immediately after deploying `v1.8.0` to Cloudflare Pages, the site rendered blan
 3. **Zero-Error SSR Hydration:** Removed `window.location.origin` from `getImagePath`, enforced `minimumFractionDigits: 0, maximumFractionDigits: 0` in `getRupiahFormat` (matching Node and Chrome `Intl.NumberFormat('id-ID')`), wrapped `src/entry-server.tsx` in `<React.StrictMode>`, and passed trailing-slash paths during `scripts/prerender.js`.
    - **Verification:** Audited in Headless Chrome across 6 routes (`/`, `/kalkulator-deposito/bca/`, `/kalkulator-deposito/bpr/`, `/blog/deposito-aro-vs-non-aro/`, `/tentang/`, `/sumber-data/`) with **0 runtime exceptions and 0 React hydration errors**.
 
+### GSC Indexing Audit & Compliance Hardening (`v1.8.2`)
+Following the December 1, 2026 Google Search Console Coverage audits (*"Halaman dengan pengalihan"* — 14 URLs; *"Halaman alternatif dengan tag kanonis yang tepat"* — 1 URL), we eliminated all remaining internal redirect leaks, hydration SEO regressions, and soft-404s:
+1. **Zero Non-Trailing-Slash Internal Links:**
+   - Updated `src/constants/RouteName.ts` (`ABOUT: '/tentang/'`, `TRANSPARENCY: '/sumber-data/'`, `BLOG: '/blog/'`) and normalized trailing slashes in `Navbar.tsx`'s `isActive()` so every page's header, footer, and quick-nav link directly to `200 OK` canonical URLs instead of triggering Cloudflare Pages `HTTP 308` redirects.
+   - Updated hardcoded `/blog` links in `BlogPost.tsx` and `NotFoundPage.tsx`, plus all **21** internal cross-article links across `src/content/blog/*.mdx`.
+2. **SSR-to-Hydration SEO & Schema Parity:**
+   - Updated `useSEO.ts` with `noIndex?: boolean` and `DEFAULT_ROBOTS_CONTENT` (`index, follow, max-image-preview:large, max-snippet:-1`), and updated `MetaTagController.tsx` so hydration preserves full `robots` directives and respects `data-route-noindex="true"`.
+   - Synchronized client-side `useSEO()` `@graph` JSON-LD schemas (with `BreadcrumbList` and trailing-slash URLs) in `BlogPost.tsx`, `BlogPage.tsx`, `AboutPage.tsx`, `TransparencyPage.tsx`, and `BankCalculatorPage.tsx` to match `scripts/prerender.js` 1:1.
+3. **Genuine `HTTP 404` via Static `dist/404.html`:**
+   - Pre-rendered `dist/404.html` in `scripts/prerender.js` (`noindex, follow`, no canonical/hreflang, excluded from `sitemap.xml`, guarded with `data-ssg-not-found="true"` in `src/main.tsx`) so Cloudflare Pages returns `HTTP 404` on unknown paths instead of soft-404 `HTTP 200` homepage HTML.
+4. **Automated Regression Guards:**
+   - Extended `test/services/seoAndBankPages.test.ts` to enforce trailing slashes on all `RouteName` constants and all internal Markdown links in `src/content/blog/*.mdx`.
+   - Embedded mandatory GSC & SEO compliance rules in every folder's `SKILL.md` (`src/`, `constants/`, `components/`, and all page folders).
+
 ---
 
-## 6. Off-Page Authority & Backlink Playbook
+## 6. GSC Operations & Interpretation Rules
+
+- **Filter by Submitted Sitemap First:** Always evaluate indexation health in GSC under **Pages → All submitted pages (`sitemap.xml`)**, not *All known pages* (which includes historical non-slash and retired URLs).
+- **Do NOT Click "Validate Fix" on Expected Redirects:** *"Page with redirect"* (*Halaman dengan pengalihan*) for non-trailing-slash URLs (`308`) and retired slugs (`301` in `public/_redirects`) is **expected behavior**. Clicking Validate Fix tells Google those URLs should stop redirecting and will always fail.
+- **Do NOT Click "Validate Fix" on Expected Alternates:** *"Alternate page with proper canonical tag"* (*Halaman alternatif dengan tag kanonis yang tepat*) confirms Google respected your canonical and avoided duplicate indexing; once a `301` is recrawled, it naturally drains to `0`.
+- **Pre-Deploy Verification Gate:** Before deploying any release, run `npx jest --watchman=false && npm run lint && npm run build` and confirm `0` non-trailing-slash internal links, valid JSON-LD on all 22 routes, and valid `dist/404.html`.
+
+---
+
+## 7. Off-Page Authority & Backlink Playbook
 
 Technical and on-page SEO can lift `kalkulator deposito` from Pos 43 → Page 1–2 and push `kalkulator deposito bpr`, `krom bank`, and `aro vs non aro` into the **Top 3**. To consistently outrank `.co.id` banks (`BCA`, `BNI`, `BRI`) for the head term, pair the codebase with steady off-page authority:
 
@@ -189,15 +213,17 @@ Technical and on-page SEO can lift `kalkulator deposito` from Pos 43 → Page 1�
 
 ---
 
-## 7. Ongoing SEO & Post-Deploy Checklist
+## 8. Ongoing SEO & Post-Deploy Checklist
 
 - [ ] Re-submit `https://investtcount.mattrmost.com/sitemap.xml` in Google Search Console.
+- [ ] Filter GSC **Pages** by **All submitted pages** to verify all 22 canonical trailing-slash URLs are indexed cleanly.
 - [ ] Run **URL Inspection → Request Indexing** on:
   - `/`
   - `/blog/deposito-aro-vs-non-aro/`
   - `/kalkulator-deposito/bpr/`
   - `/kalkulator-deposito/krom-bank/`
   - `/kalkulator-deposito/bca/`
+- [ ] Verify live `https://investtcount.mattrmost.com/nonexistent-test` returns `HTTP 404` with `noindex, follow`.
 - [ ] Validate `/` and `/kalkulator-deposito/bca/` in **Google Rich Results Test** (confirm single `@graph` with zero errors) and **PageSpeed Insights**.
-- [ ] Before every future SSG release, run `npm run build` and verify the built `dist/` in a headless browser for `0` runtime errors and `0` React hydration warnings.
-- [ ] Re-audit bank rates & TBP LPS quarterly (next LPS evaluation period: after **31 Januari 2027**) and update `public/llms.txt`, `bankCalculatorPages.ts`, and `SEOContentSection.tsx` together.
+- [ ] Before every future SSG release, run `npm run build` and verify the built `dist/` for `0` non-trailing-slash internal links, `0` runtime errors, and `0` React hydration warnings.
+- [ ] Re-audit bank rates & TBP LPS quarterly (next LPS evaluation period: after **31 Januari 2027**) and update `src/constants/lpsRates.ts`, `public/llms.txt`, `bankCalculatorPages.ts`, and `SEOContentSection.tsx` together.
