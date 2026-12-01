@@ -10,11 +10,13 @@ export interface SEOProps {
   publishedDate?: string
   author?: string
   exactTitle?: boolean
+  noIndex?: boolean
   schema?: Record<string, unknown> | Array<Record<string, unknown>>
 }
 
 const DEFAULT_IMAGE = 'https://investtcount.mattrmost.com/og/og-image.jpg'
 const BASE_URL = 'https://investtcount.mattrmost.com'
+export const DEFAULT_ROBOTS_CONTENT = 'index, follow, max-image-preview:large, max-snippet:-1'
 
 export const normalizeCanonicalUrl = (rawPathOrUrl: string): string => {
   if (rawPathOrUrl.startsWith('http')) {
@@ -40,6 +42,7 @@ export const useSEO = ({
   publishedDate,
   author = 'Syubban Fakhriya',
   exactTitle = false,
+  noIndex = false,
   schema
 }: SEOProps) => {
   useEffect(() => {
@@ -65,6 +68,7 @@ export const useSEO = ({
         document.head.appendChild(element)
       }
       element.setAttribute('content', content)
+      return element
     }
 
     const setLinkTag = (selector: string, attrs: Record<string, string>) => {
@@ -76,28 +80,48 @@ export const useSEO = ({
       Object.entries(attrs).forEach(([k, v]) => element!.setAttribute(k, v))
     }
 
-    // 2. Standard Meta Tags
+    // 2. Standard Meta Tags & Robots
     setMetaTag("meta[name='description']", 'name', 'description', description)
     if (keywords.length > 0) {
       setMetaTag("meta[name='keywords']", 'name', 'keywords', keywords.join(', '))
     }
     setMetaTag("meta[name='author']", 'name', 'author', author)
 
+    const hasRefParam =
+      typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('ref')
+    const robotsEl = setMetaTag(
+      "meta[name='robots']",
+      'name',
+      'robots',
+      noIndex || hasRefParam ? 'noindex, follow' : DEFAULT_ROBOTS_CONTENT
+    )
+    if (noIndex) {
+      robotsEl.setAttribute('data-route-noindex', 'true')
+    } else {
+      robotsEl.removeAttribute('data-route-noindex')
+    }
+
     // 3. Canonical & Hreflang (trailing-slash normalized to match Cloudflare Pages)
     const currentUrl = normalizeCanonicalUrl(canonicalUrl || window.location.pathname)
     const resolvedImage = ogImage.startsWith('http') ? ogImage : `${BASE_URL}${ogImage}`
 
-    setLinkTag("link[rel='canonical']", { rel: 'canonical', href: currentUrl })
-    setLinkTag("link[rel='alternate'][hreflang='id-ID']", {
-      rel: 'alternate',
-      hreflang: 'id-ID',
-      href: currentUrl
-    })
-    setLinkTag("link[rel='alternate'][hreflang='x-default']", {
-      rel: 'alternate',
-      hreflang: 'x-default',
-      href: currentUrl
-    })
+    if (noIndex) {
+      document.querySelector("link[rel='canonical']")?.remove()
+      document.querySelector("link[rel='alternate'][hreflang='id-ID']")?.remove()
+      document.querySelector("link[rel='alternate'][hreflang='x-default']")?.remove()
+    } else {
+      setLinkTag("link[rel='canonical']", { rel: 'canonical', href: currentUrl })
+      setLinkTag("link[rel='alternate'][hreflang='id-ID']", {
+        rel: 'alternate',
+        hreflang: 'id-ID',
+        href: currentUrl
+      })
+      setLinkTag("link[rel='alternate'][hreflang='x-default']", {
+        rel: 'alternate',
+        hreflang: 'x-default',
+        href: currentUrl
+      })
+    }
 
     // 4. Open Graph & Twitter Cards
     setMetaTag("meta[property='og:title']", 'property', 'og:title', formattedTitle)
@@ -147,6 +171,7 @@ export const useSEO = ({
     publishedDate,
     author,
     exactTitle,
+    noIndex,
     schema
   ])
 }

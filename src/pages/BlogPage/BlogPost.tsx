@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { useParams, Link } from 'react-router-dom'
 import Footer from '@/components/Footer/Footer'
 import { containerVariants } from '@/constants/animations'
+import { RouteName } from '@/constants/RouteName'
 import Icon from '@/components/Icon/Icon'
 import { blogPosts, getBlogPost, BlogPostMeta } from '@/data/blogPosts'
 import { useSEO } from '@/hooks/useSEO'
@@ -26,44 +27,74 @@ const BlogPost = () => {
   const Content = module?.default
   const meta = module?.meta || registryMeta
   const coverImage = meta?.image || registryMeta?.image
+  const isFound = Boolean(meta && Content)
+  const canonicalPath = slug ? `/blog/${slug}/` : RouteName.BLOG
+  const fullCanonicalUrl = `https://investtcount.mattrmost.com${canonicalPath}`
 
   useSEO({
-    title: meta ? `${meta.title} | InvestCount` : 'Artikel Deposito | InvestCount',
+    title: meta ? meta.title : 'Artikel Tidak Ditemukan | InvestCount',
     description:
       meta?.description || 'Panduan edukasi seputar simpanan deposito dan perbankan di Indonesia.',
-    canonicalUrl: `/blog/${slug}`,
+    canonicalUrl: canonicalPath,
     ogImage: coverImage || '/og/og-image.jpg',
-    ogType: 'article',
+    ogType: isFound ? 'article' : 'website',
     keywords: meta?.keywords || ['kalkulator deposito', 'bunga deposito'],
     publishedDate: meta?.date,
-    schema: meta
-      ? {
-          '@context': 'https://schema.org',
-          '@type': 'BlogPosting',
-          headline: meta.title,
-          description: meta.description,
-          image: coverImage ? `https://investtcount.mattrmost.com${coverImage}` : undefined,
-          datePublished: meta.date,
-          dateModified: meta.date,
-          author: {
-            '@type': 'Person',
-            name: 'Syubban Fakhriya',
-            url: 'https://www.linkedin.com/in/syubban-fakhriya/'
-          },
-          publisher: {
-            '@type': 'Organization',
-            name: 'InvestCount',
-            logo: {
-              '@type': 'ImageObject',
-              url: 'https://investtcount.mattrmost.com/assets/web_icon.svg'
+    noIndex: !isFound,
+    schema:
+      meta && Content
+        ? [
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                {
+                  '@type': 'ListItem',
+                  position: 1,
+                  name: 'Beranda',
+                  item: 'https://investtcount.mattrmost.com/'
+                },
+                {
+                  '@type': 'ListItem',
+                  position: 2,
+                  name: 'Blog',
+                  item: 'https://investtcount.mattrmost.com/blog/'
+                },
+                {
+                  '@type': 'ListItem',
+                  position: 3,
+                  name: meta.title,
+                  item: fullCanonicalUrl
+                }
+              ]
+            },
+            {
+              '@type': 'BlogPosting',
+              headline: meta.title,
+              description: meta.description,
+              image: coverImage ? `https://investtcount.mattrmost.com${coverImage}` : undefined,
+              datePublished: meta.date,
+              dateModified: meta.date,
+              inLanguage: 'id-ID',
+              author: {
+                '@type': 'Person',
+                name: 'Syubban Fakhriya',
+                url: 'https://www.linkedin.com/in/syubban-fakhriya/'
+              },
+              publisher: {
+                '@type': 'Organization',
+                name: 'InvestCount',
+                logo: {
+                  '@type': 'ImageObject',
+                  url: 'https://investtcount.mattrmost.com/assets/web_icon.svg'
+                }
+              },
+              mainEntityOfPage: {
+                '@type': 'WebPage',
+                '@id': fullCanonicalUrl
+              }
             }
-          },
-          mainEntityOfPage: {
-            '@type': 'WebPage',
-            '@id': `https://investtcount.mattrmost.com/blog/${slug}`
-          }
-        }
-      : undefined
+          ]
+        : undefined
   })
 
   if (!meta || !Content) {
@@ -76,7 +107,7 @@ const BlogPost = () => {
               Maaf, tautan artikel yang Anda cari tidak tersedia.
             </p>
             <Link
-              to='/blog'
+              to={RouteName.BLOG}
               className='btn bg-brand-600 hover:bg-brand-700 text-white border-0 rounded-xl px-6'
             >
               Kembali ke Blog
@@ -102,11 +133,11 @@ const BlogPost = () => {
             aria-label='Breadcrumb'
             className='flex items-center gap-2 text-xs text-slate-500 mb-6'
           >
-            <Link to='/' className='hover:text-brand-600 transition-colors'>
+            <Link to={RouteName.HOME} className='hover:text-brand-600 transition-colors'>
               Beranda
             </Link>
             <span>/</span>
-            <Link to='/blog' className='hover:text-brand-600 transition-colors'>
+            <Link to={RouteName.BLOG} className='hover:text-brand-600 transition-colors'>
               Blog
             </Link>
             <span>/</span>

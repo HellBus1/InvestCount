@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
+import { DEFAULT_ROBOTS_CONTENT } from '@/hooks/useSEO'
 
 const MetaTagController = () => {
   const location = useLocation()
@@ -19,11 +20,8 @@ const MetaTagController = () => {
         meta.content = 'noindex, follow'
         document.head.appendChild(meta)
       }
-    } else {
-      // If ref param is not present, optionally reset or remove the tag
-      if (existingMeta) {
-        existingMeta.setAttribute('content', 'index, follow')
-      }
+    } else if (existingMeta && existingMeta.getAttribute('data-route-noindex') !== 'true') {
+      existingMeta.setAttribute('content', DEFAULT_ROBOTS_CONTENT)
     }
   }, [location])
 

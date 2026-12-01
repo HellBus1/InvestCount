@@ -12,10 +12,10 @@ const BlogPage = () => {
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({})
 
   useSEO({
-    title: 'Blog & Panduan Finansial Deposito Indonesia | InvestCount',
+    title: 'Blog & Panduan Deposito Bank Indonesia 2026 | InvestCount',
     description:
-      'Kumpulan panduan praktis menghitung bunga deposito bank, perbandingan suku bunga, regulasi pajak PPh 20%, dan batas penjaminan LPS.',
-    canonicalUrl: '/blog',
+      'Kumpulan panduan praktis menghitung bunga deposito bank, perbandingan suku bunga 2026, regulasi pajak PPh 20%, ARO vs Non-ARO, dan batas penjaminan LPS.',
+    canonicalUrl: '/blog/',
     keywords: [
       'blog deposito',
       'panduan deposito',
@@ -23,13 +23,33 @@ const BlogPage = () => {
       'simulasi deposito',
       'bunga deposito 2026'
     ],
-    schema: {
-      '@context': 'https://schema.org',
-      '@type': 'CollectionPage',
-      name: 'Blog Edukasi & Panduan Deposito InvestCount',
-      url: 'https://investtcount.mattrmost.com/blog',
-      description: 'Kumpulan artikel edukatif seputar deposito dan keuangan perbankan di Indonesia.'
-    }
+    schema: [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Beranda',
+            item: 'https://investtcount.mattrmost.com/'
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Blog & Panduan',
+            item: 'https://investtcount.mattrmost.com/blog/'
+          }
+        ]
+      },
+      {
+        '@type': 'CollectionPage',
+        name: 'Blog Edukasi & Panduan Deposito InvestCount',
+        url: 'https://investtcount.mattrmost.com/blog/',
+        inLanguage: 'id-ID',
+        description:
+          'Kumpulan artikel edukatif seputar deposito dan keuangan perbankan di Indonesia.'
+      }
+    ]
   })
 
   return (

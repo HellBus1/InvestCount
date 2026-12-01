@@ -1,9 +1,9 @@
 const NavbarRouteName = {
-  PROFILE: '/profile',
+  PROFILE: '/profile/',
   HOME: '/',
-  ABOUT: '/tentang',
-  TRANSPARENCY: '/sumber-data',
-  BLOG: '/blog'
+  ABOUT: '/tentang/',
+  TRANSPARENCY: '/sumber-data/',
+  BLOG: '/blog/'
 }
 
 const RouteName = {

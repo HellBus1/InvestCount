@@ -100,12 +100,13 @@ const BankCalculatorPage = () => {
     : '/kalkulator-deposito/'
 
   useSEO({
-    title: pageConfig?.title || 'Kalkulator Deposito Bank Indonesia | InvestCount',
+    title: pageConfig?.title || 'Halaman Bank Tidak Ditemukan | InvestCount',
     description:
       pageConfig?.metaDescription ||
       'Simulasi bunga deposito bersih setelah pajak 20% dan cek status penjaminan LPS terbaru.',
     canonicalUrl: canonicalPath,
     exactTitle: true,
+    noIndex: !pageConfig || !activeTier,
     keywords: pageConfig?.keywords || ['kalkulator deposito'],
     schema: pageConfig
       ? [
@@ -131,6 +132,7 @@ const BankCalculatorPage = () => {
             name: pageConfig.title,
             applicationCategory: 'FinanceApplication',
             operatingSystem: 'Web',
+            inLanguage: 'id-ID',
             url: `https://investtcount.mattrmost.com/kalkulator-deposito/${pageConfig.slug}/`,
             offers: {
               '@type': 'Offer',

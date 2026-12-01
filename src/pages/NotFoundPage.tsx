@@ -1,8 +1,18 @@
 import { Link } from 'react-router-dom'
 import Footer from '@/components/Footer/Footer'
 import Icon from '@/components/Icon/Icon'
+import { RouteName } from '@/constants/RouteName'
+import { useSEO } from '@/hooks/useSEO'
 
 const NotFoundPage = () => {
+  useSEO({
+    title: 'Halaman Tidak Ditemukan (404) | InvestCount',
+    description:
+      'Halaman yang Anda cari tidak tersedia di InvestCount. Gunakan kalkulator deposito atau baca panduan finansial terbaru.',
+    exactTitle: true,
+    noIndex: true
+  })
+
   return (
     <div className='w-full min-h-screen flex flex-col bg-slate-50'>
       <div className='flex-grow flex items-center justify-center p-6 my-16'>
@@ -22,13 +32,13 @@ const NotFoundPage = () => {
           </p>
           <div className='flex flex-col sm:flex-row items-center justify-center gap-3'>
             <Link
-              to='/'
+              to={RouteName.HOME}
               className='btn bg-brand-600 hover:bg-brand-700 text-white border-0 rounded-xl px-6 w-full sm:w-auto font-semibold text-sm'
             >
               Ke Kalkulator Deposito
             </Link>
             <Link
-              to='/blog'
+              to={RouteName.BLOG}
               className='btn bg-slate-100 hover:bg-slate-200 text-slate-800 border-0 rounded-xl px-6 w-full sm:w-auto font-semibold text-sm'
             >
               Lihat Panduan Blog
