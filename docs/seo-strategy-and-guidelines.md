@@ -3,7 +3,7 @@
 **Date:** November 25, 2026 *(Updated: December 1, 2026)*  
 **Target Primary Keyword:** `kalkulator deposito`  
 **Live Domain:** `https://investtcount.mattrmost.com/`  
-**Shipped In:** `v1.8.0` (PR #47 / #48), `v1.8.1` hotfix (PR #49 / #50), & `v1.8.2` GSC Compliance Hardening  
+**Shipped In:** `v1.8.0` (PR #47 / #48), `v1.8.1` hotfix (PR #49 / #50), `v1.8.2` (PR #51 / #52), & `v1.8.3` UX Onboarding & Interactive Guides  
 **Reusable New-Project Blueprint (for AI):** [`docs/plan.md`](./plan.md)
 
 ---
@@ -185,6 +185,11 @@ Following the December 1, 2026 Google Search Console Coverage audits (*"Halaman 
 4. **Automated Regression Guards:**
    - Extended `test/services/seoAndBankPages.test.ts` to enforce trailing slashes on all `RouteName` constants and all internal Markdown links in `src/content/blog/*.mdx`.
    - Embedded mandatory GSC & SEO compliance rules in every folder's `SKILL.md` (`src/`, `constants/`, `components/`, and all page folders).
+
+### UX Onboarding & Interactive Guides (`v1.8.3`)
+1. **Non-Blocking Hero Feature Navigator:** Added 3-step *"Mulai dari Mana?"* goal cards inside `Hero.tsx` (`initial={false}` so SSR paints at `opacity: 1` with zero interstitials blocking Googlebot or hurting LCP).
+2. **Lazy-Loaded `"Cara Pakai"` GIF Modals:** Added `<SectionGuideHeaderMeta>` step badges and native `<dialog>` modals (`<h2>` title so single `<h1>` per page is preserved) across `DepositSection`, `DepositRateComparisonSection`, and `BudgetPlannerSection`. Demo GIFs (`public/assets/guides/*.gif`) mount only when the modal opens (`0 KB` initial load impact).
+3. **Cross-Section Simulation Flow & Quick Chips:** Connected `DepositRateComparisonSection` rows (`Simulasikan`) directly to the Calculator via `HomePage.tsx` state, added 1-click nominal/tenor chips, and added live LPS threshold hints in `DepositRateResult.tsx`.
 
 ---
 

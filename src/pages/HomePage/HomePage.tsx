@@ -8,10 +8,12 @@ import TrustBadgesSection from '@/pages/HomePage/components/TrustBadgesSection/T
 import SEOContentSection from '@/pages/HomePage/components/SEOContentSection/SEOContentSection'
 import { homeFAQs } from '@/data/faqs'
 import { useSEO } from '@/hooks/useSEO'
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
+import { CalculatorPrefill } from '@/pages/HomePage/components/DepositSection/DepositCalculation/DepositCalculation'
 
 const HomePage = () => {
   const depositSectionRef = useRef<HTMLDivElement | null>(null)
+  const [calculatorPrefill, setCalculatorPrefill] = useState<CalculatorPrefill | null>(null)
 
   useSEO({
     title: 'Kalkulator Deposito 2026: Hitung Bunga Bersih & 35 Bank',
@@ -113,12 +115,27 @@ const HomePage = () => {
     })
   }
 
+  const handleSimulateFromComparison = (payload: {
+    interestRate: string
+    holdingMonths: string
+    amount?: string
+    sourceBank: string
+  }) => {
+    setCalculatorPrefill({
+      ...payload,
+      requestId: Date.now()
+    })
+    depositSectionRef.current?.scrollIntoView({
+      behavior: 'smooth'
+    })
+  }
+
   return (
     <>
       <Hero onScrollToDepositClick={handleScrollToDeposit} />
       <TrustBadgesSection />
-      <DepositSection depositSectionRef={depositSectionRef} />
-      <DepositRateComparisonSection />
+      <DepositSection depositSectionRef={depositSectionRef} calculatorPrefill={calculatorPrefill} />
+      <DepositRateComparisonSection onSimulateInCalculator={handleSimulateFromComparison} />
       <BudgetPlannerSection />
       <LPSSection />
       <SEOContentSection />

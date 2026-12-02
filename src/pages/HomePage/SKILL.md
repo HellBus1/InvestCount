@@ -22,7 +22,12 @@ description: Homepage layout, section conventions, and design patterns for Inves
 - Uses `recharts` responsive bar chart styled with `BRAND_COLOR` (`#059669`).
 - Filters default to sorting by highest interest rate (`rate`) for optimal user utility.
 
-## 5. SEO, Heading Hierarchy & GSC Compliance
+## 5. UX Onboarding & Section Guides (`v1.8.3`)
+- **Non-Blocking Hero Onboarding**: `Hero.tsx` renders the 3-step *"Baru pertama kali?"* goal cards (`Langkah 1` -> `Langkah 2` -> `Langkah 3`) with `initial={false}` so SSR paints at `opacity: 1` and Googlebot sees zero interstitial overlays.
+- **Section Step Badges & Lazy GIF Modals**: `DepositSection`, `DepositRateComparisonSection`, and `BudgetPlannerSection` render `<SectionGuideHeaderMeta sectionId="..." />` above `<h2>`. Modals use `<SectionGuideModal>` (`<h2>` title, native `<dialog>`, lazy-mounted GIF only when opened so initial LCP pays 0 KB).
+- **Cross-Section Simulation Handoff**: `HomePage.tsx` coordinates `calculatorPrefill` state so clicking `Simulasikan` inside `DepositRateComparisonSection` populates the Calculator and smoothly scrolls to `#kalkulator-deposito`.
+
+## 6. SEO, Heading Hierarchy & GSC Compliance
 - **Single `<h1>`, Strict Hierarchy**: Keep exactly one `<h1>` in `Hero.tsx`; use `<h2>` for major sections (each opening with a 40–60 word direct answer for Featured Snippets / AI Overviews) and `<h3>` for subtopics.
 - **LCP & SSR Paint**: `Hero.tsx` MUST use `initial={false}` so static HTML renders at `opacity: 1` immediately without waiting for JS hydration.
 - **Schema Parity**: `HomePage.tsx` `useSEO()` `@graph` (`WebSite`, `Organization`, `SoftwareApplication`, `HowTo`, `FAQPage`) MUST stay synchronized with `homeGraph` in `scripts/prerender.js`.
