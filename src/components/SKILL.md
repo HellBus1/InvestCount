@@ -32,7 +32,12 @@ description: Architecture and styling guidelines for shared components in Invest
 - MUST preserve `DEFAULT_ROBOTS_CONTENT` (`index, follow, max-image-preview:large, max-snippet:-1`) on normal indexable routes.
 - MUST respect `data-route-noindex="true"` set by `useSEO({ noIndex: true })` or static `dist/404.html` so 404/error routes are never accidentally flipped back to `index, follow`.
 
-## 6. InputField (`src/pages/HomePage/components/DepositSection/DepositCalculation/InputField.tsx`)
+## 6. SectionGuideModal (`src/components/SectionGuideModal/SectionGuideModal.tsx`)
+- Reusable native `<dialog>` onboarding guide modal (`closedby="any"` + Safari pointer fallback, `overscroll-behavior: contain` in `src/index.css`).
+- Uses `<h2>` for modal heading so the page preserves strictly one `<h1>` in `Hero.tsx`.
+- GIF assets in `public/assets/guides/*.gif` are only mounted when `isOpen === true` to avoid impacting initial page weight or LCP.
+
+## 7. InputField (`src/pages/HomePage/components/DepositSection/DepositCalculation/InputField.tsx`)
 - Standardized currency / number / text input.
 - Supports `prefix` (e.g. "Rp") and `suffix` (e.g. "%", "Bulan").
 - Error messages render below input with clean red text.

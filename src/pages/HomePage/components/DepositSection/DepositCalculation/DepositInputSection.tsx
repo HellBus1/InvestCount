@@ -5,6 +5,15 @@ import { motion } from 'framer-motion'
 import { formatNumberWithCommas, parseAmountInputFromCommas } from '@/services/inputServices'
 import { childVariants } from '@/constants/animations'
 
+const QUICK_NOMINALS = [
+  { label: 'Rp5 jt (0% PPh)', value: '5000000' },
+  { label: 'Rp10 jt', value: '10000000' },
+  { label: 'Rp100 jt', value: '100000000' },
+  { label: 'Rp500 jt', value: '500000000' }
+]
+
+const QUICK_TENORS = ['1', '3', '6', '12']
+
 interface DepositInputSectionProps {
   setInterest: (interest: number) => void
   taxRate: string
@@ -15,6 +24,7 @@ interface DepositInputSectionProps {
   setAmount: (amount: string) => void
   interestRate: string
   setInterestRate: (interestRate: string) => void
+  onResetExternal?: () => void
 }
 
 const DepositInputSection = (props: DepositInputSectionProps) => {
@@ -27,7 +37,8 @@ const DepositInputSection = (props: DepositInputSectionProps) => {
     amount,
     setAmount,
     interestRate,
-    setInterestRate
+    setInterestRate,
+    onResetExternal
   } = props
 
   const [errors, setErrors] = useState({
@@ -142,10 +153,78 @@ const DepositInputSection = (props: DepositInputSectionProps) => {
       taxRate: EMPTY_STRING,
       holdingMonths: EMPTY_STRING
     })
+    onResetExternal?.()
+  }
+
+  const applyQuickNominal = (rawNominal: string) => {
+    setAmount(formatNumberWithCommas(rawNominal))
+    setErrors((prev) => ({ ...prev, amount: EMPTY_STRING }))
+    if (!interestRate) {
+      setInterestRate('5.0')
+    }
+    if (!holdingMonths) {
+      setHoldingMonths('12')
+    }
+  }
+
+  const applyQuickTenor = (tenor: string) => {
+    setHoldingMonths(tenor)
+    setErrors((prev) => ({ ...prev, holdingMonths: EMPTY_STRING }))
+    if (!amount) {
+      setAmount(formatNumberWithCommas('100000000'))
+    }
+    if (!interestRate) {
+      setInterestRate('5.0')
+    }
   }
 
   return (
     <div className='space-y-4'>
+      {/* 1-Click Quick Nominal & Tenor Chips */}
+      <div className='p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2'>
+        <div className='flex flex-wrap items-center gap-1.5'>
+          <span className='text-[11px] font-semibold text-slate-600 mr-1'>Nominal cepat:</span>
+          {QUICK_NOMINALS.map((preset) => {
+            const isSelected = parseAmountInputFromCommas(amount) === preset.value
+            return (
+              <button
+                key={preset.value}
+                type='button'
+                onClick={() => applyQuickNominal(preset.value)}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${
+                  isSelected
+                    ? 'bg-brand-600 text-white border-brand-600'
+                    : 'bg-white text-slate-700 border-slate-200 hover:border-brand-300 hover:text-brand-700'
+                }`}
+              >
+                {preset.label}
+              </button>
+            )
+          })}
+        </div>
+
+        <div className='flex flex-wrap items-center gap-1.5'>
+          <span className='text-[11px] font-semibold text-slate-600 mr-1'>Tenor cepat:</span>
+          {QUICK_TENORS.map((tenor) => {
+            const isSelected = holdingMonths === tenor
+            return (
+              <button
+                key={tenor}
+                type='button'
+                onClick={() => applyQuickTenor(tenor)}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${
+                  isSelected
+                    ? 'bg-brand-600 text-white border-brand-600'
+                    : 'bg-white text-slate-700 border-slate-200 hover:border-brand-300 hover:text-brand-700'
+                }`}
+              >
+                {tenor} Bln
+              </button>
+            )
+          })}
+        </div>
+      </div>
+
       <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
         <motion.div variants={childVariants}>
           <InputField

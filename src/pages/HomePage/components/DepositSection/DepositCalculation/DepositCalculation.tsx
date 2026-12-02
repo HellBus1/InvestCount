@@ -1,12 +1,22 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import DepositInputSection from './DepositInputSection'
 import DepositRateResult from './DepositRateResult'
 import { DepositType } from '@/constants/DepositType'
 import NetWorthSimulationModal from '../NetWorthSimulationModal/NetWorthSimulationModal'
 import Icon from '@/components/Icon/Icon'
+import { formatNumberWithCommas, parseAmountInputFromCommas } from '@/services/inputServices'
+
+export interface CalculatorPrefill {
+  amount?: string
+  interestRate: string
+  holdingMonths: string
+  sourceBank: string
+  requestId: number
+}
 
 interface DepositCalculationProps {
   selectedOption: string
+  prefill?: CalculatorPrefill | null
 }
 
 const DepositCalculation = (props: DepositCalculationProps) => {
@@ -17,12 +27,30 @@ const DepositCalculation = (props: DepositCalculationProps) => {
   const [holdingMonths, setHoldingMonths] = useState(EMPTY_STRING)
   const [showModal, setShowModal] = useState(false)
   const [amount, setAmount] = useState(EMPTY_STRING)
-  const { selectedOption } = props
+  const [activePrefillNote, setActivePrefillNote] = useState<string | null>(null)
+  const { selectedOption, prefill } = props
+
+  useEffect(() => {
+    if (!prefill) return
+    if (prefill.amount) {
+      setAmount(formatNumberWithCommas(prefill.amount))
+    } else if (!amount) {
+      setAmount(formatNumberWithCommas('100000000'))
+    }
+    setInterestRate(prefill.interestRate)
+    setHoldingMonths(prefill.holdingMonths)
+    setActivePrefillNote(
+      `Menggunakan rate ${prefill.interestRate.replace('.', ',')}% p.a. dari ${prefill.sourceBank}`
+    )
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [prefill?.requestId])
 
   const getZeroFromEmptyNumberString = (numberString: string) => {
     const ZERO = 0
     return numberString.length <= ZERO ? ZERO : parseFloat(numberString)
   }
+
+  const parsedPrincipal = parseFloat(parseAmountInputFromCommas(amount)) || 0
 
   const isAroPlusEligible =
     interest > 0 &&
@@ -34,6 +62,23 @@ const DepositCalculation = (props: DepositCalculationProps) => {
 
   return (
     <div className='w-full rounded-2xl bg-white border border-slate-200/90 shadow-card p-6 md:p-8'>
+      {activePrefillNote && (
+        <div className='mb-5 px-3.5 py-2.5 rounded-xl bg-brand-50 border border-brand-200 flex items-center justify-between gap-2 text-xs font-semibold text-brand-800'>
+          <div className='flex items-center gap-2 min-w-0'>
+            <Icon name='sparkles' className='w-4 h-4 text-brand-600 flex-shrink-0' />
+            <span className='truncate'>{activePrefillNote}</span>
+          </div>
+          <button
+            type='button'
+            onClick={() => setActivePrefillNote(null)}
+            aria-label='Tutup info simulasi bank'
+            className='p-1 rounded-lg text-brand-700 hover:bg-brand-100 transition-colors flex-shrink-0'
+          >
+            <Icon name='close' className='w-3.5 h-3.5' />
+          </button>
+        </div>
+      )}
+
       <div className='grid grid-cols-1 lg:grid-cols-12 gap-8 items-start'>
         {/* Input Controls */}
         <div className='lg:col-span-7'>
@@ -47,6 +92,7 @@ const DepositCalculation = (props: DepositCalculationProps) => {
             setAmount={setAmount}
             interestRate={interestRate}
             setInterestRate={setInterestRate}
+            onResetExternal={() => setActivePrefillNote(null)}
           />
         </div>
 
@@ -56,6 +102,8 @@ const DepositCalculation = (props: DepositCalculationProps) => {
             interest={interest}
             month={getZeroFromEmptyNumberString(holdingMonths)}
             taxRate={taxRate}
+            interestRate={interestRate}
+            principalAmount={parsedPrincipal}
           />
 
           <button

@@ -11,6 +11,7 @@ import DepositDropdownSection from './DepositDropdownSection/DepositDropdownSect
 import RecommendationSection from './RecommendationSection/RecommendationSection'
 import { containerVariants, childVariants } from '@/constants/animations'
 import Icon from '@/components/Icon/Icon'
+import { SectionGuideHeaderMeta } from '@/components/SectionGuideModal/SectionGuideModal'
 
 const BudgetPlannerSection = () => {
   const {
@@ -93,6 +94,7 @@ const BudgetPlannerSection = () => {
       <div className='layout'>
         {/* Section Header */}
         <motion.div className='text-center max-w-2xl mx-auto mb-8' variants={childVariants}>
+          <SectionGuideHeaderMeta sectionId='budget-planner' />
           <h2 className='text-2xl sm:text-3xl md:text-4xl font-bold font-display text-slate-900 mb-3'>
             Rencana Anggaran Bulanan
           </h2>

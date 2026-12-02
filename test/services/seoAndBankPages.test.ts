@@ -7,6 +7,7 @@ import {
   getTiersForBankPage
 } from '../../src/data/bankCalculatorPages'
 import { RouteName } from '../../src/constants/RouteName'
+import { SECTION_GUIDES } from '../../src/data/sectionGuides'
 import { normalizeCanonicalUrl } from '../../src/hooks/useSEO'
 
 describe('SEO & Programmatic Bank Pages', () => {
@@ -69,5 +70,16 @@ describe('SEO & Programmatic Bank Pages', () => {
     const taxed = computeNetReturnPreview(100_000_000, 6, 1)
     expect(taxed.taxRatePercent).toBe(20)
     expect(taxed.net).toBeCloseTo(taxed.gross * 0.8, 2)
+  })
+
+  test('all 3 homepage section guides have existing GIF assets and >= 3 steps', () => {
+    const guides = Object.values(SECTION_GUIDES)
+    expect(guides).toHaveLength(3)
+
+    for (const guide of guides) {
+      expect(guide.steps.length).toBeGreaterThanOrEqual(3)
+      const assetPath = path.resolve(__dirname, '../../public', guide.gifPath.replace(/^\//, ''))
+      expect(fs.existsSync(assetPath)).toBe(true)
+    }
   })
 })
