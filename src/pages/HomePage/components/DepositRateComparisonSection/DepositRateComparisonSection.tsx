@@ -21,6 +21,7 @@ import {
 import { getImagePath, getProductName } from '@/services/inputServices'
 import { containerVariants, childVariants } from '@/constants/animations'
 import Icon from '@/components/Icon/Icon'
+import { SectionGuideHeaderMeta } from '@/components/SectionGuideModal/SectionGuideModal'
 import {
   BANK_CATEGORY_LABELS,
   BankCategory,
@@ -138,7 +139,18 @@ const processData = (
   return data
 }
 
-const DepositRateComparisonSection = () => {
+interface DepositRateComparisonSectionProps {
+  onSimulateInCalculator?: (payload: {
+    interestRate: string
+    holdingMonths: string
+    amount?: string
+    sourceBank: string
+  }) => void
+}
+
+const DepositRateComparisonSection = ({
+  onSimulateInCalculator
+}: DepositRateComparisonSectionProps) => {
   const [categoryFilter, setCategoryFilter] = useState<BankCategoryFilter>('all')
   const [searchQuery, setSearchQuery] = useState('')
   const [tenure, setTenure] = useState('1')
@@ -351,6 +363,7 @@ const DepositRateComparisonSection = () => {
       <div className='layout'>
         {/* Section Header */}
         <motion.div className='text-center max-w-2xl mx-auto mb-8' variants={childVariants}>
+          <SectionGuideHeaderMeta sectionId='comparison' />
           <h2 className='text-2xl sm:text-3xl md:text-4xl font-bold font-display text-slate-900 mb-3'>
             Perbandingan Bunga Deposito Bank
           </h2>
@@ -693,8 +706,8 @@ const DepositRateComparisonSection = () => {
                 </h3>
                 <p className='text-xs text-slate-500 mt-0.5'>
                   {isDetailOpen
-                    ? 'Klik ikon bank/BPR untuk membuka RIPLAY atau halaman produk resmi'
-                    : 'Buka untuk melihat rincian minimal penempatan, status LPS, dan tautan RIPLAY resmi'}
+                    ? 'Klik Simulasikan untuk menghitung di kalkulator atau klik ikon bank menuju RIPLAY resmi'
+                    : 'Buka untuk melihat minimal penempatan, status LPS, simulasi ke kalkulator, dan RIPLAY resmi'}
                 </p>
               </div>
               <span className='self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 flex-shrink-0 whitespace-nowrap'>
@@ -765,7 +778,7 @@ const DepositRateComparisonSection = () => {
                         </div>
                       </div>
 
-                      <div className='flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t border-slate-100 sm:border-t-0'>
+                      <div className='flex flex-wrap items-center justify-between sm:justify-end gap-2.5 sm:gap-3 pt-2 sm:pt-0 border-t border-slate-100 sm:border-t-0'>
                         {item.lps.isGuaranteed ? (
                           <span className='inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-semibold whitespace-nowrap'>
                             <Icon name='shield-check' className='w-3.5 h-3.5 flex-shrink-0' />
@@ -790,12 +803,35 @@ const DepositRateComparisonSection = () => {
                         )}
 
                         <div
-                          className={`font-mono text-sm sm:text-base font-bold tabular-nums min-w-[64px] text-right whitespace-nowrap ${
+                          className={`font-mono text-sm sm:text-base font-bold tabular-nums min-w-[60px] text-right whitespace-nowrap ${
                             item.lps.isGuaranteed ? 'text-brand-700' : 'text-rose-600'
                           }`}
                         >
                           {formatPercentId(item.interest)}%
                         </div>
+
+                        {onSimulateInCalculator && (
+                          <button
+                            type='button'
+                            onClick={() =>
+                              onSimulateInCalculator({
+                                interestRate: String(item.interest),
+                                holdingMonths: tenure,
+                                amount: String(
+                                  minBalance > 0
+                                    ? Math.max(minBalance, item.minBalance, 1_000_000)
+                                    : Math.max(item.minBalance, 10_000_000)
+                                ),
+                                sourceBank: item.displayName
+                              })
+                            }
+                            aria-label={`Simulasikan ${item.displayName} di kalkulator`}
+                            className='inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-brand-600 text-white text-xs font-semibold transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500'
+                          >
+                            <Icon name='calculator' className='w-3.5 h-3.5' />
+                            <span>Simulasikan</span>
+                          </button>
+                        )}
                       </div>
                     </div>
                   ))

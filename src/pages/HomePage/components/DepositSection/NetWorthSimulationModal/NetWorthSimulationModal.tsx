@@ -15,6 +15,8 @@ interface NetWorthSimulationModalProps {
 const NetWorthSimulationModal = (props: NetWorthSimulationModalProps) => {
   const { amount, interestRate, taxRate, holdingMonths, setShowModal } = props
   const dialogRef = useRef<HTMLDialogElement>(null)
+  const setShowModalRef = useRef(setShowModal)
+  setShowModalRef.current = setShowModal
   const titleId = useId()
   const yearsSelectId = useId()
 
@@ -32,7 +34,7 @@ const NetWorthSimulationModal = (props: NetWorthSimulationModalProps) => {
 
     const handleClose = () => {
       dialog.returnValue = ''
-      setShowModal(false)
+      setShowModalRef.current(false)
     }
 
     dialog.addEventListener('close', handleClose)
@@ -74,11 +76,8 @@ const NetWorthSimulationModal = (props: NetWorthSimulationModalProps) => {
         dialog.removeEventListener('pointerdown', handlePointerDown)
         dialog.removeEventListener('pointerup', handlePointerUp)
       }
-      if (dialog.open) {
-        dialog.close()
-      }
     }
-  }, [setShowModal])
+  }, [])
 
   const simulateCompoundGrowth = (
     principal: number,
