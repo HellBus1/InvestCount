@@ -12,16 +12,16 @@ export interface BlogPostMeta {
 export const blogPosts: BlogPostMeta[] = [
   {
     slug: 'cara-menghitung-bunga-deposito',
-    title: 'Cara Menghitung Bunga Deposito Bank (Rumus, Pajak 20% & Contoh Kasus)',
+    title: 'Cara Hitung Bunga Deposito Setelah Pajak 20% & Rumusnya',
     description:
-      'Panduan praktis menghitung bunga deposito bank di Indonesia setelah potongan PPh Final 20%, lengkap dengan rumus bulanan, harian, dan simulasi nominal.',
+      'Cara hitung bunga deposito setelah pajak PPh Final 20% lengkap dengan rumus bulanan/harian, contoh saldo bebas pajak ≤ Rp7,5 juta, dan tabel simulasi.',
     date: '2026-11-23',
     readTime: '6 menit',
     category: 'Dasar Deposito',
     image: '/assets/blog/cara-menghitung-bunga-deposito.webp',
     keywords: [
+      'hitung bunga deposito setelah pajak',
       'cara menghitung bunga deposito',
-      'hitung bunga deposito',
       'rumus bunga deposito',
       'perhitungan bunga deposito',
       'pajak deposito 20%'
@@ -80,9 +80,9 @@ export const blogPosts: BlogPostMeta[] = [
   },
   {
     slug: 'pajak-deposito-20-persen',
-    title: 'Pajak Bunga Deposito 20%: Aturan PPh Final, Pengecualian & Cara Hitungnya',
+    title: 'Pajak Bunga Deposito 20%: Aturan PPh Final & Lapor SPT',
     description:
-      'Aturan pajak bunga deposito berdasarkan PPh Pasal 4 ayat 2, batas simpanan bebas pajak Rp7,5 juta, contoh potongan, dan cara lapor di SPT.',
+      'Aturan pajak bunga deposito PPh Final 20% (Pasal 4 ayat 2), batas bebas pajak Rp7,5 juta, contoh potongan bersih, dan cara lapor deposito di SPT Tahunan.',
     date: '2026-11-23',
     readTime: '5 menit',
     category: 'Regulasi & Pajak',
