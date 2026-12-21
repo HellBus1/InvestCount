@@ -60,7 +60,7 @@ export const BANK_CALCULATOR_PAGES: BankCalculatorPageConfig[] = [
       'Di aplikasi blu by BCA Digital, tier Rp1 juta–Rp99 juta (3,50%–3,75% p.a.) masih dijamin LPS, sedangkan tier ≥ Rp100 juta (4,00%–4,75% p.a.) melampaui batas TBP LPS.',
       'Simpanan di atas Rp7,5 juta otomatis dipotong PPh Final 20% saat bunga cair ke rekening tahapan.'
     ],
-    relatedSlugs: ['mandiri', 'ocbc', 'bpr'],
+    relatedSlugs: ['mandiri', 'bri', 'bni', 'ocbc', 'cimb-niaga', 'bpr'],
     relatedBlogSlugs: [
       {
         slug: 'cara-menghitung-bunga-deposito',
@@ -115,7 +115,7 @@ export const BANK_CALCULATOR_PAGES: BankCalculatorPageConfig[] = [
       'Tenor 6 dan 12 bulan memberikan suku bunga tertinggi di Mandiri (2,50% p.a. bruto atau 2,00% p.a. bersih setelah PPh 20%).',
       'Seluruh produk deposito rupiah reguler Mandiri memenuhi batas TBP LPS Bank Umum 3,75% p.a.'
     ],
-    relatedSlugs: ['bri', 'bni', 'bca'],
+    relatedSlugs: ['bri', 'bni', 'bca', 'ocbc', 'danamon', 'bpr'],
     relatedBlogSlugs: [
       { slug: 'deposito-aro-vs-non-aro', label: 'Perbedaan Deposito ARO, Non-ARO, dan ARO+' },
       { slug: 'pajak-deposito-20-persen', label: 'Aturan Pajak Bunga Deposito 20% & Bebas Pajak' }
@@ -163,7 +163,7 @@ export const BANK_CALCULATOR_PAGES: BankCalculatorPageConfig[] = [
       'Pembukaan lewat aplikasi BRImo cukup dengan minimal saldo Rp5.000.000 tanpa perlu datang ke unit kerja.',
       'Untuk anak usaha digital grup BRI dengan bunga lebih tinggi (4,00%–5,00% p.a., Non-LPS), tersedia Bank Raya.'
     ],
-    relatedSlugs: ['mandiri', 'bni', 'bca'],
+    relatedSlugs: ['mandiri', 'bni', 'bca', 'ocbc', 'cimb-niaga', 'bpr'],
     relatedBlogSlugs: [
       { slug: 'cara-menghitung-bunga-deposito', label: 'Cara Menghitung Bunga Deposito Bank' },
       { slug: 'deposito-aro-vs-non-aro', label: 'Panduan Lengkap ARO vs Non-ARO' }
@@ -211,7 +211,7 @@ export const BANK_CALCULATOR_PAGES: BankCalculatorPageConfig[] = [
       'Wondr by BNI melayani penempatan mulai Rp5.000.000, sementara pembukaan reguler cabang mulai Rp10.000.000.',
       'Hibank (anak usaha digital BNI) menawarkan 5,75%–6,00% p.a., tetapi statusnya Non-LPS karena berada di atas batas 3,75% p.a.'
     ],
-    relatedSlugs: ['mandiri', 'bri', 'bca'],
+    relatedSlugs: ['mandiri', 'bri', 'bca', 'ocbc', 'danamon', 'bpr'],
     relatedBlogSlugs: [
       {
         slug: 'bunga-deposito-bank-indonesia-2026',
@@ -262,7 +262,7 @@ export const BANK_CALCULATOR_PAGES: BankCalculatorPageConfig[] = [
       'Seluruh tenor berada di atas TBP LPS Bank Umum 3,75% p.a. sehingga berstatus Tidak Dijamin LPS.',
       'Jika Anda menginginkan bunga 5,50%–6,25% p.a. yang tetap dijamin penuh oleh LPS, pertimbangkan deposito BPR berizin OJK.'
     ],
-    relatedSlugs: ['krom-bank', 'bank-jago', 'bpr'],
+    relatedSlugs: ['krom-bank', 'superbank', 'bank-jago', 'bca', 'ocbc', 'bpr'],
     relatedBlogSlugs: [
       { slug: 'deposito-bpr-vs-bank-umum', label: 'Alternatif BPR 6,25% yang Dijamin LPS' },
       {
@@ -313,7 +313,7 @@ export const BANK_CALCULATOR_PAGES: BankCalculatorPageConfig[] = [
       'Pada saldo Rp100 juta tenor 12 bulan (7,50% p.a.), bunga bersih mencapai sekitar Rp6.000.000 per tahun setelah pajak 20%.',
       'Statusnya Tidak Dijamin LPS karena melebihi batas TBP Bank Umum 3,75% p.a.; pastikan porsi dana sesuai profil risiko Anda.'
     ],
-    relatedSlugs: ['superbank', 'seabank', 'bpr'],
+    relatedSlugs: ['superbank', 'seabank', 'bank-jago', 'bpr', 'ocbc', 'bca'],
     relatedBlogSlugs: [
       {
         slug: 'bunga-deposito-bank-indonesia-2026',
@@ -363,7 +363,7 @@ export const BANK_CALCULATOR_PAGES: BankCalculatorPageConfig[] = [
       'Untuk penempatan di atas Rp1 Miliar, suku bunga turun ke tier 6,50% p.a. sesuai RIPLAY SuperBank.',
       'Tidak dijamin LPS karena melampaui batas TBP Bank Umum 3,75% p.a.'
     ],
-    relatedSlugs: ['krom-bank', 'seabank', 'bpr'],
+    relatedSlugs: ['krom-bank', 'seabank', 'bank-jago', 'bpr', 'ocbc', 'bca'],
     relatedBlogSlugs: [
       {
         slug: 'bunga-deposito-bank-indonesia-2026',
@@ -414,7 +414,7 @@ export const BANK_CALCULATOR_PAGES: BankCalculatorPageConfig[] = [
       'Mendukung pembuatan banyak Kantong Deposito terpisah untuk pos tujuan finansial berbeda.',
       'Seluruh tier berada di atas batas TBP LPS Bank Umum 3,75% p.a. sehingga tidak masuk penjaminan LPS.'
     ],
-    relatedSlugs: ['seabank', 'bca', 'bpr'],
+    relatedSlugs: ['seabank', 'krom-bank', 'superbank', 'bca', 'cimb-niaga', 'bpr'],
     relatedBlogSlugs: [
       { slug: 'deposito-aro-vs-non-aro', label: 'Cara Kerja Perpanjangan Otomatis ARO & ARO+' },
       { slug: 'cara-menghitung-bunga-deposito', label: 'Rumus Bunga Deposito & Pajak 20%' }
@@ -461,7 +461,7 @@ export const BANK_CALCULATOR_PAGES: BankCalculatorPageConfig[] = [
       'Begitu nominal mencapai Rp100 juta ke atas, rate melonjak ke 4,50%–5,00% p.a., namun otomatis keluar dari cakupan penjaminan LPS.',
       'Cocok bagi nasabah yang ingin mengoptimalkan batas atas TBP LPS Bank Umum.'
     ],
-    relatedSlugs: ['ocbc', 'danamon', 'bca'],
+    relatedSlugs: ['ocbc', 'danamon', 'bca', 'mandiri', 'bank-jago', 'bpr'],
     relatedBlogSlugs: [
       {
         slug: 'bunga-deposito-bank-indonesia-2026',
@@ -512,7 +512,7 @@ export const BANK_CALCULATOR_PAGES: BankCalculatorPageConfig[] = [
       'Tenor 6 dan 12 bulan menawarkan rate 4,00%–4,25% p.a., sedikit di atas batas TBP LPS Bank Umum.',
       'Minimal penempatan deposito online D-Bank PRO dimulai dari Rp10.000.000.'
     ],
-    relatedSlugs: ['cimb-niaga', 'ocbc', 'bca'],
+    relatedSlugs: ['cimb-niaga', 'ocbc', 'bca', 'mandiri', 'bri', 'bpr'],
     relatedBlogSlugs: [
       { slug: 'cara-menghitung-bunga-deposito', label: 'Cara Menghitung Bunga Deposito Bersih' },
       { slug: 'deposito-aro-vs-non-aro', label: 'Memilih Tenor Pendek ARO vs Tenor Panjang' }
@@ -560,7 +560,7 @@ export const BANK_CALCULATOR_PAGES: BankCalculatorPageConfig[] = [
       'Seluruh tenor (1, 3, 6, 12 bulan) aman di dalam koridor penjaminan LPS hingga Rp2 Miliar per nasabah.',
       'Minimal penempatan kompetitif mulai Rp8.000.000.'
     ],
-    relatedSlugs: ['cimb-niaga', 'bca', 'bpr'],
+    relatedSlugs: ['cimb-niaga', 'danamon', 'bca', 'mandiri', 'bni', 'bpr'],
     relatedBlogSlugs: [
       {
         slug: 'bunga-deposito-bank-indonesia-2026',
@@ -618,7 +618,7 @@ export const BANK_CALCULATOR_PAGES: BankCalculatorPageConfig[] = [
       'Pada bunga maksimum TBP BPR 6,25% p.a., imbal hasil bersih setelah PPh Final 20% mencapai 5,00% p.a. — dua kali lipat bunga bersih bank BUMN/BCA.',
       'Minimal penempatan mulai dari Rp1.000.000 (BPR Supra, BPR KS, BPR Hasamitra, Bank Eka) hingga Rp8.000.000 (BPR Lestari).'
     ],
-    relatedSlugs: ['seabank', 'krom-bank', 'ocbc'],
+    relatedSlugs: ['seabank', 'krom-bank', 'superbank', 'ocbc', 'cimb-niaga', 'bca'],
     relatedBlogSlugs: [
       {
         slug: 'deposito-bpr-vs-bank-umum',

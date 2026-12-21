@@ -78,6 +78,44 @@ describe('SEO & Programmatic Bank Pages', () => {
     }
   })
 
+  test('each bank spoke links to 5-6 unique valid alternative banks without self-links', () => {
+    const validSlugs = new Set(BANK_CALCULATOR_PAGES.map((page) => page.slug))
+
+    for (const page of BANK_CALCULATOR_PAGES) {
+      expect(page.relatedSlugs.length).toBeGreaterThanOrEqual(5)
+      expect(page.relatedSlugs.length).toBeLessThanOrEqual(6)
+      expect(page.relatedSlugs).not.toContain(page.slug)
+      expect(new Set(page.relatedSlugs).size).toBe(page.relatedSlugs.length)
+
+      for (const relSlug of page.relatedSlugs) {
+        expect(validSlugs.has(relSlug)).toBe(true)
+      }
+    }
+  })
+
+  test('every blog guide links to the homepage and live bank calculator spokes with no dead/redirect targets', () => {
+    const liveRoutes = new Set(getAllSeoRoutes().map((route) => route.path))
+    const blogDir = path.resolve(__dirname, '../../src/content/blog')
+    const linkRegex = /\]\((\/[^)#?]*)\)/g
+
+    for (const post of blogPosts) {
+      const content = fs.readFileSync(path.join(blogDir, `${post.slug}.mdx`), 'utf-8')
+      const hrefs = Array.from(content.matchAll(linkRegex), (m) => m[1])
+
+      expect(hrefs).toContain('/')
+      expect(hrefs.some((href) => href.startsWith('/kalkulator-deposito/'))).toBe(true)
+
+      for (const href of hrefs) {
+        expect(liveRoutes.has(href)).toBe(true)
+      }
+    }
+
+    const aroContent = fs.readFileSync(path.join(blogDir, 'deposito-aro-vs-non-aro.mdx'), 'utf-8')
+    const aroHrefs = Array.from(aroContent.matchAll(linkRegex), (m) => m[1])
+    expect(aroHrefs.filter((href) => href.startsWith('/kalkulator-deposito/')).length).toBeGreaterThanOrEqual(3)
+    expect(aroHrefs.filter((href) => href.startsWith('/blog/')).length).toBeGreaterThanOrEqual(2)
+  })
+
   test('computes 0% PPh Final up to Rp7.500.000 and 20% above', () => {
     const exempt = computeNetReturnPreview(5_000_000, 6, 1)
     expect(exempt.taxRatePercent).toBe(0)
