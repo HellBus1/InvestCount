@@ -64,8 +64,8 @@ describe('SEO & Programmatic Bank Pages', () => {
     }
   })
 
-  test('all 12 programmatic bank pages have valid metadata lengths and audited tiers', () => {
-    expect(BANK_CALCULATOR_PAGES).toHaveLength(12)
+  test('all 14 programmatic bank pages have valid metadata lengths and audited tiers', () => {
+    expect(BANK_CALCULATOR_PAGES).toHaveLength(14)
 
     for (const page of BANK_CALCULATOR_PAGES) {
       expect(page.title.length).toBeLessThanOrEqual(60)
@@ -153,7 +153,7 @@ describe('Shared SEO metadata and JSON-LD contract', () => {
     ]
 
     expect(routes.map((route) => route.path).sort()).toEqual(expectedPaths.sort())
-    expect(routes).toHaveLength(22)
+    expect(routes).toHaveLength(25)
 
     for (const route of routes) {
       expect(route.noIndex).toBe(false)
@@ -318,5 +318,14 @@ describe('Shared SEO metadata and JSON-LD contract', () => {
     )
     expect(aroMdx).toContain(`title: '${aroPost!.title}'`)
     expect(aroMdx).toContain(`'${aroPost!.description}'`)
+
+    const simulasiPost = blogPosts.find((post) => post.slug === 'simulasi-deposito-berjangka-2026')
+    expect(simulasiPost).toBeDefined()
+    const simulasiMdx = fs.readFileSync(
+      path.resolve(__dirname, '../../src/content/blog/simulasi-deposito-berjangka-2026.mdx'),
+      'utf-8'
+    )
+    expect(simulasiMdx).toContain(`title: '${simulasiPost!.title}'`)
+    expect(simulasiMdx).toContain(`'${simulasiPost!.description}'`)
   })
 })

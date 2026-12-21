@@ -109,6 +109,23 @@ export const blogPosts: BlogPostMeta[] = [
       'daya beli uang',
       'investasi lawan inflasi'
     ]
+  },
+  {
+    slug: 'simulasi-deposito-berjangka-2026',
+    title: 'Simulasi Deposito Berjangka 2026: Tabel Bersih & LPS',
+    description:
+      'Simulasi deposito berjangka 2026 untuk modal Rp10 juta–Rp100 juta setelah pajak 20%: bandingkan bank BUMN/BCA, BPR LPS 6,25%, dan bank digital 7,50%.',
+    date: '2026-12-21',
+    readTime: '6 menit',
+    category: 'Dasar Deposito',
+    image: '/assets/blog/cara-menghitung-bunga-deposito.webp',
+    keywords: [
+      'simulasi deposito berjangka',
+      'simulasi deposito berjangka 2026',
+      'simulasi bunga deposito',
+      'kalkulator deposito berjangka',
+      'tabel bunga deposito bersih'
+    ]
   }
 ]
 
