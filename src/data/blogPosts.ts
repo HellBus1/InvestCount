@@ -29,26 +29,26 @@ export const blogPosts: BlogPostMeta[] = [
   },
   {
     slug: 'bunga-deposito-bank-indonesia-2026',
-    title: 'Daftar Suku Bunga Deposito Bank Tertinggi 2026: Bank Umum vs Bank Digital',
+    title: 'Bunga Deposito Tertinggi 2026: Bank, BPR & LPS',
     description:
-      'Perbandingan suku bunga deposito bank konvensional, bank digital, dan BPR terbaru 2026 beserta batas Tingkat Bunga Penjaminan (TBP) LPS.',
+      'Daftar bunga deposito tertinggi 2026: bank digital hingga 7,50%, BPR dijamin LPS 6,25%, dan bank konvensional 3,75% lengkap minimal saldo & status LPS.',
     date: '2026-11-23',
     readTime: '7 menit',
     category: 'Perbandingan Bank',
     image: '/assets/blog/bunga-deposito-bank-indonesia-2026.webp',
     keywords: [
-      'bunga deposito',
-      'suku bunga deposito',
+      'bunga deposito tertinggi 2026',
       'bunga deposito tertinggi',
-      'bunga deposito bank',
+      'daftar suku bunga deposito bank',
+      'suku bunga deposito',
       'deposito online'
     ]
   },
   {
     slug: 'deposito-bpr-vs-bank-umum',
-    title: 'Deposito BPR vs Bank Umum: Bunga Lebih Tinggi, Apakah Tetap Aman?',
+    title: 'Deposito BPR vs Bank Umum: Bunga & Aman LPS?',
     description:
-      'Perbandingan bunga deposito BPR (dijamin LPS hingga 6,25% p.a.) vs bank umum (3,75% p.a.), lengkap dengan pengawasan OJK dan syarat 3T LPS.',
+      'Bandingkan deposito BPR (dijamin LPS hingga 6,25% p.a.) vs bank umum (3,75% p.a.) periode Okt 2026–Jan 2027, lengkap simulasi bersih, OJK, dan syarat 3T.',
     date: '2026-11-23',
     readTime: '6 menit',
     category: 'Perbandingan Bank',
@@ -96,9 +96,9 @@ export const blogPosts: BlogPostMeta[] = [
   },
   {
     slug: 'inflasi-dan-deposito',
-    title: 'Pengaruh Inflasi terhadap Bunga Deposito: Cara Hitung Return Riil',
+    title: 'Inflasi vs Bunga Deposito: Rumus Return Riil',
     description:
-      'Cara menghitung return riil deposito setelah pajak 20% dan inflasi tahunan, plus strategi menjaga daya beli dana simpanan Anda.',
+      'Cara hitung return riil deposito setelah pajak 20% dan inflasi, rumus break-even bunga kotor (3,75% saat inflasi 3%), serta strategi jaga daya beli.',
     date: '2026-11-23',
     readTime: '6 menit',
     category: 'Strategi Investasi',
