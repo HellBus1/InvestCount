@@ -244,3 +244,4 @@ Technical and on-page SEO can lift `kalkulator deposito` from Pos 43 â†’ Page 1â
 - [ ] Validate `/` and `/kalkulator-deposito/bca/` in **Google Rich Results Test** (confirm single `@graph` with zero errors) and **PageSpeed Insights**.
 - [ ] Before every future SSG release, run `npm run build` and verify the built `dist/` for `0` non-trailing-slash internal links, `0` runtime errors, and `0` React hydration warnings.
 - [ ] Re-audit bank rates & TBP LPS quarterly (next LPS evaluation period: after **31 Januari 2027**) and update `src/constants/lpsRates.ts`, `public/llms.txt`, `bankCalculatorPages.ts`, and `SEOContentSection.tsx` together.
+- [ ] Follow the 8-week weekly GSC, monthly PSI, and owned-channel authority cadence in [SEO Measurement Log & Authority Playbook](./seo-measurement-and-authority-playbook.md).
