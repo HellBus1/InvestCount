@@ -24,7 +24,7 @@ const SEOContentSection = () => {
         <div className='max-w-5xl mx-auto space-y-6'>
           <div className='max-w-3xl'>
             <h2 className='text-2xl sm:text-3xl md:text-4xl font-extrabold font-display text-slate-900 tracking-tight'>
-              Simulasi Cepat Bunga Deposito per Bulan (Rp1 Juta – Rp3 Miliar)
+              Simulasi Deposito Cepat per Bulan (Rp1 Juta – Rp3 Miliar)
             </h2>
             <p className='mt-3 text-slate-600 text-sm sm:text-base leading-relaxed'>
               Berdasarkan <strong>PP No. 131 Tahun 2000</strong>, simpanan deposito hingga{' '}
@@ -143,7 +143,7 @@ const SEOContentSection = () => {
         <div className='max-w-4xl mx-auto space-y-8'>
           <div className='text-center max-w-2xl mx-auto'>
             <h2 className='text-2xl sm:text-3xl md:text-4xl font-extrabold font-display text-slate-900 tracking-tight'>
-              Cara Menghitung Bunga Deposito Setelah Pajak 20%
+              Cara Kerja Kalkulator Bunga Deposito &amp; Potongan Pajak 20%
             </h2>
             <p className='mt-3 text-slate-600 text-sm sm:text-base leading-relaxed'>
               Bunga bersih deposito dihitung dengan mengalikan pokok simpanan, suku bunga tahunan,
@@ -294,8 +294,8 @@ const SEOContentSection = () => {
               Pertanyaan yang Sering Diajukan
             </h2>
             <p className='text-xs sm:text-sm text-slate-600 mt-2'>
-              Jawaban ringkas seputar simulasi nominal deposito, pajak 20%, dan batas penjaminan
-              LPS.
+              Jawaban ringkas seputar kalkulator deposito, simulasi bunga bersih setelah pajak 20%,
+              dan batas penjaminan LPS.
             </p>
           </div>
 
