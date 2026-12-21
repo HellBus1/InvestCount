@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from '@/components/Icon/Icon'
 import { homeFAQs } from '@/data/faqs'
@@ -18,12 +17,6 @@ const PAA_NOMINALS = [
 ]
 
 const SEOContentSection = () => {
-  const [openIndex, setOpenIndex] = useState<number | null>(0)
-
-  const toggleFAQ = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index)
-  }
-
   return (
     <section className='below-fold-section py-16 md:py-24 bg-white border-t border-slate-200/80'>
       <div className='layout space-y-20'>
@@ -307,48 +300,38 @@ const SEOContentSection = () => {
           </div>
 
           <div className='space-y-3'>
-            {homeFAQs.map((faq, index) => {
-              const isOpen = openIndex === index
-              return (
-                <div
-                  key={index}
-                  className='rounded-xl border border-slate-200 overflow-hidden bg-slate-50 transition-colors'
-                >
-                  <button
-                    type='button'
-                    className='w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-slate-900 hover:text-brand-600 transition-colors'
-                    onClick={() => toggleFAQ(index)}
-                    aria-expanded={isOpen}
+            {homeFAQs.map((faq, index) => (
+              <details
+                key={faq.question}
+                open={index === 0 || undefined}
+                className='group rounded-xl border border-slate-200 overflow-hidden bg-slate-50 transition-colors'
+              >
+                <summary className='w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-slate-900 hover:text-brand-600 transition-colors cursor-pointer list-none [&::-webkit-details-marker]:hidden'>
+                  <span>{faq.question}</span>
+                  <span
+                    aria-hidden='true'
+                    className='w-7 h-7 rounded-full bg-white border border-slate-200 flex items-center justify-center flex-shrink-0 text-slate-500 transition-transform duration-200 group-open:rotate-180 group-open:text-brand-600 group-open:border-brand-200'
                   >
-                    <span>{faq.question}</span>
-                    <span
-                      className={`w-7 h-7 rounded-full bg-white border border-slate-200 flex items-center justify-center flex-shrink-0 text-slate-500 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180 text-brand-600 border-brand-200' : ''
-                      }`}
-                    >
-                      <Icon name='chevron-down' className='w-4 h-4' />
-                    </span>
-                  </button>
+                    <Icon name='chevron-down' className='w-4 h-4' />
+                  </span>
+                </summary>
 
-                  {isOpen && (
-                    <div className='px-4 pb-5 sm:px-5 sm:pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3'>
-                      <p>{faq.answer}</p>
-                      {faq.link && (
-                        <div className='mt-2.5 pt-2 border-t border-slate-200/40'>
-                          <Link
-                            to={faq.link.url}
-                            className='inline-flex items-center gap-1 text-xs font-semibold text-brand-600 hover:text-brand-700'
-                          >
-                            <span>{faq.link.text}</span>
-                            <Icon name='arrow-right' className='w-3 h-3' />
-                          </Link>
-                        </div>
-                      )}
+                <div className='px-4 pb-5 sm:px-5 sm:pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3'>
+                  <p>{faq.answer}</p>
+                  {faq.link && (
+                    <div className='mt-2.5 pt-2 border-t border-slate-200/40'>
+                      <Link
+                        to={faq.link.url}
+                        className='inline-flex items-center gap-1 text-xs font-semibold text-brand-600 hover:text-brand-700'
+                      >
+                        <span>{faq.link.text}</span>
+                        <Icon name='arrow-right' className='w-3 h-3' />
+                      </Link>
                     </div>
                   )}
                 </div>
-              )
-            })}
+              </details>
+            ))}
           </div>
         </div>
       </div>

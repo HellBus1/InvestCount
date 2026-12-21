@@ -10,8 +10,39 @@ const DEFAULT_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1'
 
 interface FixtureDist {
   dir: string
+  bankDataPath: string
   cleanup: () => void
 }
+
+const SAMPLE_FAQS = [
+  {
+    question: 'Bagaimana cara menghitung bunga deposito?',
+    answer: 'Bunga bersih deposito adalah bunga kotor dikurangi PPh Final 20%.'
+  },
+  {
+    question: 'Apakah deposito dijamin LPS?',
+    answer: 'Dijamin LPS hingga Rp2 miliar jika bunga tidak melebihi batas TBP.'
+  }
+]
+
+const SAMPLE_BANK_TIERS = [
+  {
+    bankName: 'SuperBank by Bank Superbank',
+    category: 'digital',
+    logoUrl: '/assets/banks/superbank.svg',
+    website: 'https://www.superbank.id/produk-layanan/tabungan/deposito',
+    minBalance: 500000,
+    rates: { '1': 7.5, '3': 7.5, '6': 7.5, '12': 7.5 }
+  },
+  {
+    bankName: 'Deposito BCA by Bank BCA',
+    category: 'konvensional',
+    logoUrl: '/assets/banks/bca.svg',
+    website: 'https://www.bca.co.id',
+    minBalance: 8000000,
+    rates: { '1': 2, '3': 2.25, '6': 2.5, '12': 2.75 }
+  }
+]
 
 const writePage = (filePath: string, head: string, body = ''): void => {
   fs.mkdirSync(path.dirname(filePath), { recursive: true })
@@ -54,15 +85,60 @@ const validHead = ({
 
 const createFixture = (): FixtureDist => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'investcount-audit-'))
+  const bankDataPath = path.join(dir, 'bankDepositos.fixture.json')
+  fs.writeFileSync(bankDataPath, JSON.stringify(SAMPLE_BANK_TIERS, null, 2))
+
+  const homeFaqHtml = SAMPLE_FAQS.map(
+    (faq) => `<details open><summary>${faq.question}</summary><p>${faq.answer}</p></details>`
+  ).join('\n')
+
+  const homeRateTableHtml = `<details open>
+    <summary>Tabel Suku Bunga</summary>
+    <table data-audited-rate-table="true">
+      <tbody>
+        <tr data-audited-tier-row="true" data-bank-name="SuperBank by Bank Superbank" data-min-balance="500000">
+          <td>SuperBank (Bank Superbank)</td>
+          <td>Rp 500.000</td>
+          <td>7,50%</td>
+          <td>7,50%</td>
+          <td>7,50%</td>
+          <td>7,50%</td>
+          <td>Tidak Dijamin LPS</td>
+        </tr>
+        <tr data-audited-tier-row="true" data-bank-name="Deposito BCA by Bank BCA" data-min-balance="8000000">
+          <td>Deposito BCA (Bank BCA)</td>
+          <td>Rp 8.000.000</td>
+          <td>2%</td>
+          <td>2,25%</td>
+          <td>2,50%</td>
+          <td>2,75%</td>
+          <td>Dijamin LPS</td>
+        </tr>
+      </tbody>
+    </table>
+  </details>`
 
   writePage(
     path.join(dir, 'index.html'),
     validHead({
       title: 'Kalkulator Deposito InvestCount',
       description: 'Hitung bunga deposito bersih setelah pajak 20%.',
-      canonical: `${BASE_URL}/`
+      canonical: `${BASE_URL}/`,
+      schema: [
+        { '@type': 'WebPage', name: 'Kalkulator Deposito InvestCount', url: `${BASE_URL}/` },
+        {
+          '@type': 'FAQPage',
+          mainEntity: SAMPLE_FAQS.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: { '@type': 'Answer', text: faq.answer }
+          }))
+        }
+      ]
     }),
-    '<a href="/tentang/">Tentang</a> <a href="/blog/contoh/">Contoh</a> <a href="/assets/app.js">JS</a>'
+    `<a href="/tentang/">Tentang</a> <a href="/blog/contoh/">Contoh</a> <a href="/assets/app.js">JS</a>
+    ${homeRateTableHtml}
+    ${homeFaqHtml}`
   )
 
   writePage(
@@ -116,14 +192,18 @@ const createFixture = (): FixtureDist => {
 
   return {
     dir,
+    bankDataPath,
     cleanup: () => fs.rmSync(dir, { recursive: true, force: true })
   }
 }
 
-const runAudit = (distDir: string, budgetsPath?: string) => {
+const runAudit = (distDir: string, budgetsPath?: string, bankDataPath?: string) => {
   const args = [AUDIT_SCRIPT, '--dist', distDir]
   if (budgetsPath) {
     args.push('--budgets', budgetsPath)
+  }
+  if (bankDataPath) {
+    args.push('--bank-data', bankDataPath)
   }
   return spawnSync(process.execPath, args, {
     cwd: REPO_ROOT,
@@ -143,7 +223,7 @@ afterEach(() => {
 
 describe('static-output SEO audit', () => {
   test('passes valid static output and reports baseline asset sizes', () => {
-    const result = runAudit(fixture.dir)
+    const result = runAudit(fixture.dir, undefined, fixture.bankDataPath)
 
     expect(result.status).toBe(0)
     expect(result.stdout).toContain('SEO audit passed: 3 indexable pages, 1 404 page')
@@ -323,9 +403,39 @@ describe('static-output SEO audit failures', () => {
     )
     writeFile(homePath, home)
 
-    const result = runAudit(fixture.dir)
+    const result = runAudit(fixture.dir, undefined, fixture.bankDataPath)
 
     expect(result.status).toBe(0)
+  })
+
+  test('fails when a homepage FAQ answer is missing from the raw HTML body', () => {
+    const homePath = path.join(fixture.dir, 'index.html')
+    const home = readFile(homePath).replace(
+      `<p>${SAMPLE_FAQS[1].answer}</p>`,
+      ''
+    )
+    writeFile(homePath, home)
+
+    const result = runAudit(fixture.dir, undefined, fixture.bankDataPath)
+
+    expect(result.status).toBe(1)
+    expect(combinedOutput(result)).toContain('FAQ #2 answer is missing from raw HTML body')
+  })
+
+  test('fails when an audited rate table row is missing from the raw homepage HTML', () => {
+    const homePath = path.join(fixture.dir, 'index.html')
+    const home = readFile(homePath).replace(
+      /<tr data-audited-tier-row="true" data-bank-name="Deposito BCA by Bank BCA"[\s\S]*?<\/tr>/,
+      ''
+    )
+    writeFile(homePath, home)
+
+    const result = runAudit(fixture.dir, undefined, fixture.bankDataPath)
+
+    expect(result.status).toBe(1)
+    const output = combinedOutput(result)
+    expect(output).toContain('audited rate table row count (1) must equal dataset tier count (2)')
+    expect(output).toContain('missing audited rate table row for "Deposito BCA by Bank BCA"')
   })
 
   test('fails when explicit asset budgets are exceeded', () => {
@@ -338,7 +448,7 @@ describe('static-output SEO audit failures', () => {
       })
     )
 
-    const result = runAudit(fixture.dir, budgetsPath)
+    const result = runAudit(fixture.dir, budgetsPath, fixture.bankDataPath)
 
     expect(result.status).toBe(1)
     const output = combinedOutput(result)

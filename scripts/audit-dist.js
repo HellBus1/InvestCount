@@ -8,6 +8,7 @@ const rootDir = path.resolve(__dirname, '..')
 const BASE_URL = 'https://investtcount.mattrmost.com'
 const BASE_ORIGIN = new URL(BASE_URL).origin
 const DEFAULT_BUDGETS_PATH = path.join(rootDir, 'scripts/seo-audit-budgets.json')
+const DEFAULT_BANK_DATA_PATH = path.join(rootDir, 'src/data/bankDepositos.json')
 
 const JS_EXTENSIONS = new Set(['.js', '.mjs'])
 const CSS_EXTENSIONS = new Set(['.css'])
@@ -41,6 +42,7 @@ const ASSET_EXTENSIONS = new Set([
 const parseArgs = (argv) => {
   let distDir = 'dist'
   let budgetsPath = null
+  let bankDataPath = null
   let showHelp = false
 
   for (let i = 0; i < argv.length; i += 1) {
@@ -50,6 +52,9 @@ const parseArgs = (argv) => {
       i += 1
     } else if (arg === '--budgets') {
       budgetsPath = argv[i + 1] || null
+      i += 1
+    } else if (arg === '--bank-data') {
+      bankDataPath = argv[i + 1] || null
       i += 1
     } else if (arg === '--help' || arg === '-h') {
       showHelp = true
@@ -61,18 +66,197 @@ const parseArgs = (argv) => {
   return {
     distDir: path.resolve(process.cwd(), distDir),
     budgetsPath: budgetsPath ? path.resolve(process.cwd(), budgetsPath) : null,
+    bankDataPath: bankDataPath ? path.resolve(process.cwd(), bankDataPath) : DEFAULT_BANK_DATA_PATH,
     showHelp
   }
 }
 
 const decodeHtmlEntities = (value) =>
   String(value)
+    .replace(/&nbsp;/g, ' ')
     .replace(/&amp;/g, '&')
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'")
     .replace(/&apos;/g, "'")
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
+    .replace(/&#x27;/gi, "'")
+    .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
+
+const normalizeText = (value) =>
+  decodeHtmlEntities(value)
+    .replace(/\u00a0/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+
+const extractVisibleBodyHtml = (html) => {
+  const bodyMatch = html.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i)
+  const rawBody = bodyMatch ? bodyMatch[1] : html
+  return rawBody
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
+}
+
+const stripHtmlTags = (html) =>
+  normalizeText(html.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' '))
+
+const formatPercentId = (value) =>
+  value.toLocaleString('id-ID', {
+    minimumFractionDigits: value % 1 === 0 ? 0 : 2,
+    maximumFractionDigits: 2
+  })
+
+const formatRupiahId = (amount) =>
+  normalizeText(
+    new Intl.NumberFormat('id-ID', {
+      style: 'currency',
+      currency: 'IDR',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0
+    }).format(amount)
+  )
+
+const getProductName = (bankNameAndProduct) => {
+  const parts = bankNameAndProduct.split('by')
+  const bank = parts[0].trim()
+  const productName = parts[parts.length - 1].trim()
+  return { bank, productName }
+}
+
+const findFaqSchemaEntities = (scripts) => {
+  const entities = []
+  for (const content of scripts) {
+    try {
+      const parsed = JSON.parse(content)
+      const nodes = Array.isArray(parsed)
+        ? parsed
+        : Array.isArray(parsed?.['@graph'])
+          ? parsed['@graph']
+          : [parsed]
+      for (const node of nodes) {
+        if (node && node['@type'] === 'FAQPage' && Array.isArray(node.mainEntity)) {
+          entities.push(...node.mainEntity)
+        }
+      }
+    } catch {
+      // JSON-LD syntax errors are already reported by validateJsonLd
+    }
+  }
+  return entities
+}
+
+const checkHomepageCrawlableContent = ({ distDir, bankDataPath, fail }) => {
+  const homeFile = path.join(distDir, 'index.html')
+  if (!fs.existsSync(homeFile)) return
+
+  const html = fs.readFileSync(homeFile, 'utf-8')
+  const bodyHtml = extractVisibleBodyHtml(html)
+  const bodyText = stripHtmlTags(bodyHtml)
+
+  // 1. Verify every FAQ question & answer from FAQPage JSON-LD is present in raw HTML body
+  const faqEntities = findFaqSchemaEntities(extractJsonLdScripts(html))
+  if (faqEntities.length === 0) {
+    fail('index.html: missing FAQPage JSON-LD mainEntity entries.')
+  } else {
+    faqEntities.forEach((entry, index) => {
+      const question = normalizeText(entry?.name || '')
+      const answer = normalizeText(entry?.acceptedAnswer?.text || '')
+      if (!question || !bodyText.includes(question)) {
+        fail(`index.html: FAQ #${index + 1} question is missing from raw HTML body.`)
+      }
+      if (!answer || !bodyText.includes(answer)) {
+        fail(`index.html: FAQ #${index + 1} answer is missing from raw HTML body.`)
+      }
+    })
+  }
+
+  // 2. Verify semantic audited rate table contains every tier from bankDepositos.json
+  if (!bankDataPath || !fs.existsSync(bankDataPath)) {
+    fail(`Bank dataset not found for homepage rate audit: ${bankDataPath}`)
+    return
+  }
+
+  let auditedTiers
+  try {
+    auditedTiers = JSON.parse(fs.readFileSync(bankDataPath, 'utf-8'))
+  } catch (error) {
+    fail(
+      `Invalid bank dataset JSON (${bankDataPath}): ${error instanceof Error ? error.message : String(error)}`
+    )
+    return
+  }
+
+  if (!Array.isArray(auditedTiers) || auditedTiers.length === 0) {
+    fail(`Bank dataset must be a non-empty array: ${bankDataPath}`)
+    return
+  }
+
+  const tableMatch = bodyHtml.match(
+    /<table\b[^>]*data-audited-rate-table=["']true["'][^>]*>([\s\S]*?)<\/table>/i
+  )
+  if (!tableMatch) {
+    fail('index.html: missing semantic audited rate table (<table data-audited-rate-table="true">).')
+    return
+  }
+
+  const tableHtml = tableMatch[1]
+  const rowMap = new Map()
+  const rowRegex = /<tr\b([^>]*)>([\s\S]*?)<\/tr>/gi
+  let rowMatch = rowRegex.exec(tableHtml)
+  while (rowMatch) {
+    const attrs = parseAttributes(`<tr ${rowMatch[1]}>`)
+    if (attrs['data-audited-tier-row'] === 'true') {
+      const key = `${attrs['data-bank-name'] || ''}::${attrs['data-min-balance'] || ''}`
+      rowMap.set(key, stripHtmlTags(rowMatch[2]))
+    }
+    rowMatch = rowRegex.exec(tableHtml)
+  }
+
+  if (rowMap.size !== auditedTiers.length) {
+    fail(
+      `index.html: audited rate table row count (${rowMap.size}) must equal dataset tier count (${auditedTiers.length}).`
+    )
+  }
+
+  for (const tier of auditedTiers) {
+    const key = `${tier.bankName}::${tier.minBalance}`
+    const rowText = rowMap.get(key)
+    if (!rowText) {
+      fail(
+        `index.html: missing audited rate table row for "${tier.bankName}" (minBalance: ${tier.minBalance}).`
+      )
+      continue
+    }
+
+    const { bank, productName } = getProductName(tier.bankName)
+    const expectedName = bank === productName ? bank : `${bank} (${productName})`
+    if (!rowText.includes(normalizeText(expectedName))) {
+      fail(`index.html: rate row for "${tier.bankName}" is missing product identity "${expectedName}".`)
+    }
+
+    const expectedMin = formatRupiahId(tier.minBalance)
+    if (!rowText.includes(expectedMin)) {
+      fail(`index.html: rate row for "${tier.bankName}" is missing minimum placement "${expectedMin}".`)
+    }
+
+    for (const tenor of ['1', '3', '6', '12']) {
+      const rateStr = `${formatPercentId(tier.rates[tenor])}%`
+      if (!rowText.includes(rateStr)) {
+        fail(
+          `index.html: rate row for "${tier.bankName}" (minBalance: ${tier.minBalance}) is missing ${tenor}-month rate "${rateStr}".`
+        )
+      }
+    }
+
+    if (
+      !rowText.includes('Dijamin LPS') &&
+      !rowText.includes('Sebagian Tenor LPS') &&
+      !rowText.includes('Tidak Dijamin LPS')
+    ) {
+      fail(`index.html: rate row for "${tier.bankName}" is missing LPS status.`)
+    }
+  }
+}
 
 const parseAttributes = (tag) => {
   const attrs = {}
@@ -528,11 +712,11 @@ const reportAssetBaseline = ({ jsAssets, cssAssets, imageAssets, totals }) => {
 }
 
 const audit = () => {
-  const { distDir, budgetsPath, showHelp } = parseArgs(process.argv.slice(2))
+  const { distDir, budgetsPath, bankDataPath, showHelp } = parseArgs(process.argv.slice(2))
   if (showHelp) {
     console.log(
-      'Usage: node scripts/audit-dist.js [--dist <dir>] [--budgets <json-file>]\n' +
-        'Audits generated static HTML, sitemap, internal links, and asset sizes.'
+      'Usage: node scripts/audit-dist.js [--dist <dir>] [--budgets <json-file>] [--bank-data <json-file>]\n' +
+        'Audits generated static HTML, sitemap, internal links, homepage crawlable data, and asset sizes.'
     )
     return 0
   }
@@ -580,6 +764,7 @@ const audit = () => {
 
   checkSitemap({ distDir, indexableFiles, indexableCanonicals, fail })
   checkInternalLinks({ distDir, htmlFiles, retiredPaths, fail })
+  checkHomepageCrawlableContent({ distDir, bankDataPath, fail })
 
   const assetFiles = collectAssets(distDir, allFiles)
   const jsAssets = assetFiles.filter((asset) => asset.category === 'js')
