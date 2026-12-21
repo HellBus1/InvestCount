@@ -117,9 +117,10 @@ export const BANK_CALCULATOR_PAGES: BankCalculatorPageConfig[] = [
     defaultPrincipal: '50,000,000',
     defaultTenor: '6',
     highlights: [
-      'Pembukaan via aplikasi Livin’ by Mandiri dapat dimulai dari Rp1.000.000, jauh lebih terjangkau dibanding minimal Rp10.000.000 di kantor cabang.',
+      'Pembukaan via aplikasi Livin’ by Mandiri dapat dimulai dari Rp1.000.000, jauh lebih terjangkau dibanding minimal Rp10.000.000 di kantor cabang (audit RIPLAY 23 November 2026).',
       'Tenor 6 dan 12 bulan memberikan suku bunga tertinggi di Mandiri (2,50% p.a. bruto atau 2,00% p.a. bersih setelah PPh 20%).',
-      'Seluruh produk deposito rupiah reguler Mandiri memenuhi batas TBP LPS Bank Umum 3,75% p.a.'
+      'Contoh hasil bersih (30/365 hari): Rp50 juta tenor 6 bulan menghasilkan sekitar Rp493.151 bersih (~Rp82.192/bulan), dan Rp100 juta tenor 12 bulan sekitar Rp1.972.603 bersih (~Rp164.384/bulan).',
+      'Seluruh produk deposito rupiah reguler Mandiri memenuhi batas TBP LPS Bank Umum 3,75% p.a. (periode 1 Oktober 2026 – 31 Januari 2027).'
     ],
     relatedSlugs: ['bri', 'bni', 'bca', 'ocbc', 'danamon', 'bpr'],
     relatedBlogSlugs: [
@@ -134,14 +135,19 @@ export const BANK_CALCULATOR_PAGES: BankCalculatorPageConfig[] = [
     ],
     faqs: [
       {
-        question: 'Berapa bunga deposito Livin’ by Mandiri untuk saldo Rp10 juta?',
+        question: 'Berapa bunga deposito Livin’ by Mandiri untuk saldo Rp10 juta dan Rp100 juta?',
         answer:
-          'Dengan bunga 2,50% p.a. (tenor 6 atau 12 bulan) dan potongan PPh Final 20%, saldo Rp10 juta menghasilkan bunga bersih sekitar Rp16.438 per bulan (basis 30/365 hari) atau sekitar Rp200.000 per tahun.'
+          'Dengan bunga 2,50% p.a. (tenor 6 atau 12 bulan) dan potongan PPh Final 20% (basis 30/365 hari), saldo Rp10 juta menghasilkan sekitar Rp16.438/bulan (~Rp98.630 per 6 bulan), sedangkan Rp100 juta menghasilkan sekitar Rp164.384/bulan (~Rp1.972.603 per 12 bulan).'
       },
       {
         question: 'Apakah deposito Rp5 juta di Livin’ Mandiri dipotong pajak?',
         answer:
-          'Tidak, selama total gabungan saldo deposito dan tabungan Anda di Bank Mandiri tidak melebihi Rp7.500.000 (bebas PPh 0% sesuai PP No. 131 Tahun 2000).'
+          'Tidak, selama total gabungan saldo deposito dan tabungan Anda di Bank Mandiri tidak melebihi Rp7.500.000 (bebas PPh 0% sesuai PP No. 131 Tahun 2000). Saldo Rp5 juta tenor 12 bulan (2,50% p.a.) menghasilkan sekitar Rp123.288 utuh.'
+      },
+      {
+        question: 'Apakah deposito Bank Mandiri dan Livin’ dijamin LPS?',
+        answer:
+          'Ya. Seluruh tenor Deposito Rupiah Bank Mandiri dan Livin’ (2,25%–2,50% p.a.) berada di bawah batas TBP LPS Bank Umum 3,75% p.a., sehingga pokok dan bunga dijamin penuh hingga Rp2 Miliar per nasabah.'
       },
       {
         question: 'Apakah deposito Bank Mandiri mendukung ARO?',
@@ -165,8 +171,9 @@ export const BANK_CALCULATOR_PAGES: BankCalculatorPageConfig[] = [
     defaultPrincipal: '50,000,000',
     defaultTenor: '3',
     highlights: [
-      'Tenor 1, 3, dan 6 bulan di BRI memberikan bunga lebih tinggi (3,00% p.a.) dibanding tenor 12 bulan (2,50% p.a.).',
-      'Pembukaan lewat aplikasi BRImo cukup dengan minimal saldo Rp5.000.000 tanpa perlu datang ke unit kerja.',
+      'Tenor 1, 3, dan 6 bulan di BRI memberikan bunga lebih tinggi (3,00% p.a.) dibanding tenor 12 bulan (2,50% p.a., audit RIPLAY 23 November 2026).',
+      'Contoh hasil bersih setelah PPh 20%: Rp50 juta tenor 3 bulan (3,00%) menghasilkan ~Rp295.890 (~Rp98.630/bulan), dan Rp100 juta tenor 6 bulan menghasilkan ~Rp1.183.562 (~Rp197.260/bulan).',
+      'Pembukaan lewat aplikasi BRImo cukup dengan minimal saldo Rp5.000.000 tanpa perlu datang ke unit kerja, sementara cabang mulai Rp10.000.000.',
       'Untuk anak usaha digital grup BRI dengan bunga lebih tinggi (4,00%–5,00% p.a., Non-LPS), tersedia Bank Raya.'
     ],
     relatedSlugs: ['mandiri', 'bni', 'bca', 'ocbc', 'cimb-niaga', 'bpr'],
@@ -182,9 +189,14 @@ export const BANK_CALCULATOR_PAGES: BankCalculatorPageConfig[] = [
     ],
     faqs: [
       {
-        question: 'Berapa bunga bersih deposito BRI Rp100 juta per bulan?',
+        question: 'Berapa bunga bersih deposito BRI Rp100 juta per bulan dan 6 bulan?',
         answer:
-          'Pada tenor 1–6 bulan dengan bunga 3,00% p.a., bunga kotor sekitar Rp246.575 per 30 hari. Setelah dipotong PPh Final 20%, hasil bersihnya sekitar Rp197.260 per bulan.'
+          'Pada tenor 1–6 bulan dengan bunga 3,00% p.a., bunga kotor sekitar Rp246.575 per 30 hari. Setelah dipotong PPh Final 20%, hasil bersihnya sekitar Rp197.260 per bulan atau sekitar Rp1.183.562 untuk tenor 6 bulan.'
+      },
+      {
+        question: 'Apakah deposito BRImo Rp5 juta dikenakan pajak 20%?',
+        answer:
+          'Tidak. Selama total gabungan saldo tabungan dan deposito Anda di BRI tidak melebihi Rp7.500.000, bunganya bebas PPh Final (0%). Penempatan Rp5 juta tenor 6 bulan (3,00% p.a.) menghasilkan sekitar Rp73.973 bersih.'
       },
       {
         question: 'Mengapa bunga tenor 1–6 bulan BRI lebih tinggi dari 12 bulan?',
@@ -382,9 +394,10 @@ export const BANK_CALCULATOR_PAGES: BankCalculatorPageConfig[] = [
     defaultPrincipal: '25,000,000',
     defaultTenor: '1',
     highlights: [
-      'Suku bunga tertinggi di tenor pendek 1 bulan (7,50% p.a. bruto / 6,00% p.a. bersih) tanpa harus mengunci dana 12 bulan.',
+      'Suku bunga tertinggi di tenor pendek 1 bulan (7,50% p.a. bruto / 6,00% p.a. bersih, audit 23 November 2026) tanpa harus mengunci dana 12 bulan.',
+      'Contoh hasil bersih (30/365 hari): Rp25 juta tenor 1 bulan menghasilkan ~Rp123.288 bersih setelah PPh 20%, sedangkan Rp100 juta tenor 1 bulan ~Rp493.151 (~Rp2.958.904 untuk 6 bulan).',
       'Untuk penempatan di atas Rp1 Miliar, suku bunga turun ke tier 6,50% p.a. sesuai RIPLAY SuperBank.',
-      'Tidak dijamin LPS karena melampaui batas TBP Bank Umum 3,75% p.a.'
+      'Tidak dijamin LPS karena melampaui batas TBP Bank Umum 3,75% p.a. (periode 1 Oktober 2026 – 31 Januari 2027).'
     ],
     relatedSlugs: ['krom-bank', 'seabank', 'bank-jago', 'bpr', 'ocbc', 'bca'],
     relatedBlogSlugs: [
@@ -402,9 +415,14 @@ export const BANK_CALCULATOR_PAGES: BankCalculatorPageConfig[] = [
     ],
     faqs: [
       {
-        question: 'Deposito Rp100 juta di SuperBank 1 bulan dapat bersih berapa?',
+        question: 'Deposito Rp100 juta di SuperBank 1 bulan dan 6 bulan dapat bersih berapa?',
         answer:
-          'Dengan suku bunga 7,50% p.a. dan potongan PPh Final 20%, penempatan Rp100 juta selama 1 bulan (30 hari) menghasilkan bunga bersih sekitar Rp493.151.'
+          'Dengan suku bunga 7,50% p.a. dan potongan PPh Final 20%, penempatan Rp100 juta selama 1 bulan (30 hari) menghasilkan bunga bersih sekitar Rp493.151, atau sekitar Rp2.958.904 untuk tenor 6 bulan.'
+      },
+      {
+        question: 'Apakah deposito SuperBank Rp5 juta dipotong pajak 20%?',
+        answer:
+          'Tidak. Selama total saldo tabungan dan deposito Anda di SuperBank tidak melebihi Rp7.500.000, bunganya bebas PPh Final 0% — saldo Rp5 juta tenor 1 bulan menghasilkan sekitar Rp30.822 utuh.'
       },
       {
         question: 'Mengapa bunga deposito SuperBank di atas Rp1 Miliar berbeda?',
@@ -486,9 +504,10 @@ export const BANK_CALCULATOR_PAGES: BankCalculatorPageConfig[] = [
     defaultPrincipal: '50,000,000',
     defaultTenor: '12',
     highlights: [
-      'Tier Rp8 juta s.d. < Rp100 juta tenor 12 bulan memberi tepat 3,75% p.a. — titik maksimum bunga Bank Umum yang masih dijamin penuh oleh LPS.',
+      'Tier Rp8 juta s.d. < Rp100 juta tenor 12 bulan memberi tepat 3,75% p.a. (audit RIPLAY 23 November 2026) — titik maksimum bunga Bank Umum yang masih dijamin penuh oleh LPS.',
+      'Contoh hasil bersih setelah PPh 20%: Rp50 juta tenor 12 bulan (3,75%, Dijamin LPS) menghasilkan ~Rp1.479.452 (~Rp123.288/bulan), sedangkan Rp100 juta tenor 6 bulan (5,00%, Non-LPS) ~Rp1.972.603 (~Rp328.767/bulan).',
       'Begitu nominal mencapai Rp100 juta ke atas, rate melonjak ke 4,50%–5,00% p.a., namun otomatis keluar dari cakupan penjaminan LPS.',
-      'Cocok bagi nasabah yang ingin mengoptimalkan batas atas TBP LPS Bank Umum.'
+      'Cocok bagi nasabah yang ingin mengoptimalkan batas atas TBP LPS Bank Umum (3,75% p.a.).'
     ],
     relatedSlugs: ['ocbc', 'danamon', 'bca', 'mandiri', 'bank-jago', 'bpr'],
     relatedBlogSlugs: [
@@ -505,6 +524,11 @@ export const BANK_CALCULATOR_PAGES: BankCalculatorPageConfig[] = [
       'simulasi deposito cimb niaga'
     ],
     faqs: [
+      {
+        question: 'Deposito CIMB Niaga Rp50 juta dan Rp100 juta dapat bunga bersih berapa?',
+        answer:
+          'Saldo Rp50 juta tenor 12 bulan (3,75% p.a., Dijamin LPS) menghasilkan sekitar Rp1.479.452 bersih setelah PPh 20% (~Rp123.288/bulan). Saldo Rp100 juta masuk tier 4,50%–5,00% p.a.: tenor 1 bulan (4,50%) sekitar Rp295.890, dan tenor 6 bulan (5,00%) sekitar Rp1.972.603 bersih.'
+      },
       {
         question: 'Tier mana di deposito CIMB Niaga yang masih dijamin LPS?',
         answer:
@@ -537,8 +561,9 @@ export const BANK_CALCULATOR_PAGES: BankCalculatorPageConfig[] = [
     defaultPrincipal: '50,000,000',
     defaultTenor: '3',
     highlights: [
-      'Tenor 3 bulan (tier Rp10 jt) dan tenor 1 bulan (tier Rp100 jt) memberikan tepat 3,75% p.a. yang masih dijamin LPS.',
-      'Tenor 6 dan 12 bulan menawarkan rate 4,00%–4,25% p.a., sedikit di atas batas TBP LPS Bank Umum.',
+      'Tenor 3 bulan (tier Rp10 jt) dan tenor 1 bulan (tier Rp100 jt) memberikan tepat 3,75% p.a. yang masih dijamin LPS (audit RIPLAY 23 November 2026).',
+      'Contoh hasil bersih setelah PPh 20%: Rp50 juta tenor 3 bulan (3,75%, Dijamin LPS) menghasilkan ~Rp369.863 (~Rp123.288/bulan), sedangkan Rp100 juta tenor 6 bulan (4,25%, Non-LPS) ~Rp1.676.712 (~Rp279.452/bulan).',
+      'Tenor 6 dan 12 bulan menawarkan rate 4,00%–4,25% p.a., sedikit di atas batas TBP LPS Bank Umum 3,75% p.a.',
       'Minimal penempatan deposito online D-Bank PRO dimulai dari Rp10.000.000.'
     ],
     relatedSlugs: ['cimb-niaga', 'ocbc', 'bca', 'mandiri', 'bri', 'bpr'],
@@ -559,9 +584,14 @@ export const BANK_CALCULATOR_PAGES: BankCalculatorPageConfig[] = [
           'Untuk saldo Rp10 juta–Rp99 juta, tenor 1 bulan (3,50%) dan 3 bulan (3,75%) masih dijamin LPS. Untuk saldo ≥ Rp100 juta, hanya tenor 1 bulan (3,75%) yang berada tepat di batas TBP LPS.'
       },
       {
-        question: 'Berapa bunga bersih deposito Danamon Rp100 juta tenor 1 bulan?',
+        question: 'Berapa bunga bersih deposito Danamon Rp100 juta tenor 1 bulan dan 6 bulan?',
         answer:
-          'Pada saldo Rp100 juta tenor 1 bulan (3,75% p.a.), bunga bersih setelah PPh 20% adalah sekitar Rp246.575 per 30 hari dan tetap dijamin LPS.'
+          'Pada saldo Rp100 juta tenor 1 bulan (3,75% p.a., Dijamin LPS), bunga bersih setelah PPh 20% adalah sekitar Rp246.575 per 30 hari. Pada tenor 6 bulan (4,25% p.a., Non-LPS), total bunga bersihnya sekitar Rp1.676.712 (~Rp279.452/bulan).'
+      },
+      {
+        question: 'Berapa bunga bersih deposito Danamon Rp50 juta tenor 3 bulan?',
+        answer:
+          'Saldo Rp50 juta masuk tier Rp10 juta–Rp99 juta dengan bunga 3,75% p.a. untuk tenor 3 bulan. Setelah PPh Final 20%, hasil bersihnya sekitar Rp369.863 (~Rp123.288/bulan) dan tetap dijamin LPS.'
       },
       {
         question: 'Berapa minimal deposito online di Danamon?',
@@ -649,9 +679,10 @@ export const BANK_CALCULATOR_PAGES: BankCalculatorPageConfig[] = [
     defaultPrincipal: '100,000,000',
     defaultTenor: '12',
     highlights: [
-      `Seluruh 7 BPR dalam daftar audit InvestCount menawarkan bunga ≤ ${formatPercentId(LPS_RATES.bprIdr)}% p.a., sehingga 100% masuk cakupan penjaminan LPS hingga Rp2 Miliar.`,
+      `Seluruh 7 BPR dalam ringkasan audit InvestCount (23 November 2026) menawarkan bunga ≤ ${formatPercentId(LPS_RATES.bprIdr)}% p.a., sehingga 100% masuk cakupan penjaminan LPS hingga Rp2 Miliar per nasabah per BPR.`,
+      'Contoh hasil bersih di batas TBP BPR 6,25% p.a. (30/365 hari): Rp50 juta tenor 12 bulan menghasilkan ~Rp2.465.753 bersih (~Rp205.479/bulan) dan Rp100 juta ~Rp4.931.507 bersih (~Rp410.959/bulan) setelah PPh 20%.',
       'Pada bunga maksimum TBP BPR 6,25% p.a., imbal hasil bersih setelah PPh Final 20% mencapai 5,00% p.a. — dua kali lipat bunga bersih bank BUMN/BCA.',
-      'Minimal penempatan mulai dari Rp1.000.000 (BPR Supra, BPR KS, BPR Hasamitra, Bank Eka) hingga Rp8.000.000 (BPR Lestari).'
+      'Minimal penempatan bervariasi mulai dari Rp1.000.000 (BPR Supra, BPR KS, BPR Hasamitra, Bank Eka) hingga Rp8.000.000 (BPR Lestari).'
     ],
     relatedSlugs: ['seabank', 'krom-bank', 'superbank', 'ocbc', 'cimb-niaga', 'bca'],
     relatedBlogSlugs: [
@@ -672,7 +703,12 @@ export const BANK_CALCULATOR_PAGES: BankCalculatorPageConfig[] = [
       {
         question: 'Deposito BPR Rp100 juta bunga 6,25% dapat bersih berapa per bulan?',
         answer:
-          'Pada bunga 6,25% p.a., bunga kotor per 30 hari sekitar Rp513.699. Setelah dipotong PPh Final 20%, bunga bersih yang masuk ke rekening Anda sekitar Rp410.959 per bulan (atau sekitar Rp5.000.000 per tahun).'
+          'Pada bunga 6,25% p.a. (basis 30/365 hari), bunga kotor per 30 hari sekitar Rp513.699. Setelah dipotong PPh Final 20%, bunga bersih yang masuk ke rekening Anda sekitar Rp410.959 per bulan (atau sekitar Rp4.931.507 untuk 12 bulan / 360 hari).'
+      },
+      {
+        question: 'Apakah deposito BPR Rp5 juta dikenakan pajak 20%?',
+        answer:
+          'Tidak. Sesuai PP No. 131 Tahun 2000, selama total simpanan Anda di satu BPR tidak melebihi Rp7.500.000, bunganya bebas PPh Final (0%). Penempatan Rp5 juta tenor 12 bulan (6,25% p.a.) menghasilkan sekitar Rp308.219 utuh.'
       },
       {
         question: 'Apakah menaruh uang di BPR benar-benar aman dan dijamin LPS?',
@@ -682,7 +718,7 @@ export const BANK_CALCULATOR_PAGES: BankCalculatorPageConfig[] = [
       {
         question: 'Apa BPR dengan bunga tertinggi yang masih dijamin LPS di 2026?',
         answer:
-          'Beberapa BPR besar seperti BPR Supra, Universal BPR, BPR KS, BPR Kredit Mandiri, dan BPR Hasamitra menawarkan bunga puncak tepat di batas TBP LPS 6,25% p.a. pada tenor 6 atau 12 bulan.'
+          'Dari 7 BPR berizin OJK yang diringkas di halaman ini, BPR Supra, Universal BPR, BPR KS, BPR Kredit Mandiri, dan BPR Hasamitra menawarkan bunga puncak tepat di batas TBP LPS 6,25% p.a. pada tenor 6 atau 12 bulan, sedangkan BPR Lestari hingga 6,00% p.a. dan Bank Eka hingga 5,25% p.a.'
       }
     ]
   }
