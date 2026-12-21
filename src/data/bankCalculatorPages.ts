@@ -684,7 +684,7 @@ export const BANK_CALCULATOR_PAGES: BankCalculatorPageConfig[] = [
       'Pada bunga maksimum TBP BPR 6,25% p.a., imbal hasil bersih setelah PPh Final 20% mencapai 5,00% p.a. — dua kali lipat bunga bersih bank BUMN/BCA.',
       'Minimal penempatan bervariasi mulai dari Rp1.000.000 (BPR Supra, BPR KS, BPR Hasamitra, Bank Eka) hingga Rp8.000.000 (BPR Lestari).'
     ],
-    relatedSlugs: ['seabank', 'krom-bank', 'superbank', 'ocbc', 'cimb-niaga', 'bca'],
+    relatedSlugs: ['bpr-supra', 'bpr-lestari', 'seabank', 'krom-bank', 'ocbc', 'bca'],
     relatedBlogSlugs: [
       {
         slug: 'deposito-bpr-vs-bank-umum',
@@ -696,7 +696,6 @@ export const BANK_CALCULATOR_PAGES: BankCalculatorPageConfig[] = [
       'kalkulator deposito bpr',
       'simulasi deposito bpr',
       'bunga deposito bpr 2026',
-      'bunga deposito bpr lestari 2026',
       'deposito bpr dijamin lps'
     ],
     faqs: [
@@ -719,6 +718,128 @@ export const BANK_CALCULATOR_PAGES: BankCalculatorPageConfig[] = [
         question: 'Apa BPR dengan bunga tertinggi yang masih dijamin LPS di 2026?',
         answer:
           'Dari 7 BPR berizin OJK yang diringkas di halaman ini, BPR Supra, Universal BPR, BPR KS, BPR Kredit Mandiri, dan BPR Hasamitra menawarkan bunga puncak tepat di batas TBP LPS 6,25% p.a. pada tenor 6 atau 12 bulan, sedangkan BPR Lestari hingga 6,00% p.a. dan Bank Eka hingga 5,25% p.a.'
+      }
+    ]
+  },
+  {
+    slug: 'bpr-supra',
+    shortName: 'BPR Supra',
+    badgeLabel: 'BPR Berizin OJK • Dijamin LPS s.d. 6,25%',
+    title: 'Kalkulator Deposito BPR Supra 2026: Bunga 6,25% LPS',
+    metaDescription:
+      'Hitung bunga bersih Deposito Supra (BPR Supra) 5,75%–6,25% p.a. setelah pajak 20%. Min. Rp1 juta, 100% dijamin LPS hingga Rp2 Miliar. Audit 23 Nov 2026.',
+    h1: 'Kalkulator Deposito BPR Supra: Simulasi Bunga 5,75%–6,25% Dijamin LPS',
+    directAnswer:
+      'Deposito Supra by BPR Supra menawarkan bunga 5,75% p.a. (1 bulan), 6,00% p.a. (3 bulan), dan 6,25% p.a. (6 & 12 bulan) dengan minimal penempatan Rp1.000.000. Seluruh tenornya berada di dalam batas TBP LPS BPR (6,25% p.a.) sehingga 100% dijamin LPS hingga Rp2 Miliar per nasabah.',
+    matchBankNames: ['Deposito Supra by BPR Supra'],
+    defaultBankName: 'Deposito Supra by BPR Supra',
+    defaultPrincipal: '100,000,000',
+    defaultTenor: '12',
+    highlights: [
+      `Data suku bunga Deposito Supra diaudit per 23 November 2026: 5,75% (1 bln), 6,00% (3 bln), dan ${formatPercentId(LPS_RATES.bprIdr)}% p.a. (6 & 12 bln) — seluruhnya ≤ TBP LPS BPR ${formatPercentId(LPS_RATES.bprIdr)}% p.a.`,
+      'Contoh hasil bersih (basis 30/365 hari, setelah PPh Final 20%): Rp50 juta tenor 12 bulan (6,25% p.a.) menghasilkan ~Rp2.465.753 bersih (~Rp205.479/bln), dan Rp100 juta ~Rp4.931.507 bersih (~Rp410.959/bln).',
+      'Minimal penempatan Rp1.000.000 memungkinkan simulasi bebas pajak (0% PPh) untuk total simpanan ≤ Rp7,5 juta: Rp5 juta tenor 12 bulan @ 6,25% menghasilkan ~Rp308.219 utuh.',
+      'Imbal hasil bersih efektif 5,00% p.a. pada tenor 6–12 bulan tetap 100% dijamin LPS hingga Rp2 Miliar per nasabah (memenuhi syarat 3T).'
+    ],
+    relatedSlugs: ['bpr', 'bpr-lestari', 'seabank', 'krom-bank', 'ocbc', 'bca'],
+    relatedBlogSlugs: [
+      {
+        slug: 'deposito-bpr-vs-bank-umum',
+        label: 'Panduan Keamanan Deposito BPR vs Bank Umum (Syarat 3T LPS)'
+      },
+      {
+        slug: 'simulasi-deposito-berjangka-2026',
+        label: 'Simulasi Deposito Berjangka 2026: Bank Umum, Digital & BPR'
+      }
+    ],
+    keywords: [
+      'bunga deposito bpr supra',
+      'kalkulator deposito bpr supra',
+      'simulasi deposito bpr supra',
+      'deposito supra 2026',
+      'deposito bpr dijamin lps'
+    ],
+    faqs: [
+      {
+        question: 'Berapa bunga deposito BPR Supra terbaru di 2026?',
+        answer:
+          'Berdasarkan audit data 23 November 2026, Deposito Supra by BPR Supra menawarkan bunga 5,75% p.a. (1 bulan), 6,00% p.a. (3 bulan), serta 6,25% p.a. untuk tenor 6 dan 12 bulan dengan minimal penempatan Rp1.000.000.'
+      },
+      {
+        question: 'Deposito BPR Supra Rp100 juta dapat bunga bersih berapa per bulan?',
+        answer:
+          'Pada tenor 12 bulan (6,25% p.a., basis 30/365 hari), Rp100 juta menghasilkan bunga bersih sekitar Rp410.959 per 30 hari atau ~Rp4.931.507 per tahun setelah PPh Final 20%. Pada tenor 1 bulan (5,75% p.a.), bunga bersihnya sekitar Rp378.082.'
+      },
+      {
+        question: 'Apakah Deposito BPR Supra dijamin LPS?',
+        answer:
+          'Ya. BPR Supra adalah BPR berizin OJK dan peserta penjaminan LPS. Karena bunga tertingginya 6,25% p.a. tidak melebihi TBP LPS BPR (6,25% p.a.), simpanan Anda dijamin penuh hingga Rp2 Miliar per nasabah selama memenuhi syarat 3T.'
+      },
+      {
+        question: 'Apakah penempatan Rp5 juta di BPR Supra kena pajak 20%?',
+        answer:
+          'Tidak. Sesuai PP No. 131 Tahun 2000, jika total simpanan Anda di BPR Supra tidak melebihi Rp7.500.000, bunga deposito bebas PPh Final (0%). Penempatan Rp5 juta tenor 12 bulan @ 6,25% menghasilkan sekitar Rp308.219 utuh.'
+      }
+    ]
+  },
+  {
+    slug: 'bpr-lestari',
+    shortName: 'BPR Lestari',
+    badgeLabel: 'DepositoGo • BPR Berizin OJK & Dijamin LPS',
+    title: 'Kalkulator Deposito BPR Lestari 2026: Bunga 6,00% LPS',
+    metaDescription:
+      'Simulasi bunga bersih DepositoGo BPR Lestari 5,50%–6,00% p.a. setelah pajak 20%. Min. Rp8 juta, 100% dijamin LPS hingga Rp2 Miliar. Audit 23 Nov 2026.',
+    h1: 'Kalkulator Deposito BPR Lestari (DepositoGo): Bunga 5,50%–6,00% LPS',
+    directAnswer:
+      'DepositoGo by BPR Lestari menawarkan bunga 5,50% p.a. (1 bulan), 5,75% p.a. (3 bulan), dan 6,00% p.a. (6 & 12 bulan) dengan minimal penempatan Rp8.000.000. Seluruh tenornya berada di bawah TBP LPS BPR (6,25% p.a.) sehingga 100% dijamin LPS hingga Rp2 Miliar per nasabah.',
+    matchBankNames: ['DepositoGo by BPR Lestari'],
+    defaultBankName: 'DepositoGo by BPR Lestari',
+    defaultPrincipal: '100,000,000',
+    defaultTenor: '12',
+    highlights: [
+      `Data suku bunga DepositoGo by BPR Lestari diaudit per 23 November 2026: 5,50% (1 bln), 5,75% (3 bln), dan 6,00% p.a. (6 & 12 bln) — di bawah TBP LPS BPR ${formatPercentId(LPS_RATES.bprIdr)}% p.a.`,
+      'Contoh hasil bersih (basis 30/365 hari, setelah PPh Final 20%): Rp50 juta tenor 12 bulan (6,00% p.a.) menghasilkan ~Rp2.367.123 bersih (~Rp197.260/bln), dan Rp100 juta ~Rp4.734.247 bersih (~Rp394.521/bln).',
+      'Minimal penempatan Rp8.000.000 melebihi ambang bebas pajak Rp7,5 juta, sehingga seluruh bunga DepositoGo otomatis dikenakan PPh Final 20% (net efektif 4,80% p.a. pada tenor 6–12 bulan).',
+      'Aman dan 100% masuk penjaminan LPS hingga Rp2 Miliar per nasabah per BPR selama memenuhi syarat 3T.'
+    ],
+    relatedSlugs: ['bpr', 'bpr-supra', 'seabank', 'krom-bank', 'ocbc', 'bca'],
+    relatedBlogSlugs: [
+      {
+        slug: 'deposito-bpr-vs-bank-umum',
+        label: 'Panduan Keamanan Deposito BPR vs Bank Umum (Syarat 3T LPS)'
+      },
+      {
+        slug: 'simulasi-deposito-berjangka-2026',
+        label: 'Simulasi Deposito Berjangka 2026: Bank Umum, Digital & BPR'
+      }
+    ],
+    keywords: [
+      'bunga deposito bpr lestari 2026',
+      'kalkulator deposito bpr lestari',
+      'simulasi depositogo bpr lestari',
+      'depositogo bpr lestari',
+      'deposito bpr dijamin lps'
+    ],
+    faqs: [
+      {
+        question: 'Berapa bunga DepositoGo BPR Lestari terbaru di 2026?',
+        answer:
+          'Berdasarkan audit data 23 November 2026, DepositoGo by BPR Lestari menawarkan 5,50% p.a. (1 bulan), 5,75% p.a. (3 bulan), dan 6,00% p.a. (6 & 12 bulan) dengan minimal penempatan Rp8.000.000.'
+      },
+      {
+        question: 'Deposito BPR Lestari Rp100 juta dapat bunga bersih berapa per bulan?',
+        answer:
+          'Pada tenor 12 bulan (6,00% p.a., basis 30/365 hari), Rp100 juta menghasilkan bunga bersih sekitar Rp394.521 per 30 hari atau ~Rp4.734.247 per tahun setelah PPh Final 20%. Pada tenor 1 bulan (5,50% p.a.), bunga bersihnya sekitar Rp361.644.'
+      },
+      {
+        question: 'Apakah DepositoGo BPR Lestari dijamin LPS?',
+        answer:
+          'Ya. BPR Lestari berizin OJK dan menjadi peserta LPS. Karena bunga puncaknya 6,00% p.a. berada di bawah batas TBP LPS BPR (6,25% p.a.), pokok dan bunga dijamin LPS hingga Rp2 Miliar per nasabah.'
+      },
+      {
+        question: 'Kenapa DepositoGo BPR Lestari selalu kena pajak PPh 20%?',
+        answer:
+          'Karena minimal penempatan DepositoGo adalah Rp8.000.000, yang sudah melampaui batas bebas pajak Rp7.500.000 sesuai PP No. 131 Tahun 2000. Pemotongan PPh Final 20% dilakukan otomatis oleh bank saat bunga cair.'
       }
     ]
   }
