@@ -22,6 +22,7 @@ import {
   parseAmountInputFromCommas
 } from '@/services/inputServices'
 import { useSEO } from '@/hooks/useSEO'
+import { getBankCalculatorSeo } from '@/seo/seoContract'
 
 const TENOR_OPTIONS: Array<'1' | '3' | '6' | '12'> = ['1', '3', '6', '12']
 const QUICK_AMOUNTS = [
@@ -95,65 +96,7 @@ const BankCalculatorPage = () => {
     ? evaluateLpsStatus(activeRate, activeTier.category, numericPrincipal)
     : null
 
-  const canonicalPath = pageConfig
-    ? `/kalkulator-deposito/${pageConfig.slug}/`
-    : '/kalkulator-deposito/'
-
-  useSEO({
-    title: pageConfig?.title || 'Halaman Bank Tidak Ditemukan | InvestCount',
-    description:
-      pageConfig?.metaDescription ||
-      'Simulasi bunga deposito bersih setelah pajak 20% dan cek status penjaminan LPS terbaru.',
-    canonicalUrl: canonicalPath,
-    exactTitle: true,
-    noIndex: !pageConfig || !activeTier,
-    keywords: pageConfig?.keywords || ['kalkulator deposito'],
-    schema: pageConfig
-      ? [
-          {
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-              {
-                '@type': 'ListItem',
-                position: 1,
-                name: 'Kalkulator Deposito',
-                item: 'https://investtcount.mattrmost.com/'
-              },
-              {
-                '@type': 'ListItem',
-                position: 2,
-                name: `Kalkulator Deposito ${pageConfig.shortName}`,
-                item: `https://investtcount.mattrmost.com/kalkulator-deposito/${pageConfig.slug}/`
-              }
-            ]
-          },
-          {
-            '@type': 'SoftwareApplication',
-            name: pageConfig.title,
-            applicationCategory: 'FinanceApplication',
-            operatingSystem: 'Web',
-            inLanguage: 'id-ID',
-            url: `https://investtcount.mattrmost.com/kalkulator-deposito/${pageConfig.slug}/`,
-            offers: {
-              '@type': 'Offer',
-              price: '0',
-              priceCurrency: 'IDR'
-            }
-          },
-          {
-            '@type': 'FAQPage',
-            mainEntity: pageConfig.faqs.map((faq) => ({
-              '@type': 'Question',
-              name: faq.question,
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: faq.answer
-              }
-            }))
-          }
-        ]
-      : undefined
-  })
+  useSEO(getBankCalculatorSeo(bankSlug))
 
   if (!pageConfig || !activeTier) {
     return (

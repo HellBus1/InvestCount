@@ -8,7 +8,21 @@ import {
 } from '../../src/data/bankCalculatorPages'
 import { RouteName } from '../../src/constants/RouteName'
 import { SECTION_GUIDES } from '../../src/data/sectionGuides'
+import { homeFAQs } from '../../src/data/faqs'
+import { blogPosts } from '../../src/data/blogPosts'
 import { normalizeCanonicalUrl } from '../../src/hooks/useSEO'
+import {
+  getAllSeoRoutes,
+  getHomeSeo,
+  getAboutSeo,
+  getTransparencySeo,
+  getBlogIndexSeo,
+  getBankCalculatorSeo,
+  getBlogPostSeo,
+  getNotFoundSeo,
+  resolveSeoHead,
+  BASE_URL
+} from '../../src/seo/seoContract'
 
 describe('SEO & Programmatic Bank Pages', () => {
   test('normalizes canonical URLs with trailing slash while preserving root', () => {
@@ -32,6 +46,9 @@ describe('SEO & Programmatic Bank Pages', () => {
     const blogDir = path.resolve(__dirname, '../../src/content/blog')
     const files = fs.readdirSync(blogDir).filter((file) => file.endsWith('.mdx'))
     expect(files.length).toBeGreaterThan(0)
+    for (const post of blogPosts) {
+      expect(files).toContain(`${post.slug}.mdx`)
+    }
 
     const linkRegex = /\]\((\/[^)#?]+)\)/g
     for (const file of files) {
@@ -81,5 +98,151 @@ describe('SEO & Programmatic Bank Pages', () => {
       const assetPath = path.resolve(__dirname, '../../public', guide.gifPath.replace(/^\//, ''))
       expect(fs.existsSync(assetPath)).toBe(true)
     }
+  })
+})
+
+describe('Shared SEO metadata and JSON-LD contract', () => {
+
+  test('all indexable routes expose complete metadata and schema through the shared contract', () => {
+    const routes = getAllSeoRoutes()
+    const expectedPaths = [
+      '/',
+      '/tentang/',
+      '/sumber-data/',
+      '/blog/',
+      ...BANK_CALCULATOR_PAGES.map((page) => `/kalkulator-deposito/${page.slug}/`),
+      ...blogPosts.map((post) => `/blog/${post.slug}/`)
+    ]
+
+    expect(routes.map((route) => route.path).sort()).toEqual(expectedPaths.sort())
+    expect(routes).toHaveLength(22)
+
+    for (const route of routes) {
+      expect(route.noIndex).toBe(false)
+      expect(route.canonicalUrl).toBe(`${BASE_URL}${route.path}`)
+      expect(route.title.trim().length).toBeGreaterThan(0)
+      expect(route.description.trim().length).toBeGreaterThan(0)
+      expect(route.ogImage.length).toBeGreaterThan(0)
+      expect(route.keywords.length).toBeGreaterThan(0)
+      expect(route.schema?.length).toBeGreaterThan(0)
+      expect(route.sitemap).toBeDefined()
+
+      const resolved = resolveSeoHead(route)
+      expect(resolved.title.trim().length).toBeGreaterThan(0)
+      expect(resolved.canonicalUrl).toBe(route.canonicalUrl)
+      expect(resolved.ogImage.startsWith(BASE_URL)).toBe(true)
+      expect(resolved.robots).toContain('index')
+      expect(resolved.robots).toContain('follow')
+      expect(resolved.schemaPayload?.['@graph']).toHaveLength(route.schema?.length || 0)
+    }
+  })
+
+  test('the homepage schema includes the complete WebSite, Organization, SoftwareApplication, HowTo, and FAQPage graph', () => {
+    const home = getHomeSeo()
+    const graph = home.schema || []
+    const types = graph.map((node) => node['@type'])
+
+    expect(types).toEqual(
+      expect.arrayContaining([
+        'WebSite',
+        'Organization',
+        'SoftwareApplication',
+        'HowTo',
+        'FAQPage'
+      ])
+    )
+
+    const software = graph.find((node) => node['@type'] === 'SoftwareApplication')
+    const howTo = graph.find((node) => node['@type'] === 'HowTo')
+    const faq = graph.find((node) => node['@type'] === 'FAQPage')
+
+    expect(Array.isArray(software?.featureList)).toBe(true)
+    expect((software?.featureList as string[]).length).toBeGreaterThan(0)
+    expect(typeof howTo?.description).toBe('string')
+    expect((howTo?.description as string).length).toBeGreaterThan(0)
+    expect((faq?.mainEntity as unknown[]).length).toBe(homeFAQs.length)
+
+    const resolvedGraph = (resolveSeoHead(home).schemaPayload?.['@graph'] || []) as Array<
+      Record<string, unknown>
+    >
+    const resolvedSoftware = resolvedGraph.find((node) => node['@type'] === 'SoftwareApplication')
+    const resolvedHowTo = resolvedGraph.find((node) => node['@type'] === 'HowTo')
+    expect(Array.isArray(resolvedSoftware?.featureList)).toBe(true)
+    expect(typeof resolvedHowTo?.description).toBe('string')
+  })
+
+  test('client route getters and prerender route list share the same contract', () => {
+    const routesByPath = new Map(getAllSeoRoutes().map((route) => [route.path, route]))
+
+    expect(routesByPath.get('/')).toEqual(getHomeSeo())
+    expect(routesByPath.get('/tentang/')).toEqual(getAboutSeo())
+    expect(routesByPath.get('/sumber-data/')).toEqual(getTransparencySeo())
+    expect(routesByPath.get('/blog/')).toEqual(getBlogIndexSeo())
+
+    for (const page of BANK_CALCULATOR_PAGES) {
+      expect(routesByPath.get(`/kalkulator-deposito/${page.slug}/`)).toEqual(
+        getBankCalculatorSeo(page.slug)
+      )
+    }
+    for (const post of blogPosts) {
+      expect(routesByPath.get(`/blog/${post.slug}/`)).toEqual(getBlogPostSeo(post.slug))
+    }
+  })
+
+  test('blog SEO uses registry keywords and unknown bank/blog routes stay noindex', () => {
+    for (const post of blogPosts) {
+      const seo = getBlogPostSeo(post.slug)
+      expect(seo.keywords).toEqual(post.keywords || [])
+      expect(seo.ogType).toBe('article')
+      expect(seo.canonicalUrl).toBe(`${BASE_URL}/blog/${post.slug}/`)
+    }
+
+    const unknownBank = getBankCalculatorSeo('does-not-exist')
+    expect(unknownBank.noIndex).toBe(true)
+    expect(unknownBank.schema).toBeUndefined()
+    expect(resolveSeoHead(unknownBank).robots).toBe('noindex, follow')
+
+    const unknownBlog = getBlogPostSeo('does-not-exist')
+    expect(unknownBlog.noIndex).toBe(true)
+    expect(unknownBlog.schema).toBeUndefined()
+    expect(resolveSeoHead(unknownBlog).robots).toBe('noindex, follow')
+
+    const notFound = getNotFoundSeo()
+    expect(notFound.noIndex).toBe(true)
+    expect(notFound.exactTitle).toBe(true)
+    expect(resolveSeoHead(notFound).robots).toBe('noindex, follow')
+    expect(resolveSeoHead(notFound).schemaPayload).toBeNull()
+  })
+
+  test('every page delegates SEO to the shared contract and prerender consumes the same contract', () => {
+    const pages: Array<[string, string]> = [
+      ['src/pages/HomePage/HomePage.tsx', 'useSEO(getHomeSeo())'],
+      ['src/pages/AboutPage/AboutPage.tsx', 'useSEO(getAboutSeo())'],
+      ['src/pages/TransparencyPage/TransparencyPage.tsx', 'useSEO(getTransparencySeo())'],
+      ['src/pages/BlogPage/BlogPage.tsx', 'useSEO(getBlogIndexSeo())'],
+      [
+        'src/pages/BlogPage/BlogPost.tsx',
+        'useSEO(getBlogPostSeo(slug, { hasContent: Boolean(Content) }))'
+      ],
+      [
+        'src/pages/BankCalculatorPage/BankCalculatorPage.tsx',
+        'useSEO(getBankCalculatorSeo(bankSlug))'
+      ],
+      ['src/pages/NotFoundPage.tsx', 'useSEO(getNotFoundSeo())']
+    ]
+
+    for (const [file, expectedCall] of pages) {
+      const source = fs.readFileSync(path.resolve(__dirname, '../..', file), 'utf-8')
+      expect(source).toContain(expectedCall)
+      expect(source).not.toMatch(/useSEO\(\s*\{/)
+    }
+
+    const prerenderSource = fs.readFileSync(
+      path.resolve(__dirname, '../../scripts/prerender.js'),
+      'utf-8'
+    )
+    expect(prerenderSource).toContain('getAllSeoRoutes()')
+    expect(prerenderSource).toContain('resolveSeoHead(route)')
+    expect(prerenderSource).not.toContain('homeGraph')
   })
 })

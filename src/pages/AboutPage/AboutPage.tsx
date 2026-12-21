@@ -3,6 +3,7 @@ import Footer from '@/components/Footer/Footer'
 import { containerVariants, childVariants } from '@/constants/animations'
 import Icon, { IconName } from '@/components/Icon/Icon'
 import { useSEO } from '@/hooks/useSEO'
+import { getAboutSeo } from '@/seo/seoContract'
 
 interface ValueItem {
   icon: IconName
@@ -11,43 +12,7 @@ interface ValueItem {
 }
 
 const AboutPage = () => {
-  useSEO({
-    title: 'Tentang InvestCount – Kalkulator Deposito Independen Indonesia',
-    description:
-      'Mengenal prinsip dan pembuat InvestCount. Alat gratis tanpa iklan untuk menghitung bunga deposito bersih setelah pajak 20% dan membandingkan rate bank serta BPR.',
-    canonicalUrl: '/tentang/',
-    keywords: [
-      'tentang investcount',
-      'kalkulator deposito indonesia',
-      'syubban fakhriya',
-      'literasi keuangan'
-    ],
-    schema: [
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Beranda',
-            item: 'https://investtcount.mattrmost.com/'
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'Tentang Kami',
-            item: 'https://investtcount.mattrmost.com/tentang/'
-          }
-        ]
-      },
-      {
-        '@type': 'AboutPage',
-        name: 'Tentang InvestCount',
-        url: 'https://investtcount.mattrmost.com/tentang/',
-        inLanguage: 'id-ID'
-      }
-    ]
-  })
+  useSEO(getAboutSeo())
 
   const values: ValueItem[] = [
     {
