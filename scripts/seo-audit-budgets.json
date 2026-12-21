@@ -1,8 +1,8 @@
 {
-  "maxTotalJsBytes": null,
+  "maxTotalJsBytes": 1048576,
   "maxTotalCssBytes": null,
   "maxTotalImageBytes": null,
-  "maxLargestJsBytes": null,
+  "maxLargestJsBytes": 524288,
   "maxFileBytes": {
     "assets/web_icon.svg": 10240,
     "assets/images/grow_money.webp": 40960,
