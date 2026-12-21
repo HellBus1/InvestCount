@@ -67,7 +67,7 @@ export const blogPosts: BlogPostMeta[] = [
     description:
       'Pahami beda deposito ARO, Non-ARO, dan ARO+ lengkap dengan simulasi bunga bersih 3 tahun (selisih Rp700 rb+ setelah pajak 20%) & cara ubah tanpa penalti.',
     date: '2026-11-25',
-    readTime: '5 menit',
+    readTime: '6 menit',
     category: 'Dasar Deposito',
     image: '/assets/blog/deposito-aro-vs-non-aro.webp',
     keywords: [
