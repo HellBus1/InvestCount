@@ -63,9 +63,9 @@ export const blogPosts: BlogPostMeta[] = [
   },
   {
     slug: 'deposito-aro-vs-non-aro',
-    title: 'Perbedaan Deposito ARO, Non-ARO & ARO+ (Simulasi 2026)',
+    title: 'Deposito ARO vs Non-ARO & ARO+: Bedanya & Simulasi 2026',
     description:
-      'Bingung pilih ARO, Non-ARO, atau ARO+? Lihat tabel simulasi 3 tahun (selisih Rp700 rb+) dan cara ubah ke Non-ARO tanpa penalti. Cek hitungannya di sini.',
+      'Pahami beda deposito ARO, Non-ARO, dan ARO+ lengkap dengan simulasi bunga bersih 3 tahun (selisih Rp700 rb+ setelah pajak 20%) & cara ubah tanpa penalti.',
     date: '2026-11-25',
     readTime: '5 menit',
     category: 'Dasar Deposito',

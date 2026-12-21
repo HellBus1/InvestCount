@@ -245,4 +245,40 @@ describe('Shared SEO metadata and JSON-LD contract', () => {
     expect(prerenderSource).toContain('resolveSeoHead(route)')
     expect(prerenderSource).not.toContain('homeGraph')
   })
+
+  test('CTR cohort 1 pages enforce <=60-char titles, <=156-char descriptions, and MDX parity', () => {
+    const cohortPaths = [
+      '/kalkulator-deposito/krom-bank/',
+      '/kalkulator-deposito/bank-jago/',
+      '/kalkulator-deposito/bca/',
+      '/kalkulator-deposito/seabank/',
+      '/kalkulator-deposito/bni/',
+      '/blog/deposito-aro-vs-non-aro/'
+    ]
+
+    const routesByPath = new Map(getAllSeoRoutes().map((route) => [route.path, route]))
+    const seenTitles = new Set<string>()
+    const seenDescriptions = new Set<string>()
+
+    for (const routePath of cohortPaths) {
+      const route = routesByPath.get(routePath)
+      expect(route).toBeDefined()
+      const resolved = resolveSeoHead(route!)
+      expect(resolved.title.length).toBeLessThanOrEqual(60)
+      expect(resolved.description.length).toBeLessThanOrEqual(156)
+      expect(seenTitles.has(resolved.title)).toBe(false)
+      expect(seenDescriptions.has(resolved.description)).toBe(false)
+      seenTitles.add(resolved.title)
+      seenDescriptions.add(resolved.description)
+    }
+
+    const aroPost = blogPosts.find((post) => post.slug === 'deposito-aro-vs-non-aro')
+    expect(aroPost).toBeDefined()
+    const aroMdx = fs.readFileSync(
+      path.resolve(__dirname, '../../src/content/blog/deposito-aro-vs-non-aro.mdx'),
+      'utf-8'
+    )
+    expect(aroMdx).toContain(`title: '${aroPost!.title}'`)
+    expect(aroMdx).toContain(`'${aroPost!.description}'`)
+  })
 })
