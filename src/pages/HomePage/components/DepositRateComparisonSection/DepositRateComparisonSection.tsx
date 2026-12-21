@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion'
 import React, { useState, useEffect, useCallback, useMemo } from 'react'
 import {
   BarChart,
@@ -18,8 +17,7 @@ import {
   CustomYAxisProps,
   CustomTooltipProps
 } from './depositRateComparisonProps'
-import { getImagePath, getProductName } from '@/services/inputServices'
-import { containerVariants, childVariants } from '@/constants/animations'
+import { getImagePath, getProductName, getRupiahFormat } from '@/services/inputServices'
 import Icon from '@/components/Icon/Icon'
 import { SectionGuideHeaderMeta } from '@/components/SectionGuideModal/SectionGuideModal'
 import {
@@ -45,14 +43,6 @@ const getDisplayLabel = (bankName: string, category: BankCategory): string => {
     return productName
   }
   return bank
-}
-
-const formatMinBalance = (amount: number): string => {
-  if (amount >= 1_000_000) {
-    const jt = amount / 1_000_000
-    return `Rp${jt.toLocaleString('id-ID', { maximumFractionDigits: 1 })} jt`
-  }
-  return `Rp${(amount / 1_000).toLocaleString('id-ID')} rb`
 }
 
 const renderLpsLineLabel = (
@@ -156,7 +146,6 @@ const DepositRateComparisonSection = ({
   const [tenure, setTenure] = useState('1')
   const [minBalance, setMinBalance] = useState(0)
   const [sortBy, setSortBy] = useState('rate')
-  const [isDetailOpen, setIsDetailOpen] = useState(false)
   const [isSmallScreen, setIsSmallScreen] = useState(false)
 
   const typedBankData = bankDepositoDatas as Bank[]
@@ -203,6 +192,68 @@ const DepositRateComparisonSection = ({
     () => data.filter((item) => !item.lps.isGuaranteed).length,
     [data]
   )
+
+  const tierRows = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase()
+    const rows = typedBankData
+      .filter((tier) => {
+        if (categoryFilter !== 'all' && tier.category !== categoryFilter) {
+          return false
+        }
+        if (minBalance > 0 && tier.minBalance > minBalance) {
+          return false
+        }
+        if (query) {
+          const { bank, productName } = getProductName(tier.bankName)
+          const displayName = bank === productName ? bank : `${bank} (${productName})`
+          return (
+            bank.toLowerCase().includes(query) ||
+            productName.toLowerCase().includes(query) ||
+            displayName.toLowerCase().includes(query) ||
+            tier.bankName.toLowerCase().includes(query) ||
+            BANK_CATEGORY_LABELS[tier.category].toLowerCase().includes(query)
+          )
+        }
+        return true
+      })
+      .map((tier) => {
+        const { bank, productName } = getProductName(tier.bankName)
+        const displayName = bank === productName ? bank : `${bank} (${productName})`
+        const effectiveBalance = minBalance > 0 ? minBalance : tier.minBalance
+        const tenorRates = [tier.rates['1'], tier.rates['3'], tier.rates['6'], tier.rates['12']]
+        const maxEval = evaluateLpsStatus(Math.max(...tenorRates), tier.category, effectiveBalance)
+        const minEval = evaluateLpsStatus(Math.min(...tenorRates), tier.category, effectiveBalance)
+        const lpsTierStatus: 'guaranteed' | 'partial' | 'unguaranteed' = maxEval.isGuaranteed
+          ? 'guaranteed'
+          : minEval.isGuaranteed
+            ? 'partial'
+            : 'unguaranteed'
+
+        return {
+          tier,
+          bank,
+          displayName,
+          lpsTierStatus,
+          lpsReason: maxEval.reason || minEval.reason
+        }
+      })
+
+    if (sortBy === 'name') {
+      rows.sort(
+        (a, b) =>
+          a.displayName.localeCompare(b.displayName) || a.tier.minBalance - b.tier.minBalance
+      )
+    } else {
+      rows.sort(
+        (a, b) =>
+          b.tier.rates[tenure] - a.tier.rates[tenure] ||
+          a.tier.minBalance - b.tier.minBalance ||
+          a.displayName.localeCompare(b.displayName)
+      )
+    }
+
+    return rows
+  }, [typedBankData, categoryFilter, minBalance, searchQuery, sortBy, tenure])
 
   const rowHeight = isSmallScreen ? 44 : 54
   const chartHeight = Math.max(280, data.length * rowHeight + (isSmallScreen ? 48 : 52))
@@ -352,17 +403,13 @@ const DepositRateComparisonSection = ({
   const exceedsBalanceCap = minBalance > LPS_RATES.maxGuaranteedBalance
 
   return (
-    <motion.section
+    <section
       id='perbandingan-deposito'
       className='py-16 md:py-24 bg-white border-t border-slate-200/80 w-full'
-      initial='hidden'
-      whileInView='visible'
-      viewport={{ once: true, amount: 0.1 }}
-      variants={containerVariants}
     >
       <div className='layout'>
         {/* Section Header */}
-        <motion.div className='text-center max-w-2xl mx-auto mb-8' variants={childVariants}>
+        <div className='text-center max-w-2xl mx-auto mb-8'>
           <SectionGuideHeaderMeta sectionId='comparison' />
           <h2 className='text-2xl sm:text-3xl md:text-4xl font-bold font-display text-slate-900 mb-3'>
             Perbandingan Bunga Deposito Bank
@@ -371,10 +418,10 @@ const DepositRateComparisonSection = ({
             Bandingkan suku bunga deposito bank digital, bank konvensional, dan BPR lengkap dengan
             status penjaminan LPS. Klik ikon bank untuk membuka RIPLAY resmi.
           </p>
-        </motion.div>
+        </div>
 
         {/* Category Switcher Tabs */}
-        <motion.div className='max-w-4xl mx-auto mb-5 flex justify-center' variants={childVariants}>
+        <div className='max-w-4xl mx-auto mb-5 flex justify-center'>
           <div
             role='tablist'
             aria-label='Kategori Bank Deposito'
@@ -407,13 +454,10 @@ const DepositRateComparisonSection = ({
               )
             })}
           </div>
-        </motion.div>
+        </div>
 
         {/* Filter Controls */}
-        <motion.div
-          className='max-w-4xl mx-auto p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/80 shadow-card mb-6 grid grid-cols-1 sm:grid-cols-3 gap-4'
-          variants={childVariants}
-        >
+        <div className='max-w-4xl mx-auto p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/80 shadow-card mb-6 grid grid-cols-1 sm:grid-cols-3 gap-4'>
           <div className='sm:col-span-3'>
             <label
               htmlFor='bankSearch'
@@ -506,10 +550,10 @@ const DepositRateComparisonSection = ({
               <option value='name'>Nama Bank (A–Z)</option>
             </select>
           </div>
-        </motion.div>
+        </div>
 
         {/* LPS Legend & Alert Bar */}
-        <motion.div className='max-w-4xl mx-auto mb-6 space-y-3' variants={childVariants}>
+        <div className='max-w-4xl mx-auto mb-6 space-y-3'>
           <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 px-4 py-3 rounded-xl bg-white border border-slate-200/90 text-xs'>
             <div className='flex flex-wrap items-center gap-x-4 gap-y-2'>
               <span className='inline-flex items-center gap-1.5 font-semibold text-slate-700 whitespace-nowrap'>
@@ -563,10 +607,10 @@ const DepositRateComparisonSection = ({
               </p>
             </div>
           )}
-        </motion.div>
+        </div>
 
-        {/* Chart View */}
-        <motion.div className='max-w-4xl mx-auto space-y-5' variants={childVariants}>
+        {/* Chart View & Semantic Rate Table */}
+        <div className='max-w-4xl mx-auto space-y-5'>
           <div className='p-3 sm:p-6 rounded-2xl bg-white border border-slate-200/80 shadow-card'>
             {data.length === 0 ? (
               <div className='py-12 px-4 text-center space-y-3'>
@@ -691,154 +735,202 @@ const DepositRateComparisonSection = ({
             )}
           </div>
 
-          {/* Collapsible Interactive Rate List with Clickable RIPLAY Icons */}
-          <div className='rounded-2xl bg-white border border-slate-200/80 shadow-card overflow-hidden'>
-            <button
-              type='button'
-              onClick={() => setIsDetailOpen((prev) => !prev)}
-              aria-expanded={isDetailOpen}
-              aria-controls='rate-details-list'
-              className='w-full px-4 sm:px-6 py-4 bg-slate-50 hover:bg-slate-100/80 transition-colors flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500'
-            >
+          {/* Semantic Default-Open Audited Rate Table (Crawlable Without JS) */}
+          <details
+            open
+            className='group rounded-2xl bg-white border border-slate-200/80 shadow-card overflow-hidden'
+          >
+            <summary className='w-full px-4 sm:px-6 py-4 bg-slate-50 hover:bg-slate-100/80 transition-colors flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-left cursor-pointer list-none [&::-webkit-details-marker]:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500'>
               <div className='min-w-0'>
                 <h3 className='text-sm font-bold text-slate-900'>
-                  Rincian Rate &amp; Status LPS ({data.length} Produk)
+                  Tabel Lengkap Suku Bunga &amp; Status LPS ({tierRows.length} Tier • {data.length}{' '}
+                  Produk)
                 </h3>
                 <p className='text-xs text-slate-500 mt-0.5'>
-                  {isDetailOpen
-                    ? 'Klik Simulasikan untuk menghitung di kalkulator atau klik ikon bank menuju RIPLAY resmi'
-                    : 'Buka untuk melihat minimal penempatan, status LPS, simulasi ke kalkulator, dan RIPLAY resmi'}
+                  Seluruh tier deposito diaudit lengkap dengan tenor 1–12 bulan, minimal penempatan,
+                  status LPS, dan tautan RIPLAY resmi.
                 </p>
               </div>
-              <span className='self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 flex-shrink-0 whitespace-nowrap'>
-                <span>{isDetailOpen ? 'Sembunyikan' : 'Lihat Rincian'}</span>
+              <span
+                aria-hidden='true'
+                className='self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 flex-shrink-0 whitespace-nowrap'
+              >
+                <span className='group-open:hidden'>Lihat Tabel</span>
+                <span className='hidden group-open:inline'>Sembunyikan</span>
                 <Icon
                   name='chevron-down'
-                  className={`w-4 h-4 text-slate-500 transition-transform duration-200 ${
-                    isDetailOpen ? 'rotate-180' : ''
-                  }`}
+                  className='w-4 h-4 text-slate-500 transition-transform duration-200 group-open:rotate-180'
                 />
               </span>
-            </button>
+            </summary>
 
-            {isDetailOpen && (
-              <div
-                id='rate-details-list'
-                className='divide-y divide-slate-100 border-t border-slate-200/80'
-              >
-                {data.length === 0 ? (
-                  <div className='px-4 sm:px-6 py-6 text-center text-xs text-slate-500'>
-                    Tidak ada produk yang cocok dengan pencarian atau filter saat ini.
-                  </div>
-                ) : (
-                  data.map((item) => (
-                    <div
-                      key={item.displayName}
-                      className='px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/80 transition-colors'
-                    >
-                      <div className='flex items-center gap-3 sm:gap-3.5 min-w-0'>
-                        <a
-                          href={item.website}
-                          target='_blank'
-                          rel='noopener noreferrer'
-                          aria-label={`Buka RIPLAY dan halaman produk deposito ${item.displayName}`}
-                          title={`Buka RIPLAY / produk deposito resmi ${item.displayName}`}
-                          className='w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-slate-50 border border-slate-200 hover:border-brand-400 hover:bg-brand-50/40 flex items-center justify-center flex-shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500'
-                        >
-                          <img
-                            src={getImagePath(item.logo)}
-                            alt={`Logo ${item.bank}`}
-                            width={28}
-                            height={28}
-                            loading='lazy'
-                            className='w-6 h-6 sm:w-7 sm:h-7 object-contain'
-                          />
-                        </a>
-                        <div className='min-w-0 flex-1'>
-                          <div className='flex flex-wrap items-center gap-x-2 gap-y-1'>
+            <div id='rate-details-list' className='border-t border-slate-200/80 overflow-x-auto'>
+              {tierRows.length === 0 ? (
+                <div className='px-4 sm:px-6 py-6 text-center text-xs text-slate-500'>
+                  Tidak ada produk yang cocok dengan pencarian atau filter saat ini.
+                </div>
+              ) : (
+                <table
+                  data-audited-rate-table='true'
+                  className='w-full text-left border-collapse text-xs sm:text-sm'
+                >
+                  <caption className='sr-only'>
+                    Tabel suku bunga deposito 35 produk bank dan BPR (50 tier diaudit) dengan tenor
+                    1, 3, 6, dan 12 bulan, minimal penempatan, dan status penjaminan LPS.
+                  </caption>
+                  <thead className='bg-slate-50/80 text-slate-700 border-b border-slate-200 font-semibold'>
+                    <tr>
+                      <th scope='col' className='py-3 px-4 min-w-[200px]'>
+                        Produk &amp; Tier
+                      </th>
+                      <th scope='col' className='py-3 px-3 text-right whitespace-nowrap'>
+                        Min. Penempatan
+                      </th>
+                      <th scope='col' className='py-3 px-2.5 text-right whitespace-nowrap'>
+                        1 Bln
+                      </th>
+                      <th scope='col' className='py-3 px-2.5 text-right whitespace-nowrap'>
+                        3 Bln
+                      </th>
+                      <th scope='col' className='py-3 px-2.5 text-right whitespace-nowrap'>
+                        6 Bln
+                      </th>
+                      <th scope='col' className='py-3 px-2.5 text-right whitespace-nowrap'>
+                        12 Bln
+                      </th>
+                      <th scope='col' className='py-3 px-3 text-right whitespace-nowrap'>
+                        Status LPS
+                      </th>
+                      {onSimulateInCalculator && (
+                        <th scope='col' className='py-3 px-4 text-right whitespace-nowrap'>
+                          Aksi
+                        </th>
+                      )}
+                    </tr>
+                  </thead>
+                  <tbody className='divide-y divide-slate-100'>
+                    {tierRows.map(({ tier, bank, displayName, lpsTierStatus, lpsReason }) => (
+                      <tr
+                        key={`${tier.bankName}-${tier.minBalance}`}
+                        data-audited-tier-row='true'
+                        data-bank-name={tier.bankName}
+                        data-min-balance={tier.minBalance}
+                        className='hover:bg-slate-50/80 transition-colors'
+                      >
+                        <td className='py-3 px-4'>
+                          <div className='flex items-center gap-2.5 min-w-0'>
                             <a
-                              href={item.website}
+                              href={tier.website}
                               target='_blank'
                               rel='noopener noreferrer'
-                              className='text-sm font-bold text-slate-900 hover:text-brand-600 transition-colors inline-flex items-center gap-1 max-w-full'
+                              aria-label={`Buka RIPLAY dan halaman produk deposito ${displayName}`}
+                              title={`Buka RIPLAY / produk deposito resmi ${displayName}`}
+                              className='w-8 h-8 rounded-lg bg-slate-50 border border-slate-200 hover:border-brand-400 hover:bg-brand-50/40 flex items-center justify-center flex-shrink-0 transition-colors'
                             >
-                              <span className='truncate'>{item.displayName}</span>
-                              <Icon
-                                name='external-link'
-                                className='w-3 h-3 text-slate-400 flex-shrink-0'
+                              <img
+                                src={getImagePath(tier.logoUrl)}
+                                alt={`Logo ${bank}`}
+                                width={22}
+                                height={22}
+                                loading='lazy'
+                                className='w-5 h-5 object-contain'
                               />
                             </a>
-                            <span className='px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[11px] font-medium whitespace-nowrap'>
-                              {BANK_CATEGORY_LABELS[item.category]}
-                            </span>
+                            <div className='min-w-0'>
+                              <a
+                                href={tier.website}
+                                target='_blank'
+                                rel='noopener noreferrer'
+                                className='font-bold text-slate-900 hover:text-brand-600 transition-colors inline-flex items-center gap-1'
+                              >
+                                <span>{displayName}</span>
+                                <Icon
+                                  name='external-link'
+                                  className='w-3 h-3 text-slate-400 flex-shrink-0'
+                                />
+                              </a>
+                              <div className='text-[11px] text-slate-500 mt-0.5'>
+                                {BANK_CATEGORY_LABELS[tier.category]}
+                              </div>
+                            </div>
                           </div>
-                          <p className='text-xs text-slate-500 mt-0.5'>
-                            Minimal penempatan mulai {formatMinBalance(item.minBalance)}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className='flex flex-wrap items-center justify-between sm:justify-end gap-2.5 sm:gap-3 pt-2 sm:pt-0 border-t border-slate-100 sm:border-t-0'>
-                        {item.lps.isGuaranteed ? (
-                          <span className='inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-semibold whitespace-nowrap'>
-                            <Icon name='shield-check' className='w-3.5 h-3.5 flex-shrink-0' />
-                            <span>Dijamin LPS</span>
-                          </span>
-                        ) : (
-                          <span
-                            title={item.lps.reason || 'Tidak dijamin LPS'}
-                            className='inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold whitespace-nowrap'
-                          >
-                            <Icon
-                              name='alert-triangle'
-                              className='w-3.5 h-3.5 text-rose-500 flex-shrink-0'
-                            />
-                            <span>Tidak Dijamin LPS</span>
-                            {item.lps.shortReason && (
-                              <span className='hidden md:inline text-rose-600 font-normal'>
-                                ({item.lps.shortReason})
-                              </span>
-                            )}
-                          </span>
-                        )}
-
-                        <div
-                          className={`font-mono text-sm sm:text-base font-bold tabular-nums min-w-[60px] text-right whitespace-nowrap ${
-                            item.lps.isGuaranteed ? 'text-brand-700' : 'text-rose-600'
-                          }`}
-                        >
-                          {formatPercentId(item.interest)}%
-                        </div>
-
+                        </td>
+                        <td className='py-3 px-3 font-mono text-slate-700 text-right whitespace-nowrap tabular-nums'>
+                          {getRupiahFormat(tier.minBalance)}
+                        </td>
+                        <td className='py-3 px-2.5 font-mono font-semibold text-slate-900 text-right whitespace-nowrap tabular-nums'>
+                          {formatPercentId(tier.rates['1'])}%
+                        </td>
+                        <td className='py-3 px-2.5 font-mono font-semibold text-slate-900 text-right whitespace-nowrap tabular-nums'>
+                          {formatPercentId(tier.rates['3'])}%
+                        </td>
+                        <td className='py-3 px-2.5 font-mono font-semibold text-slate-900 text-right whitespace-nowrap tabular-nums'>
+                          {formatPercentId(tier.rates['6'])}%
+                        </td>
+                        <td className='py-3 px-2.5 font-mono font-semibold text-slate-900 text-right whitespace-nowrap tabular-nums'>
+                          {formatPercentId(tier.rates['12'])}%
+                        </td>
+                        <td className='py-3 px-3 text-right whitespace-nowrap'>
+                          {lpsTierStatus === 'guaranteed' ? (
+                            <span className='inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-[11px] font-semibold'>
+                              <Icon name='shield-check' className='w-3 h-3 flex-shrink-0' />
+                              <span>Dijamin LPS</span>
+                            </span>
+                          ) : lpsTierStatus === 'partial' ? (
+                            <span
+                              title={lpsReason || 'Sebagian tenor dijamin LPS'}
+                              className='inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold'
+                            >
+                              <Icon
+                                name='alert-triangle'
+                                className='w-3 h-3 text-amber-600 flex-shrink-0'
+                              />
+                              <span>Sebagian Tenor LPS</span>
+                            </span>
+                          ) : (
+                            <span
+                              title={lpsReason || 'Tidak dijamin LPS'}
+                              className='inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-semibold'
+                            >
+                              <Icon
+                                name='alert-triangle'
+                                className='w-3 h-3 text-rose-500 flex-shrink-0'
+                              />
+                              <span>Tidak Dijamin LPS</span>
+                            </span>
+                          )}
+                        </td>
                         {onSimulateInCalculator && (
-                          <button
-                            type='button'
-                            onClick={() =>
-                              onSimulateInCalculator({
-                                interestRate: String(item.interest),
-                                holdingMonths: tenure,
-                                amount: String(
-                                  minBalance > 0
-                                    ? Math.max(minBalance, item.minBalance, 1_000_000)
-                                    : Math.max(item.minBalance, 10_000_000)
-                                ),
-                                sourceBank: item.displayName
-                              })
-                            }
-                            aria-label={`Simulasikan ${item.displayName} di kalkulator`}
-                            className='inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-brand-600 text-white text-xs font-semibold transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500'
-                          >
-                            <Icon name='calculator' className='w-3.5 h-3.5' />
-                            <span>Simulasikan</span>
-                          </button>
+                          <td className='py-3 px-4 text-right whitespace-nowrap'>
+                            <button
+                              type='button'
+                              onClick={() =>
+                                onSimulateInCalculator({
+                                  interestRate: String(tier.rates[tenure]),
+                                  holdingMonths: tenure,
+                                  amount: String(
+                                    minBalance > 0
+                                      ? Math.max(minBalance, tier.minBalance, 1_000_000)
+                                      : Math.max(tier.minBalance, 10_000_000)
+                                  ),
+                                  sourceBank: displayName
+                                })
+                              }
+                              aria-label={`Simulasikan ${displayName} minimal ${getRupiahFormat(tier.minBalance)} di kalkulator`}
+                              className='inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-brand-600 text-white text-xs font-semibold transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500'
+                            >
+                              <Icon name='calculator' className='w-3.5 h-3.5' />
+                              <span>Simulasikan</span>
+                            </button>
+                          </td>
                         )}
-                      </div>
-                    </div>
-                  ))
-                )}
-              </div>
-            )}
-          </div>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+            </div>
+          </details>
 
           {/* Audit Verification & Timestamp Strip */}
           <div className='px-4 py-3 rounded-xl bg-white border border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-600'>
@@ -854,9 +946,9 @@ const DepositRateComparisonSection = ({
               <span>Audit: {LPS_RATES.dataUpdatedLabel}</span>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
-    </motion.section>
+    </section>
   )
 }
 
