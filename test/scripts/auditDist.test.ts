@@ -131,17 +131,17 @@ const runAudit = (distDir: string, budgetsPath?: string) => {
   })
 }
 
+let fixture: FixtureDist
+
+beforeEach(() => {
+  fixture = createFixture()
+})
+
+afterEach(() => {
+  fixture.cleanup()
+})
+
 describe('static-output SEO audit', () => {
-  let fixture: FixtureDist
-
-  beforeEach(() => {
-    fixture = createFixture()
-  })
-
-  afterEach(() => {
-    fixture.cleanup()
-  })
-
   test('passes valid static output and reports baseline asset sizes', () => {
     const result = runAudit(fixture.dir)
 
@@ -163,16 +163,6 @@ const combinedOutput = (result: ReturnType<typeof runAudit>): string =>
   `${result.stdout}\n${result.stderr}`
 
 describe('static-output SEO audit failures', () => {
-  let fixture: FixtureDist
-
-  beforeEach(() => {
-    fixture = createFixture()
-  })
-
-  afterEach(() => {
-    fixture.cleanup()
-  })
-
   test('fails on duplicate titles and descriptions across indexable pages', () => {
     const aboutPath = path.join(fixture.dir, 'tentang/index.html')
     let about = readFile(aboutPath)
@@ -231,6 +221,10 @@ describe('static-output SEO audit failures', () => {
       `<meta property="og:url" content="${BASE_URL}/tentang/" />`,
       `<meta property="og:url" content="${BASE_URL}/other/" />`
     )
+    about = about.replace(
+      '</head>',
+      `    <link rel="alternate" hreflang="fr-FR" href="${BASE_URL}/other/" />\n  </head>`
+    )
     writeFile(aboutPath, about)
 
     const result = runAudit(fixture.dir)
@@ -240,6 +234,7 @@ describe('static-output SEO audit failures', () => {
     expect(output).toContain('robots meta must include index and follow')
     expect(output).toContain('robots meta must not contain noindex')
     expect(output).toContain('hreflang="id-ID" href must match canonical')
+    expect(output).toContain('hreflang="fr-FR" href must match canonical')
     expect(output).toContain('og:url must match canonical')
   })
 
@@ -260,7 +255,7 @@ describe('static-output SEO audit failures', () => {
   test('fails when the 404 page breaks its noindex contract or appears in the sitemap', () => {
     const notFoundPath = path.join(fixture.dir, '404.html')
     let notFound = readFile(notFoundPath)
-    notFound = notFound.replace('noindex, follow', 'index, follow')
+    notFound = notFound.replace('noindex, follow', 'noindex, index, follow')
     notFound = notFound.replace(
       '</head>',
       `    <link rel="canonical" href="${BASE_URL}/404.html" />
@@ -304,7 +299,10 @@ describe('static-output SEO audit failures', () => {
     const homePath = path.join(fixture.dir, 'index.html')
     let home = readFile(homePath)
     home = home.replace('href="/tentang/"', 'href="/tentang"')
-    home = home.replace('<a href="/assets/app.js">JS</a>', '<a href="/assets/app.js">JS</a> <a href="/old">Lama</a>')
+    home = home.replace(
+      '<a href="/assets/app.js">JS</a>',
+      '<a href="/assets/app.js">JS</a> <a href="/old">Lama</a> <a href="/blog/suku-bunga-5.75">Rate</a>'
+    )
     writeFile(homePath, home)
 
     const result = runAudit(fixture.dir)
@@ -312,6 +310,7 @@ describe('static-output SEO audit failures', () => {
     expect(result.status).toBe(1)
     const output = combinedOutput(result)
     expect(output).toContain('internal link "/tentang" must end with a trailing slash')
+    expect(output).toContain('internal link "/blog/suku-bunga-5.75" must end with a trailing slash')
     expect(output).toContain('points to retired redirect target "/old"')
   })
 
@@ -335,7 +334,7 @@ describe('static-output SEO audit failures', () => {
       budgetsPath,
       JSON.stringify({
         maxTotalJsBytes: 1024,
-        maxFileBytes: { 'assets/hero.webp': 1000 }
+        maxFileBytes: { 'assets/hero.webp': 1000, 'assets/missing.webp': 100 }
       })
     )
 
@@ -345,6 +344,7 @@ describe('static-output SEO audit failures', () => {
     const output = combinedOutput(result)
     expect(output).toContain('Asset budget maxTotalJsBytes exceeded')
     expect(output).toContain('Asset budget maxFileBytes["assets/hero.webp"] exceeded')
+    expect(output).toContain('Asset budget maxFileBytes["assets/missing.webp"] references a missing asset')
   })
 
   test('fails cleanly when the dist directory does not exist', () => {
