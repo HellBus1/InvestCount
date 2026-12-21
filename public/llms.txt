@@ -31,6 +31,8 @@ InvestCount (https://investtcount.mattrmost.com/) adalah platform kalkulator dep
 - [Kalkulator Deposito Danamon](https://investtcount.mattrmost.com/kalkulator-deposito/danamon/): Simulasi D-Bank Pro Danamon tenor 1–12 bulan.
 - [Kalkulator Deposito OCBC](https://investtcount.mattrmost.com/kalkulator-deposito/ocbc/): Simulasi Deposito Berjangka OCBC 3,25%–3,75% p.a. (dijamin LPS).
 - [Kalkulator Deposito BPR (Dijamin LPS 6,25%)](https://investtcount.mattrmost.com/kalkulator-deposito/bpr/): Perbandingan 7 BPR berizin OJK (BPR Supra, Universal BPR, BPR KS, BPR Lestari, BPR Hasamitra, BPR Kredit Mandiri, Bank Eka).
+- [Kalkulator Deposito BPR Supra](https://investtcount.mattrmost.com/kalkulator-deposito/bpr-supra/): Simulasi Deposito Supra 5,75%–6,25% p.a. (min. Rp1 juta, 100% dijamin LPS).
+- [Kalkulator Deposito BPR Lestari](https://investtcount.mattrmost.com/kalkulator-deposito/bpr-lestari/): Simulasi DepositoGo BPR Lestari 5,50%–6,00% p.a. (min. Rp8 juta, 100% dijamin LPS).
 
 ## Panduan & Metodologi
 - [Sumber Data & Metodologi Rumus](https://investtcount.mattrmost.com/sumber-data/)
@@ -41,6 +43,7 @@ InvestCount (https://investtcount.mattrmost.com/) adalah platform kalkulator dep
 - [Perbedaan Deposito ARO, Non-ARO, dan ARO+](https://investtcount.mattrmost.com/blog/deposito-aro-vs-non-aro/)
 - [Pajak Bunga Deposito 20%](https://investtcount.mattrmost.com/blog/pajak-deposito-20-persen/)
 - [Pengaruh Inflasi terhadap Bunga Deposito](https://investtcount.mattrmost.com/blog/inflasi-dan-deposito/)
+- [Simulasi Deposito Berjangka 2026](https://investtcount.mattrmost.com/blog/simulasi-deposito-berjangka-2026/)
 
 ## Rujukan Regulator Resmi
 - Lembaga Penjamin Simpanan (LPS): https://www.lps.go.id

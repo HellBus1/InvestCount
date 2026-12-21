@@ -1,0 +1,78 @@
+export const meta = {
+  title: 'Simulasi Deposito Berjangka 2026: Tabel Bersih & LPS',
+  description:
+    'Simulasi deposito berjangka 2026 untuk modal Rp10 juta–Rp100 juta setelah pajak 20%: bandingkan bank BUMN/BCA, BPR LPS 6,25%, dan bank digital 7,50%.',
+  date: '2026-12-21',
+  readTime: '6 menit',
+  category: 'Dasar Deposito',
+  image: '/assets/blog/cara-menghitung-bunga-deposito.webp'
+}
+
+**Jawaban singkat:** Pada **simulasi deposito berjangka 2026** (basis 30/365 hari, setelah PPh Final 20%), modal **Rp100 juta** tenor **12 bulan** menghasilkan bunga bersih sekitar **Rp2.367.123** di bank konvensional (3,00% p.a., dijamin LPS), **Rp4.931.507** di BPR (6,25% p.a., dijamin LPS), atau **Rp5.917.808** di bank digital (7,50% p.a., tidak dijamin LPS). Untuk total simpanan **≤ Rp7.500.000**, bunga deposito bebas pajak (**0% PPh**).
+
+Ingin langsung menghitung nominal dan tenor Anda sendiri? Gunakan **[Kalkulator Deposito InvestCount](/)** atau bandingkan langsung di halaman khusus [BCA](/kalkulator-deposito/bca/), [Bank Mandiri](/kalkulator-deposito/mandiri/), [BPR (Dijamin LPS)](/kalkulator-deposito/bpr/), [BPR Supra](/kalkulator-deposito/bpr-supra/), [BPR Lestari](/kalkulator-deposito/bpr-lestari/), [SeaBank](/kalkulator-deposito/seabank/), dan [Krom Bank](/kalkulator-deposito/krom-bank/).
+
+## 1. Rumus Dasar Simulasi Deposito Berjangka
+
+Sebagian besar bank di Indonesia menghitung bunga deposito berjangka dengan basis hari aktual (**30/365** per bulan atau **360/365** untuk 12 bulan):
+
+- **Bunga Kotor** = `Pokok × Suku Bunga p.a. × (Jumlah Hari / 365)`
+- **PPh Final (PP No. 131 Tahun 2000)** = `20% × Bunga Kotor` (jika total simpanan di satu bank > Rp7.500.000; **0%** jika ≤ Rp7.500.000)
+- **Bunga Bersih** = `Bunga Kotor - Pajak`
+
+Untuk detail rumus bulanan vs harian dan cara pelaporan SPT, baca [Cara Menghitung Bunga Deposito Setelah Pajak 20%](/blog/cara-menghitung-bunga-deposito/) dan [Aturan Pajak Deposito 20%](/blog/pajak-deposito-20-persen/).
+
+## 2. Tabel Simulasi Deposito Berjangka 2026 (Tenor 12 Bulan, Basis 30/365)
+
+Berikut perbandingan estimasi bunga bersih untuk tenor 12 bulan (360 hari) menggunakan suku bunga hasil audit RIPLAY per 23 November 2026 dan batas **TBP LPS periode 1 Oktober 2026 – 31 Januari 2027** (Bank Umum **3,75% p.a.**, BPR **6,25% p.a.**):
+
+| Kategori Produk | Contoh Bunga p.a. | Status LPS | Modal Rp10 Juta (Bersih/Thn) | Modal Rp50 Juta (Bersih/Thn) | Modal Rp100 Juta (Bersih/Thn) |
+|---|---|---|---|---|---|
+| **Bank Konvensional (BCA / BUMN)** | 3,00% | Dijamin (≤ 3,75%) | ~Rp236.712 | ~Rp1.183.562 | ~Rp2.367.123 |
+| **BPR Lestari (DepositoGo)** | 6,00% | Dijamin (≤ 6,25%) | ~Rp473.425 | ~Rp2.367.123 | ~Rp4.734.247 |
+| **BPR Supra (Deposito Supra)** | 6,25% | Dijamin (≤ 6,25%) | ~Rp493.151 | ~Rp2.465.753 | ~Rp4.931.507 |
+| **Bank Digital (Krom / SuperBank)** | 7,50% | Tidak Dijamin (> 3,75%) | ~Rp591.781 | ~Rp2.958.904 | ~Rp5.917.808 |
+
+*Catatan: Seluruh nominal di atas > Rp7,5 juta sehingga sudah dipotong PPh Final 20%.*
+
+## 3. Contoh Perhitungan Lengkap (Worked Examples)
+
+### Contoh A: Modal Rp5 Juta di BPR Supra (Bebas Pajak 0%)
+
+- **Pokok**: Rp5.000.000 (≤ Rp7.500.000 → **0% PPh Final**)
+- **Suku Bunga**: 6,25% p.a. (tenor 12 bulan di [Kalkulator Deposito BPR Supra](/kalkulator-deposito/bpr-supra/))
+- **Bunga Kotor (360/365)**: `Rp5.000.000 × 6,25% × (360 / 365)` = **Rp308.219**
+- **Pajak PPh**: **Rp0**
+- **Bunga Bersih Diterima**: **Rp308.219** (~Rp25.685 per 30 hari)
+
+### Contoh B: Modal Rp100 Juta di BPR Lestari (Tenor 12 Bulan, Dijamin LPS)
+
+- **Pokok**: Rp100.000.000 (> Rp7.500.000 → **PPh Final 20%**)
+- **Suku Bunga**: 6,00% p.a. (di [Kalkulator Deposito BPR Lestari](/kalkulator-deposito/bpr-lestari/))
+- **Bunga Kotor (360/365)**: `Rp100.000.000 × 6,00% × (360 / 365)` = **Rp5.917.808**
+- **Pajak PPh 20%**: **Rp1.183.562**
+- **Bunga Bersih Diterima**: **Rp4.734.247** (~Rp394.521 per 30 hari)
+
+### Contoh C: Modal Rp100 Juta di Krom Bank vs Bank Mandiri (Tenor 1 Bulan)
+
+- **[Bank Mandiri](/kalkulator-deposito/mandiri/) (2,25% p.a., dijamin LPS)**: bunga bersih 30 hari sekitar **Rp147.945**.
+- **[Krom Bank](/kalkulator-deposito/krom-bank/) (6,75% p.a., tidak dijamin LPS)**: bunga bersih 30 hari sekitar **Rp443.836**.
+
+Selisih imbal hasil bank digital memang besar, tetapi selalu pertimbangkan risiko Non-LPS untuk dana darurat atau dana jangka panjang.
+
+## 4. Memilih Mode Non-ARO, ARO, atau ARO+
+
+Saat membuka deposito berjangka, Anda juga perlu memilih instruksi jatuh tempo:
+
+- **Non-ARO**: pokok dan bunga cair ke rekening saat jatuh tempo.
+- **ARO (Pokok)**: hanya pokok yang diperpanjang otomatis; bunga masuk rekening.
+- **ARO+ (Pokok + Bunga)**: bunga ikut digulung menjadi pokok baru sehingga menghasilkan efek *compounding*.
+
+Pelajari simulasi selisih jangka panjangnya di [Perbedaan Deposito ARO, Non-ARO, dan ARO+](/blog/deposito-aro-vs-non-aro/) serta perbandingan keamanan BPR di [Deposito BPR vs Bank Umum](/blog/deposito-bpr-vs-bank-umum/).
+
+## 5. Checklist Sebelum Menempatkan Deposito Berjangka
+
+1. **Cek batas TBP LPS** (3,75% untuk Bank Umum/Digital, 6,25% untuk BPR) dan pastikan saldo per bank ≤ **Rp2 Miliar**.
+2. **Hitung bunga bersih setelah pajak 20%**, bukan hanya bunga promo kotor.
+3. **Sesuaikan tenor dengan kebutuhan likuiditas** agar tidak terkena penalti pencairan dini.
+4. **Verifikasi metodologi & sumber data** di [Sumber Data & Metodologi InvestCount](/sumber-data/), lalu jalankan simulasi lengkap di **[Kalkulator Deposito InvestCount](/)**.

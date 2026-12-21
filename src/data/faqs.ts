@@ -9,12 +9,22 @@ export interface FAQItem {
 
 export const homeFAQs: FAQItem[] = [
   {
-    question: 'Bagaimana cara menghitung bunga deposito setelah dipotong pajak 20%?',
+    question:
+      'Bagaimana cara kerja kalkulator bunga deposito untuk menghitung bunga bersih setelah pajak 20%?',
     answer:
-      'Rumus bunga kotor bulanan: (Pokok Simpanan × Suku Bunga p.a. × Jumlah Bulan) / 12, atau basis hari aktual: Pokok × Suku Bunga p.a. × (Jumlah Hari / 365). Untuk simpanan di atas Rp7.500.000, bunga kotor dipotong PPh Final 20% sehingga bunga bersih yang diterima adalah 80% dari bunga kotor.',
+      'Kalkulator deposito menghitung bunga kotor dengan rumus (Pokok Simpanan × Suku Bunga p.a. × Jumlah Bulan) / 12 atau basis hari aktual (Jumlah Hari / 365). Untuk simpanan di atas Rp7.500.000, bunga kotor otomatis dipotong PPh Final 20% sehingga bunga bersih yang diterima adalah 80% dari bunga kotor.',
     link: {
       url: '/blog/cara-menghitung-bunga-deposito/',
       text: 'Baca panduan rumus hitung bunga deposito'
+    }
+  },
+  {
+    question: 'Bagaimana cara melakukan simulasi deposito untuk berbagai bank dan tenor?',
+    answer:
+      'Pilih skema perpanjangan (Non-ARO, ARO, atau ARO+), masukkan nominal simpanan, suku bunga tahunan, dan tenor bulan di kalkulator deposito di atas. Anda juga dapat langsung menyimulasikan rate dari 35 produk bank dan BPR untuk melihat perbandingan bunga bersih serta status penjaminan LPS.',
+    link: {
+      url: '/kalkulator-deposito/bca/',
+      text: 'Coba simulasi di Kalkulator Deposito BCA'
     }
   },
   {

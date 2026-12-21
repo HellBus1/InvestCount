@@ -20,6 +20,6 @@ description: Standards for About Page layout, mission, and creator profile.
 - Social buttons link out with `Icon name="external-link"`.
 
 ## 4. SEO, E-E-A-T & GSC Compliance
-- **Canonical & Schema Parity**: Canonical MUST be `/tentang/` (trailing slash). `useSEO()` MUST pass the `BreadcrumbList` + `AboutPage` JSON-LD array matching `scripts/prerender.js` so hydration never deletes `#dynamic-seo-schema`.
+- **Canonical & Schema Parity**: Canonical MUST be `/tentang/` (trailing slash). `useSEO()` MUST read the shared SEO contract (`BreadcrumbList` + `AboutPage`) so hydration never deletes `#dynamic-seo-schema`.
 - **YMYL E-E-A-T**: Keep creator identity (`Syubban Fakhriya`), independence statement, and verifiable external links (`LinkedIn`, `GitHub`) visible and consistent with `Organization.founder` schema.
 - **Legacy Route Rule**: `/about` and `/about/` permanently `301`-redirect to `/tentang/` in `public/_redirects`. Never link to `/about` anywhere in the codebase.

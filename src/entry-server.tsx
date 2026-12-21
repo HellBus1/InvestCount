@@ -5,6 +5,7 @@ import { ssrRoutes } from './routes.ssr'
 import { blogPosts, getAllBlogPosts } from './data/blogPosts'
 import { homeFAQs } from './data/faqs'
 import { BANK_CALCULATOR_PAGES } from './data/bankCalculatorPages'
+import { getAllSeoRoutes, getNotFoundSeo, resolveSeoHead } from './seo/seoContract'
 
 export function render(url: string) {
   const router = createMemoryRouter(ssrRoutes, {
@@ -21,3 +22,4 @@ export function render(url: string) {
 }
 
 export { blogPosts, getAllBlogPosts, homeFAQs, BANK_CALCULATOR_PAGES }
+export { getAllSeoRoutes, getNotFoundSeo, resolveSeoHead }

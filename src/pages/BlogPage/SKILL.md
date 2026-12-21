@@ -19,7 +19,7 @@ description: Standards for Blog listing and MDX post readers in InvestCount.
 - **Trailing Slashes Required Everywhere**: Every internal Markdown link in `src/content/blog/*.mdx` and every `<Link>` in `BlogPage.tsx` / `BlogPost.tsx` MUST end with `/` (e.g., `/blog/pajak-deposito-20-persen/`). Automatically enforced by `test/services/seoAndBankPages.test.ts`.
 - **SSR & Hydration Schema Parity**:
   - `BlogPage.tsx`: `useSEO()` MUST emit `BreadcrumbList` + `CollectionPage` with `url: 'https://investtcount.mattrmost.com/blog/'`.
-  - `BlogPost.tsx`: `useSEO()` MUST emit `BreadcrumbList` + `BlogPosting` with trailing-slash `mainEntityOfPage.@id` (`https://investtcount.mattrmost.com/blog/${slug}/`) and `inLanguage: 'id-ID'`, matching `scripts/prerender.js`.
+  - `BlogPost.tsx`: `useSEO()` MUST emit `BreadcrumbList` + `BlogPosting` with trailing-slash `mainEntityOfPage.@id` (`https://investtcount.mattrmost.com/blog/${slug}/`) and `inLanguage: 'id-ID'`, via the shared SEO contract in `src/seo/seoContract.ts`.
 - **No Soft-404 on Missing Slugs**: When a slug is not found in `BlogPost.tsx`, pass `noIndex: true` to `useSEO()`.
 - **Article Lifecycle & Redirects**: If an article is removed or merged, add `301` rules for both `/blog/<old-slug>` and `/blog/<old-slug>/` in `public/_redirects`, remove it from `src/data/blogPosts.ts`, and update all MDX cross-links.
 - **Internal Link Equity**: Every article should link early and naturally to `/` (main calculator) and relevant `/kalkulator-deposito/<slug>/` bank spokes.

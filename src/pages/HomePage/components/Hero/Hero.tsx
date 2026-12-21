@@ -94,8 +94,8 @@ const Hero = (props: HeroProps) => {
               className='text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold font-display text-slate-900 tracking-tight leading-[1.15]'
               variants={childVariants}
             >
-              Kalkulator Deposito: Hitung <span className='text-brand-600'>Bunga Bersih</span> &amp;
-              Bandingkan Semua Bank
+              Kalkulator Deposito: Simulasi &amp; Hitung{' '}
+              <span className='text-brand-600'>Bunga Bersih</span> Semua Bank
             </motion.h1>
 
             {/* Subtitle */}
@@ -103,9 +103,9 @@ const Hero = (props: HeroProps) => {
               className='text-base md:text-lg text-slate-600 max-w-xl leading-relaxed'
               variants={childVariants}
             >
-              Hitung imbal hasil deposito setelah PPh Final 20%, susun rencana anggaran bulanan dari
-              bunganya, dan bandingkan suku bunga bank digital, konvensional, hingga BPR beserta
-              status penjaminan LPS.
+              Gunakan kalkulator bunga deposito ini untuk simulasi deposito secara akurat setelah
+              PPh Final 20%, susun rencana anggaran bulanan dari bunganya, dan bandingkan suku bunga
+              bank digital, konvensional, hingga BPR beserta status penjaminan LPS.
             </motion.p>
 
             {/* CTAs */}

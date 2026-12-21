@@ -1,30 +1,40 @@
 export const meta = {
-  title: 'Perbedaan Deposito ARO, Non-ARO & ARO+ (Simulasi 2026)',
+  title: 'Deposito ARO vs Non-ARO & ARO+: Bedanya & Simulasi 2026',
   description:
-    'Bingung pilih ARO, Non-ARO, atau ARO+? Lihat tabel simulasi 3 tahun (selisih Rp700 rb+) dan cara ubah ke Non-ARO tanpa penalti. Cek hitungannya di sini.',
+    'Pahami beda deposito ARO, Non-ARO, dan ARO+ lengkap dengan simulasi bunga bersih 3 tahun (selisih Rp700 rb+ setelah pajak 20%) & cara ubah tanpa penalti.',
   date: '2026-11-25',
-  readTime: '5 menit',
+  readTime: '6 menit',
   category: 'Dasar Deposito',
   image: '/assets/blog/deposito-aro-vs-non-aro.webp'
 }
 
-Saat membuka deposito di kantor cabang maupun aplikasi mobile banking, Anda akan diminta memilih instruksi jatuh tempo: **Non-ARO**, **ARO Pokok**, atau **ARO+ (Pokok + Bunga)**.
+**Perbedaan ARO dan Non-ARO** terletak pada apa yang terjadi saat deposito jatuh tempo: **Non-ARO** langsung mencairkan pokok dan bunga bersih ke rekening tabungan, **ARO (ARO Pokok)** memperpanjang pokok secara otomatis sambil mencairkan bunganya, sedangkan **ARO+ (Pokok + Bunga)** menggulung pokok beserta bunga bersih ke tenor berikutnya untuk efek bunga berbunga (*compounding*).
 
-Pilihan ini menentukan apakah uang Anda langsung cair saat jatuh tempo, menghasilkan arus kas rutin, atau ikut melipatgandakan pokok lewat bunga berbunga (*compounding*). Anda bisa langsung mencoba ketiganya menggunakan **[kalkulator deposito online InvestCount](/)** untuk melihat selisih bunga bersihnya sesuai nominal simpanan Anda.
+Anda bisa langsung membandingkan hasil bersih ketiganya sesuai nominal dan tenor simpanan Anda menggunakan **[kalkulator deposito online InvestCount](/)**.
+
+## Ringkasan Perbandingan: Non-ARO vs ARO vs ARO+
+
+| Aspek | Non-ARO (Cair Otomatis) | ARO Pokok | ARO+ (Pokok + Bunga) |
+|---|---|---|---|
+| **Status saat jatuh tempo** | Berakhir & cair ke rekening | Pokok diperpanjang otomatis | Pokok + bunga bersih diperpanjang |
+| **Nasib bunga bersih** | Cair ke rekening tabungan | Cair ke rekening tabungan | Digulung menjadi pokok baru |
+| **Efek *compounding*** | Tidak ada | Tidak ada | **Ada (hasil tertinggi)** |
+| **Potongan PPh Final 20%** | Dipotong saat jatuh tempo | Dipotong tiap jatuh tempo | Dipotong tiap jatuh tempo sebelum digulung |
+| **Cocok untuk** | Dana dengan jadwal pakai pasti | Arus kas rutin / pensiunan | Pertumbuhan pasif jangka 1–3+ tahun |
 
 ## 1. Apa Itu ARO (*Automatic Roll Over*)?
 
-**ARO** adalah instruksi agar deposito diperpanjang otomatis untuk tenor yang sama saat jatuh tempo, tanpa perlu pengajuan ulang.
+**ARO** adalah instruksi agar deposito diperpanjang otomatis untuk tenor yang sama saat jatuh tempo, tanpa perlu pengajuan ulang di cabang maupun aplikasi.
 
-Contohnya, deposito tenor 3 bulan yang dibuka pada 1 Januari akan otomatis diperpanjang pada 1 April hingga 1 Juli. Suku bunga yang dipakai pada periode perpanjangan mengikuti **suku bunga terbaru yang berlaku di bank pada tanggal perpanjangan tersebut**, bukan suku bunga lama saat pertama kali buka.
+Contohnya, deposito tenor 3 bulan yang dibuka pada 1 Januari akan otomatis diperpanjang pada 1 April hingga 1 Juli. Perlu dicatat bahwa suku bunga pada periode perpanjangan mengikuti **suku bunga terbaru yang berlaku di bank pada tanggal perpanjangan**, bukan suku bunga lama saat pertama kali buka.
 
-## 2. Perbandingan Tiga Opsi Jatuh Tempo
+## 2. Penjelasan Lengkap Tiga Opsi Jatuh Tempo
 
 ### 1. Non-ARO (Cair Otomatis)
 
-- **Cara kerja**: Deposito berakhir pada tanggal jatuh tempo. Pokok dan bunga bersih langsung ditransfer ke rekening tabungan induk.
-- **Kelebihan**: Dana langsung tersedia tanpa repot mengubah instruksi.
-- **Kekurangan**: Jika Anda lupa menempatkan ulang, uang mengendap di tabungan dengan bunga jauh lebih rendah.
+- **Cara kerja**: Deposito berhenti pada tanggal jatuh tempo. Pokok dan bunga bersih langsung ditransfer ke rekening tabungan induk.
+- **Kelebihan**: Dana langsung tersedia tanpa repot mengubah instruksi dan bebas risiko lupa mencairkan.
+- **Kekurangan**: Jika dana belum segera dipakai, uang mengendap di tabungan dengan bunga jauh lebih rendah.
 - **Cocok untuk**: Dana dengan tanggal pakai pasti, seperti biaya pendidikan, pajak tahunan, atau DP rumah.
 
 ### 2. ARO Pokok (Perpanjang Pokok Saja)
@@ -41,26 +51,47 @@ Contohnya, deposito tenor 3 bulan yang dibuka pada 1 Januari akan otomatis diper
 - **Kekurangan**: Tidak ada arus kas yang cair ke rekening selama deposito terus diperpanjang.
 - **Cocok untuk**: Dana yang belum akan dipakai dalam 1–3 tahun ke depan dan ingin ditumbuhkan secara pasif.
 
-## 3. Simulasi 3 Tahun: Non-ARO vs ARO Pokok vs ARO+
+## 3. Perlakuan Pajak Deposito 20% pada Non-ARO, ARO, dan ARO+
 
-Asumsi: modal **Rp100.000.000**, suku bunga **6,0% p.a.** (setara bunga bersih **4,8% p.a.** setelah PPh Final 20%, misalnya pada deposito BPR yang masih dijamin LPS), tenor **12 bulan** selama **3 tahun**:
+Banyak nasabah mengira pajak pada **ARO+** baru dipotong saat deposito ditutup di akhir tahun ke-3. Faktanya, sesuai aturan [pajak bunga deposito 20% (PPh Final Pasal 4 ayat 2)](/blog/pajak-deposito-20-persen/):
 
-| Skema | Pokok Akhir Tahun ke-3 | Total Bunga Bersih | Total Nilai Akhir |
+- **PPh Final 20% dipotong di setiap tanggal jatuh tempo** untuk total simpanan di atas Rp7.500.000 pada bank yang sama.
+- Pada skema **ARO+**, yang digulung ke pokok periode berikutnya adalah **bunga bersih (80% dari bunga kotor)**, bukan bunga kotor.
+- Untuk total simpanan **≤ Rp7.500.000**, bunga bebas PPh (0% sesuai PP No. 131 Tahun 2000) sehingga 100% bunga ikut digulung.
+
+## 4. Simulasi 3 Tahun: Non-ARO vs ARO Pokok vs ARO+
+
+Asumsi: modal **Rp100.000.000**, suku bunga **6,0% p.a.** (bunga bersih **4,8% p.a.** setelah PPh Final 20%, misalnya pada [deposito BPR yang masih dijamin LPS](/kalkulator-deposito/bpr/)), tenor **12 bulan** selama **3 tahun**:
+
+| Skema | Pokok Akhir Tahun ke-3 | Total Bunga Bersih (Netto) | Total Nilai Akhir |
 |---|---|---|---|
 | **Non-ARO** *(1 tahun, lalu mengendap di tabungan 0%)* | Rp100.000.000 | Rp4.800.000 | Rp104.800.000 |
 | **ARO Pokok** *(diperpanjang 3×, bunga ditarik)* | Rp100.000.000 | Rp14.400.000 | Rp114.400.000 |
-| **ARO+** *(pokok + bunga digulung 3×)* | **Rp115.102.259** | **Rp15.102.259** | **Rp115.102.259** |
+| **ARO+** *(pokok + bunga bersih digulung 3×)* | **Rp115.102.259** | **Rp15.102.259** | **Rp115.102.259** |
+
+**Rincian pertumbuhan ARO+ per tahun (setelah pajak 20%):**
+- **Tahun 1**: Rp100.000.000 × 4,8% = Rp4.800.000 → saldo menjadi **Rp104.800.000**
+- **Tahun 2**: Rp104.800.000 × 4,8% = Rp5.030.400 → saldo menjadi **Rp109.830.400**
+- **Tahun 3**: Rp109.830.400 × 4,8% = Rp5.271.859 → saldo menjadi **Rp115.102.259**
 
 Pada skema **ARO+**, Anda memperoleh tambahan bunga bersih sebesar **Rp702.259** dibanding ARO Pokok tanpa menambah setoran modal. Selisihnya akan semakin besar jika jangka waktu lebih panjang atau bunga digulung setiap bulan (tenor 1 bulan).
 
-## 4. Cara Mengubah ARO ke Non-ARO Tanpa Penalti
+## 5. Cara Mengubah ARO ke Non-ARO Tanpa Penalti
 
-Jika suatu saat dana pada deposito ARO atau ARO+ perlu dicairkan, ubah instruksi jatuh tempo menjadi **Non-ARO** melalui aplikasi mobile banking atau cabang **sebelum tanggal jatuh tempo** (umumnya minimal H-1 hingga H-3 hari kerja).
+Jika suatu saat dana pada deposito ARO atau ARO+ perlu dicairkan, ubah instruksi jatuh tempo menjadi **Non-ARO** melalui aplikasi mobile banking atau kantor cabang **sebelum tanggal jatuh tempo** (umumnya minimal H-1 hingga H-3 hari kerja).
 
 Dengan begitu, pokok dan bunga periode terakhir langsung cair ke rekening saat jatuh tempo tanpa terkena denda pencairan dini (*break penalty*).
 
-Simulasikan proyeksi Non-ARO, ARO, dan ARO+ sesuai nominal Anda di [Kalkulator Deposito InvestCount](/).
+## Pertanyaan Umum Seputar Deposito ARO
+
+- **Apakah deposito ARO bisa dicairkan sewaktu-waktu?** Bisa, namun pencairan sebelum tanggal jatuh tempo umumnya dikenakan penalti (denda persentase pokok atau bunga berjalan tidak dibayarkan), kecuali pada produk deposito fleksibel tertentu di bank digital.
+- **Bagaimana jika lupa mengubah ARO ke Non-ARO?** Deposito akan otomatis masuk ke tenor baru. Jika Anda mencairkannya setelah perpanjangan berjalan, ketentuan penalti pencairan dini akan berlaku—karena itu pasang pengingat H-3 sebelum jatuh tempo.
+- **Apakah bunga ARO+ otomatis lebih tinggi dari inflasi?** Bergantung pada suku bunga bank yang dipilih. Pastikan bunga bersih setelah PPh 20% tetap mengungguli inflasi tahunan; pelajari selengkapnya di panduan [return riil deposito vs inflasi](/blog/inflasi-dan-deposito/).
+
+Simulasikan proyeksi Non-ARO, ARO, dan ARO+ sesuai nominal Anda di [Kalkulator Deposito InvestCount](/), atau cek langsung estimasi bunga bersih per bank seperti [Bank Mandiri (Livin')](/kalkulator-deposito/mandiri/), [BRI (BRImo)](/kalkulator-deposito/bri/), [BCA](/kalkulator-deposito/bca/), [Bank Jago](/kalkulator-deposito/bank-jago/), [SeaBank](/kalkulator-deposito/seabank/), dan [SuperBank](/kalkulator-deposito/superbank/).
 
 **Baca juga:**
 - [Cara Menghitung Bunga Deposito Bank](/blog/cara-menghitung-bunga-deposito/)
+- [Pajak Bunga Deposito 20%: Aturan Lengkap](/blog/pajak-deposito-20-persen/)
+- [Daftar Suku Bunga Deposito Bank Tertinggi 2026](/blog/bunga-deposito-bank-indonesia-2026/)
 - [Pengaruh Inflasi terhadap Bunga Deposito](/blog/inflasi-dan-deposito/)
