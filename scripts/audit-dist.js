@@ -145,6 +145,56 @@ const findFaqSchemaEntities = (scripts) => {
   return entities
 }
 
+const checkHomepageHeroMedia = ({ distDir, fail }) => {
+  const homeFile = path.join(distDir, 'index.html')
+  if (!fs.existsSync(homeFile)) return
+
+  const html = fs.readFileSync(homeFile, 'utf-8')
+  const bodyHtml = extractVisibleBodyHtml(html)
+  const heroMediaMatch = bodyHtml.match(
+    /<div\b[^>]*data-hero-media=["']true["'][^>]*>([\s\S]*?)<\/div>/i
+  )
+  if (!heroMediaMatch) {
+    fail('index.html: missing hero media container (<div data-hero-media="true">).')
+    return
+  }
+
+  const heroImages = extractTags(heroMediaMatch[1], 'img')
+  if (heroImages.length === 0) {
+    fail('index.html: hero media container has no <img> elements.')
+    return
+  }
+
+  let lcpImage = null
+  for (const img of heroImages) {
+    const src = (img.src || '').trim()
+    const width = Number(img.width)
+    const height = Number(img.height)
+    if (!Number.isFinite(width) || width <= 0 || !Number.isFinite(height) || height <= 0) {
+      fail(`index.html: hero image "${src}" must declare positive width and height attributes.`)
+    }
+    if (img['data-hero-lcp'] === 'true') {
+      lcpImage = img
+    }
+  }
+
+  if (!lcpImage) {
+    fail('index.html: missing primary LCP hero image (<img data-hero-lcp="true">).')
+    return
+  }
+
+  const lcpSrc = (lcpImage.src || '').trim().toLowerCase()
+  if (!lcpSrc.endsWith('.webp') && !lcpSrc.endsWith('.avif')) {
+    fail(`index.html: primary LCP hero image "${lcpImage.src}" must use WebP or AVIF format.`)
+  }
+  if ((lcpImage.loading || '').toLowerCase() !== 'eager') {
+    fail(`index.html: primary LCP hero image "${lcpImage.src}" must set loading="eager".`)
+  }
+  if ((lcpImage.fetchpriority || '').toLowerCase() !== 'high') {
+    fail(`index.html: primary LCP hero image "${lcpImage.src}" must set fetchpriority="high".`)
+  }
+}
+
 const checkHomepageCrawlableContent = ({ distDir, bankDataPath, fail }) => {
   const homeFile = path.join(distDir, 'index.html')
   if (!fs.existsSync(homeFile)) return
@@ -765,6 +815,7 @@ const audit = () => {
   checkSitemap({ distDir, indexableFiles, indexableCanonicals, fail })
   checkInternalLinks({ distDir, htmlFiles, retiredPaths, fail })
   checkHomepageCrawlableContent({ distDir, bankDataPath, fail })
+  checkHomepageHeroMedia({ distDir, fail })
 
   const assetFiles = collectAssets(distDir, allFiles)
   const jsAssets = assetFiles.filter((asset) => asset.category === 'js')
