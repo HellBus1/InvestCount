@@ -30,5 +30,5 @@ description: Homepage layout, section conventions, and design patterns for Inves
 ## 6. SEO, Heading Hierarchy & GSC Compliance
 - **Single `<h1>`, Strict Hierarchy**: Keep exactly one `<h1>` in `Hero.tsx`; use `<h2>` for major sections (each opening with a 40–60 word direct answer for Featured Snippets / AI Overviews) and `<h3>` for subtopics.
 - **LCP & SSR Paint**: `Hero.tsx` MUST use `initial={false}` so static HTML renders at `opacity: 1` immediately without waiting for JS hydration.
-- **Schema Parity**: `HomePage.tsx` `useSEO()` `@graph` (`WebSite`, `Organization`, `SoftwareApplication`, `HowTo`, `FAQPage`) MUST stay synchronized with `homeGraph` in `scripts/prerender.js`.
+- **Schema Parity**: `HomePage.tsx` `useSEO()` `@graph` (`WebSite`, `Organization`, `SoftwareApplication`, `HowTo`, `FAQPage`) comes from the shared SEO contract in `src/seo/seoContract.ts`, which also feeds `scripts/prerender.js`.
 - **Canonical & Internal Links**: Root canonical is `https://investtcount.mattrmost.com/`. All outbound links in `SEOContentSection.tsx` and `src/data/faqs.ts` MUST end with `/` and never point to `/kalkulator-deposito/` (which `301`-redirects to `/`).

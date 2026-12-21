@@ -3,15 +3,10 @@ import Footer from '@/components/Footer/Footer'
 import Icon from '@/components/Icon/Icon'
 import { RouteName } from '@/constants/RouteName'
 import { useSEO } from '@/hooks/useSEO'
+import { getNotFoundSeo } from '@/seo/seoContract'
 
 const NotFoundPage = () => {
-  useSEO({
-    title: 'Halaman Tidak Ditemukan (404) | InvestCount',
-    description:
-      'Halaman yang Anda cari tidak tersedia di InvestCount. Gunakan kalkulator deposito atau baca panduan finansial terbaru.',
-    exactTitle: true,
-    noIndex: true
-  })
+  useSEO(getNotFoundSeo())
 
   return (
     <div className='w-full min-h-screen flex flex-col bg-slate-50'>

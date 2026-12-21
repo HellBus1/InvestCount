@@ -19,6 +19,8 @@ const Footer = () => {
               <img
                 src={getImagePath(WEB_ICON)}
                 alt='InvestCount Logo'
+                width={32}
+                height={32}
                 className='w-8 h-8 rounded-lg object-contain'
               />
               <span className='text-xl font-bold font-display text-white tracking-tight'>

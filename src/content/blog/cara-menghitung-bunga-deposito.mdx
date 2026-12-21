@@ -1,16 +1,16 @@
 export const meta = {
-  title: 'Cara Menghitung Bunga Deposito Bank (Rumus, Pajak 20% & Contoh Kasus)',
+  title: 'Cara Hitung Bunga Deposito Setelah Pajak 20% & Rumusnya',
   description:
-    'Panduan praktis menghitung bunga deposito bank di Indonesia setelah potongan PPh Final 20%, lengkap dengan rumus bulanan, harian, dan simulasi nominal.',
+    'Cara hitung bunga deposito setelah pajak PPh Final 20% lengkap dengan rumus bulanan/harian, contoh saldo bebas pajak ≤ Rp7,5 juta, dan tabel simulasi.',
   date: '2026-11-23',
   readTime: '6 menit',
   category: 'Dasar Deposito',
   image: '/assets/blog/cara-menghitung-bunga-deposito.webp'
 }
 
-Banyak nasabah kaget ketika bunga deposito yang masuk ke rekening lebih kecil dari perkiraan awal. Penyebabnya sederhana: **suku bunga yang dipajang bank selalu berupa bunga kotor tahunan (*per annum* / p.a.)**, dan **simpanan di atas Rp7.500.000 otomatis dipotong PPh Final sebesar 20%**.
+**Cara hitung bunga deposito setelah pajak** adalah mengalikan pokok simpanan dengan suku bunga tahunan (*p.a.*) dan rasio tenor, lalu mengalikan hasilnya dengan **80%** (potongan **PPh Final 20%**) untuk simpanan di atas Rp7.500.000. Untuk total simpanan **≤ Rp7.500.000**, bunga bebas pajak (0%) sehingga Anda menerima 100% bunga kotor.
 
-Dengan memahami rumus dasar dan potongan pajaknya, Anda bisa memperkirakan hasil bersih deposito hingga ke angka rupiah sebelum membuka bilyet — atau langsung menghitungnya secara otomatis lewat **[kalkulator deposito InvestCount](/)**.
+Dengan memahami rumus dasar dan potongan pajaknya, Anda bisa memperkirakan hasil bersih deposito hingga ke angka rupiah sebelum membuka bilyet — atau langsung menghitungnya secara otomatis lewat **[kalkulator deposito InvestCount](/)**. Detail asumsi perhitungan kami juga dijelaskan di halaman [Metodologi & Sumber Data](/sumber-data/).
 
 ## 1. Dua Rumus Perhitungan Bunga Deposito
 
@@ -53,7 +53,7 @@ Pajak dipotong otomatis oleh bank saat bunga cair, sehingga angka yang masuk ke 
 - **Pajak 20%**: `Rp50.000 × 20% = Rp10.000`
 - **Bunga Bersih**: `Rp50.000 - Rp10.000 = Rp40.000`
 
-Saat jatuh tempo 1 bulan, total dana Anda menjadi **Rp10.040.000**. *(Catatan: jika deposito 6,0% ini ditempatkan di bank umum/digital, statusnya tidak dijamin LPS karena melewati TBP Bank Umum 3,75% p.a.; berbeda dengan BPR yang batas TBP-nya 6,25% p.a.)*
+Saat jatuh tempo 1 bulan, total dana Anda menjadi **Rp10.040.000**. *(Catatan: jika deposito 6,0% ini ditempatkan di bank umum/digital, statusnya tidak dijamin LPS karena melewati TBP Bank Umum 3,75% p.a.; berbeda dengan [deposito BPR](/kalkulator-deposito/bpr/) yang batas TBP-nya 6,25% p.a.)*
 
 ### Kasus B: Modal Rp50.000.000, Tenor 12 Bulan, Bunga 5,0% p.a.
 
@@ -67,6 +67,14 @@ Saat jatuh tempo 1 bulan, total dana Anda menjadi **Rp10.040.000**. *(Catatan: j
 - **Pajak 20%**: `Rp1.375.000 × 20% = Rp275.000`
 - **Bunga Bersih**: **Rp1.100.000** untuk periode 3 bulan.
 
+### Kasus D (Bebas Pajak): Modal Rp5.000.000, Tenor 1 Bulan, Bunga 5,0% p.a.
+
+Karena total simpanan pada bank yang sama tidak melebihi **Rp7.500.000** (sesuai PP No. 131 Tahun 2000):
+
+- **Bunga Kotor**: `(Rp5.000.000 × 5% × 1) / 12 = Rp20.833`
+- **Pajak (0%)**: `Rp0` (bebas PPh Final)
+- **Bunga Bersih**: **Rp20.833** utuh masuk ke rekening.
+
 ## 4. Tabel Simulasi Bunga Bersih (Asumsi Bunga 5,0% p.a.)
 
 | Nominal Pokok | Tenor | Bunga Kotor | Pajak (20%) | Bunga Bersih | Total Akhir |
@@ -79,7 +87,7 @@ Saat jatuh tempo 1 bulan, total dana Anda menjadi **Rp10.040.000**. *(Catatan: j
 | Rp100.000.000 | 6 Bulan | Rp2.500.000 | Rp500.000 | **Rp2.000.000** | Rp102.000.000 |
 | Rp100.000.000 | 12 Bulan | Rp5.000.000 | Rp1.000.000 | **Rp4.000.000** | Rp104.000.000 |
 
-Untuk nominal, tenor, dan suku bunga lain, hitung langsung di [Kalkulator Deposito InvestCount](/).
+Untuk nominal, tenor, dan suku bunga lain, hitung langsung di [Kalkulator Deposito InvestCount](/), atau gunakan simulasi khusus bank seperti [BCA](/kalkulator-deposito/bca/), [Bank Mandiri](/kalkulator-deposito/mandiri/), [BRI](/kalkulator-deposito/bri/), [SeaBank](/kalkulator-deposito/seabank/), dan [Krom Bank](/kalkulator-deposito/krom-bank/).
 
 ## 5. Pengaruh Instruksi Jatuh Tempo (Non-ARO, ARO, ARO+)
 

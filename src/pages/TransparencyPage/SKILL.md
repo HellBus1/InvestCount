@@ -16,6 +16,6 @@ description: Standards for Data Transparency and Calculation Methodology page.
 - Include disclaimer card regarding bank rate fluctuations.
 
 ## 3. SEO, E-E-A-T & GSC Compliance
-- **Canonical & Schema Parity**: Canonical MUST be `/sumber-data/` (trailing slash). `useSEO()` MUST pass the `BreadcrumbList` + `WebPage` JSON-LD array matching `scripts/prerender.js` so hydration never wipes `#dynamic-seo-schema`.
+- **Canonical & Schema Parity**: Canonical MUST be `/sumber-data/` (trailing slash). `useSEO()` MUST read the shared SEO contract (`BreadcrumbList` + `WebPage`) so hydration never wipes `#dynamic-seo-schema`.
 - **YMYL Trust Signals**: Keep formula explanations (`30/365`, PPh Final 20%, `≤ Rp7,5 jt` exemption) and TBP LPS rates synchronized with `src/constants/lpsRates.ts` and `public/llms.txt`.
 - **Legacy Route Rule**: `/transparency` and `/transparency/` permanently `301`-redirect to `/sumber-data/` in `public/_redirects`. Never link to `/transparency` internally.

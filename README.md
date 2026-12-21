@@ -94,15 +94,22 @@ Open `http://localhost:5173` in your browser.
 | Command | Purpose |
 |---|---|
 | `npm run dev` | Start the local Vite development server |
-| `npm run build` | Run full production build: TypeScript check, client bundle, SSR bundle, and SSG pre-render (11 routes + `sitemap.xml`) |
+| `npm run build` | Run full production build: TypeScript check, client bundle, SSR bundle, SSG pre-render, and static-output SEO audit |
 | `npm run build:client` | Type-check (`tsc -b`) and build the client bundle into `dist/` |
 | `npm run build:ssr` | Build the SSR server entry (`src/entry-server.tsx`) into `dist-ssr/` |
 | `npm run build:prerender` | Pre-render static HTML routes into `dist/` and refresh `public/sitemap.xml` |
+| `npm run audit:dist` | Audit the generated `dist/` HTML, canonical/trailing-slash rules, JSON-LD, sitemap, internal links, and asset sizes |
 | `npm run preview` | Preview the production build locally |
-| `npm test` | Run Jest unit tests (deposit calculations, LPS status rules, and budget planner services) |
+| `npm test` | Run Jest tests (deposit calculations, LPS status rules, budget planner services, and static-output SEO audit) |
 | `npm run lint` | Run ESLint with `--max-warnings 0` |
 | `npm run lint:fix` | Auto-fix lint issues across `src/` |
 | `npm run format` | Format TypeScript, TSX, and CSS files with Prettier |
+
+### Production SEO audit
+
+The full production build runs `npm run audit:dist` automatically after prerendering. You can also run `npm run audit:dist` manually after a build, or pass a custom directory/budget file with `node scripts/audit-dist.js --dist <dir> --budgets <json-file>`.
+
+The audit is deterministic and offline. It verifies unique titles and descriptions, self-referencing trailing-slash canonicals, consistent hreflang/Open Graph URLs, robots directives, valid JSON-LD, the 404 `noindex` contract, sitemap parity, trailing-slash internal links, absence of retired redirect targets, and reports JavaScript/CSS/image baseline sizes. Optional performance budgets are read automatically from `scripts/seo-audit-budgets.json` (`maxTotalJsBytes`, `maxTotalCssBytes`, `maxTotalImageBytes`, `maxLargestJsBytes`, and per-file `maxFileBytes`); any exceeded budget fails the audit. CI should run `npm run build`, which exits non-zero on any audit failure without network access.
 
 ---
 

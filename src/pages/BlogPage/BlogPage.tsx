@@ -6,51 +6,13 @@ import { containerVariants, childVariants } from '@/constants/animations'
 import Icon from '@/components/Icon/Icon'
 import { blogPosts } from '@/data/blogPosts'
 import { useSEO } from '@/hooks/useSEO'
+import { getBlogIndexSeo } from '@/seo/seoContract'
 import { getImagePath } from '@/services/inputServices'
 
 const BlogPage = () => {
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({})
 
-  useSEO({
-    title: 'Blog & Panduan Deposito Bank Indonesia 2026 | InvestCount',
-    description:
-      'Kumpulan panduan praktis menghitung bunga deposito bank, perbandingan suku bunga 2026, regulasi pajak PPh 20%, ARO vs Non-ARO, dan batas penjaminan LPS.',
-    canonicalUrl: '/blog/',
-    keywords: [
-      'blog deposito',
-      'panduan deposito',
-      'edukasi perbankan',
-      'simulasi deposito',
-      'bunga deposito 2026'
-    ],
-    schema: [
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Beranda',
-            item: 'https://investtcount.mattrmost.com/'
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'Blog & Panduan',
-            item: 'https://investtcount.mattrmost.com/blog/'
-          }
-        ]
-      },
-      {
-        '@type': 'CollectionPage',
-        name: 'Blog Edukasi & Panduan Deposito InvestCount',
-        url: 'https://investtcount.mattrmost.com/blog/',
-        inLanguage: 'id-ID',
-        description:
-          'Kumpulan artikel edukatif seputar deposito dan keuangan perbankan di Indonesia.'
-      }
-    ]
-  })
+  useSEO(getBlogIndexSeo())
 
   return (
     <div className='w-full min-h-screen flex flex-col bg-slate-50'>

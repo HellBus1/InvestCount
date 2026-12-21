@@ -113,8 +113,20 @@ H1: Kalkulator Deposito: Hitung Bunga Bersih & Bandingkan 35 Bank
   - *Alternatives considered:* `Simulasi deposito 1–12 bulan, ARO+, dan anggaran bulanan secara instan. Bandingkan rate resmi 35 bank Indonesia & batas LPS 2026. Mulai hitung gratis.` (149 chars)
 
 #### High-Impression Blog CTR Upgrade (`/blog/deposito-aro-vs-non-aro/`)
-- **Active Title Tag (58 chars):** `Perbedaan Deposito ARO, Non-ARO & ARO+ (Simulasi 2026)`
-- **Active Meta Description (152 chars):** `Bingung pilih ARO, Non-ARO, atau ARO+? Lihat tabel simulasi 3 tahun (selisih Rp700 rb+) dan cara ubah ke Non-ARO tanpa penalti. Cek hitungannya di sini.`
+- **Active Title Tag (55 chars):** `Deposito ARO vs Non-ARO & ARO+: Bedanya & Simulasi 2026`
+- **Active Meta Description (153 chars):** `Pahami beda deposito ARO, Non-ARO, dan ARO+ lengkap dengan simulasi bunga bersih 3 tahun (selisih Rp700 rb+ setelah pajak 20%) & cara ubah tanpa penalti.`
+
+#### CTR Cohort 1 Baseline (Issue #59 — Rollout: 2026-12-21, Measurement Window: 2–3 Weeks)
+Measure GSC impressions, clicks, CTR, and average position for these 6 pages over 2–3 weeks (target review: **2027-01-04 – 2027-01-11**) before rolling out broader metadata updates. Body copy is intentionally unchanged during this window to isolate metadata CTR impact.
+
+| Route | Baseline Title | Updated Title (≤ 60 chars) | Updated Description (≤ 156 chars) |
+|---|---|---|---|
+| `/kalkulator-deposito/krom-bank/` | `Kalkulator Deposito Krom Bank 2026: Bunga 7,5% & LPS` (52) | `Simulasi Deposito Krom Bank 2026: Bunga 7,5% & Cek LPS` (54) | `Hitung bunga bersih deposito Krom Bank 6,75%–7,50% p.a. setelah pajak 20% mulai Rp100 rb. Cek hasil per bulan, tenor 1–12 bln, dan status Non-LPS.` (146) |
+| `/kalkulator-deposito/bank-jago/` | `Kalkulator Deposito Bank Jago 2026: Bunga Bersih & LPS` (54) | `Simulasi Deposito Bank Jago 2026: Bunga 5%–6,25% & LPS` (54) | `Hitung bunga bersih Kantong Deposito Bank Jago 5%–6,25% p.a. setelah pajak 20% sesuai tier Rp1 jt–Rp1 M. Lihat simulasi bulanan & status Non-LPS.` (145) |
+| `/kalkulator-deposito/bca/` | `Kalkulator Deposito BCA 2026: Bunga Bersih & Pajak 20%` (54) | `Simulasi Deposito BCA 2026: Bunga 2,5%–3,1% & Pajak 20%` (55) | `Hitung bunga bersih deposito BCA (2,50%–3,10% p.a., dijamin LPS) & blu by BCA Digital setelah PPh 20%. Cek simulasi 10 jt–1 M & tenor 1–12 bulan.` (145) |
+| `/kalkulator-deposito/seabank/` | `Kalkulator Deposito SeaBank 2026: Bunga 6% & Cek LPS` (52) | `Simulasi Deposito SeaBank 2026: Bunga 4,75%–6% & Cek LPS` (56) | `Hitung bunga bersih deposito SeaBank 4,75%–6,00% p.a. setelah pajak 20% mulai Rp1 jt. Cek estimasi bulanan, tenor 1–12 bln, & status Non-LPS.` (141) |
+| `/kalkulator-deposito/bni/` | `Kalkulator Deposito BNI 2026: Bunga Bersih & Wondr` (50) | `Simulasi Deposito BNI & Wondr 2026: Bunga 2,75% & LPS` (53) | `Hitung bunga bersih deposito BNI & Wondr (2,25%–2,75% p.a., dijamin LPS) serta Hibank setelah PPh 20%. Cek tabel tenor 1–12 bulan mulai Rp5 juta.` (145) |
+| `/blog/deposito-aro-vs-non-aro/` | `Perbedaan Deposito ARO, Non-ARO & ARO+ (Simulasi 2026)` (54) | `Deposito ARO vs Non-ARO & ARO+: Bedanya & Simulasi 2026` (55) | `Pahami beda deposito ARO, Non-ARO, dan ARO+ lengkap dengan simulasi bunga bersih 3 tahun (selisih Rp700 rb+ setelah pajak 20%) & cara ubah tanpa penalti.` (153) |
 
 ### Rule 7: Deduplicated `@graph` JSON-LD Schema Strategy
 Every route emits **exactly one** clean `<script type="application/ld+json">` `@graph` via `scripts/prerender.js` (and synchronized in `src/hooks/useSEO.ts`):
@@ -232,3 +244,4 @@ Technical and on-page SEO can lift `kalkulator deposito` from Pos 43 → Page 1�
 - [ ] Validate `/` and `/kalkulator-deposito/bca/` in **Google Rich Results Test** (confirm single `@graph` with zero errors) and **PageSpeed Insights**.
 - [ ] Before every future SSG release, run `npm run build` and verify the built `dist/` for `0` non-trailing-slash internal links, `0` runtime errors, and `0` React hydration warnings.
 - [ ] Re-audit bank rates & TBP LPS quarterly (next LPS evaluation period: after **31 Januari 2027**) and update `src/constants/lpsRates.ts`, `public/llms.txt`, `bankCalculatorPages.ts`, and `SEOContentSection.tsx` together.
+- [ ] Follow the 8-week weekly GSC, monthly PSI, and owned-channel authority cadence in [SEO Measurement Log & Authority Playbook](./seo-measurement-and-authority-playbook.md).

@@ -40,6 +40,8 @@ const Navbar = () => {
             <img
               src={getImagePath(WEB_ICON)}
               alt='InvestCount Logo'
+              width={32}
+              height={32}
               className='w-8 h-8 rounded-lg object-contain group-hover:scale-105 transition-transform'
             />
             <div className='flex flex-col'>
