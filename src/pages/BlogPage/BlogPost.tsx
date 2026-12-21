@@ -7,6 +7,7 @@ import { RouteName } from '@/constants/RouteName'
 import Icon from '@/components/Icon/Icon'
 import { blogPosts, getBlogPost, BlogPostMeta } from '@/data/blogPosts'
 import { useSEO } from '@/hooks/useSEO'
+import { getBlogPostSeo } from '@/seo/seoContract'
 import { getImagePath } from '@/services/inputServices'
 
 const blogModules = import.meta.glob<{ default: ComponentType; meta: BlogPostMeta }>(
@@ -27,75 +28,7 @@ const BlogPost = () => {
   const Content = module?.default
   const meta = module?.meta || registryMeta
   const coverImage = meta?.image || registryMeta?.image
-  const isFound = Boolean(meta && Content)
-  const canonicalPath = slug ? `/blog/${slug}/` : RouteName.BLOG
-  const fullCanonicalUrl = `https://investtcount.mattrmost.com${canonicalPath}`
-
-  useSEO({
-    title: meta ? meta.title : 'Artikel Tidak Ditemukan | InvestCount',
-    description:
-      meta?.description || 'Panduan edukasi seputar simpanan deposito dan perbankan di Indonesia.',
-    canonicalUrl: canonicalPath,
-    ogImage: coverImage || '/og/og-image.jpg',
-    ogType: isFound ? 'article' : 'website',
-    keywords: meta?.keywords || ['kalkulator deposito', 'bunga deposito'],
-    publishedDate: meta?.date,
-    noIndex: !isFound,
-    schema:
-      meta && Content
-        ? [
-            {
-              '@type': 'BreadcrumbList',
-              itemListElement: [
-                {
-                  '@type': 'ListItem',
-                  position: 1,
-                  name: 'Beranda',
-                  item: 'https://investtcount.mattrmost.com/'
-                },
-                {
-                  '@type': 'ListItem',
-                  position: 2,
-                  name: 'Blog',
-                  item: 'https://investtcount.mattrmost.com/blog/'
-                },
-                {
-                  '@type': 'ListItem',
-                  position: 3,
-                  name: meta.title,
-                  item: fullCanonicalUrl
-                }
-              ]
-            },
-            {
-              '@type': 'BlogPosting',
-              headline: meta.title,
-              description: meta.description,
-              image: coverImage ? `https://investtcount.mattrmost.com${coverImage}` : undefined,
-              datePublished: meta.date,
-              dateModified: meta.date,
-              inLanguage: 'id-ID',
-              author: {
-                '@type': 'Person',
-                name: 'Syubban Fakhriya',
-                url: 'https://www.linkedin.com/in/syubban-fakhriya/'
-              },
-              publisher: {
-                '@type': 'Organization',
-                name: 'InvestCount',
-                logo: {
-                  '@type': 'ImageObject',
-                  url: 'https://investtcount.mattrmost.com/assets/web_icon.svg'
-                }
-              },
-              mainEntityOfPage: {
-                '@type': 'WebPage',
-                '@id': fullCanonicalUrl
-              }
-            }
-          ]
-        : undefined
-  })
+  useSEO(getBlogPostSeo(slug, { available: Boolean(Content) }))
 
   if (!meta || !Content) {
     return (
