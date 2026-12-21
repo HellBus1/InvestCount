@@ -3,5 +3,9 @@
   "maxTotalCssBytes": null,
   "maxTotalImageBytes": null,
   "maxLargestJsBytes": null,
-  "maxFileBytes": {}
+  "maxFileBytes": {
+    "assets/web_icon.svg": 10240,
+    "assets/images/grow_money.webp": 40960,
+    "assets/images/grow_money_back.webp": 30720
+  }
 }

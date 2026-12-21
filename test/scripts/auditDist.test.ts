@@ -11,6 +11,7 @@ const DEFAULT_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1'
 interface FixtureDist {
   dir: string
   bankDataPath: string
+  budgetsPath: string
   cleanup: () => void
 }
 
@@ -137,6 +138,10 @@ const createFixture = (): FixtureDist => {
       ]
     }),
     `<a href="/tentang/">Tentang</a> <a href="/blog/contoh/">Contoh</a> <a href="/assets/app.js">JS</a>
+    <div data-hero-media="true">
+      <img src="/assets/hero-back.webp" width="576" height="576" loading="lazy" decoding="async" fetchpriority="low" alt="" />
+      <img src="/assets/hero.webp" width="576" height="576" loading="eager" decoding="sync" fetchpriority="high" data-hero-lcp="true" alt="Hero" />
+    </div>
     ${homeRateTableHtml}
     ${homeFaqHtml}`
   )
@@ -190,9 +195,13 @@ const createFixture = (): FixtureDist => {
   fs.writeFileSync(path.join(dir, 'assets/hero.webp'), 'c'.repeat(4096))
   fs.writeFileSync(path.join(dir, 'assets/logo.svg'), 'd'.repeat(100))
 
+  const budgetsPath = path.join(dir, 'fixture-budgets.json')
+  fs.writeFileSync(budgetsPath, JSON.stringify({}))
+
   return {
     dir,
     bankDataPath,
+    budgetsPath,
     cleanup: () => fs.rmSync(dir, { recursive: true, force: true })
   }
 }
@@ -223,7 +232,7 @@ afterEach(() => {
 
 describe('static-output SEO audit', () => {
   test('passes valid static output and reports baseline asset sizes', () => {
-    const result = runAudit(fixture.dir, undefined, fixture.bankDataPath)
+    const result = runAudit(fixture.dir, fixture.budgetsPath, fixture.bankDataPath)
 
     expect(result.status).toBe(0)
     expect(result.stdout).toContain('SEO audit passed: 3 indexable pages, 1 404 page')
@@ -403,7 +412,7 @@ describe('static-output SEO audit failures', () => {
     )
     writeFile(homePath, home)
 
-    const result = runAudit(fixture.dir, undefined, fixture.bankDataPath)
+    const result = runAudit(fixture.dir, fixture.budgetsPath, fixture.bankDataPath)
 
     expect(result.status).toBe(0)
   })
@@ -455,6 +464,22 @@ describe('static-output SEO audit failures', () => {
     expect(output).toContain('Asset budget maxTotalJsBytes exceeded')
     expect(output).toContain('Asset budget maxFileBytes["assets/hero.webp"] exceeded')
     expect(output).toContain('Asset budget maxFileBytes["assets/missing.webp"] references a missing asset')
+  })
+
+  test('fails when hero image lacks explicit dimensions or LCP fetchpriority', () => {
+    const homePath = path.join(fixture.dir, 'index.html')
+    const home = readFile(homePath)
+      .replace('width="576" height="576" loading="eager"', 'loading="lazy"')
+      .replace('fetchpriority="high"', '')
+    writeFile(homePath, home)
+
+    const result = runAudit(fixture.dir, fixture.budgetsPath, fixture.bankDataPath)
+
+    expect(result.status).toBe(1)
+    const output = combinedOutput(result)
+    expect(output).toContain('must declare positive width and height attributes')
+    expect(output).toContain('must set loading="eager"')
+    expect(output).toContain('must set fetchpriority="high"')
   })
 
   test('fails cleanly when the dist directory does not exist', () => {
