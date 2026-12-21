@@ -6,6 +6,7 @@ import {
   getTiersForBankPage
 } from '@/data/bankCalculatorPages'
 import { blogPosts, getBlogPost, BlogPostMeta } from '@/data/blogPosts'
+import { RouteName } from '@/constants/RouteName'
 
 export const BASE_URL = 'https://investtcount.mattrmost.com'
 export const DEFAULT_OG_IMAGE = '/og/og-image.jpg'
@@ -127,6 +128,16 @@ export const resolveSeoHead = (
   }
 }
 
+const buildFaqQuestions = (faqs: Array<{ question: string; answer: string }>): SeoSchemaNode[] =>
+  faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer
+    }
+  }))
+
 const buildHomeSchema = (): SeoSchemaNode[] => [
   {
     '@type': 'WebSite',
@@ -201,14 +212,7 @@ const buildHomeSchema = (): SeoSchemaNode[] => [
   },
   {
     '@type': 'FAQPage',
-    mainEntity: homeFAQs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.answer
-      }
-    }))
+    mainEntity: buildFaqQuestions(homeFAQs)
   }
 ]
 
@@ -296,14 +300,7 @@ const buildBankSchema = (pageConfig: BankCalculatorPageConfig): SeoSchemaNode[] 
     },
     {
       '@type': 'FAQPage',
-      mainEntity: pageConfig.faqs.map((faq) => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: faq.answer
-        }
-      }))
+      mainEntity: buildFaqQuestions(pageConfig.faqs)
     }
   ]
 }
@@ -346,11 +343,11 @@ const buildBlogPostSchema = (post: BlogPostMeta, canonical: string): SeoSchemaNo
 ]
 
 export const getHomeSeo = (): SeoContract => ({
-  path: '/',
+  path: RouteName.HOME,
   title: 'Kalkulator Deposito 2026: Hitung Bunga Bersih & 35 Bank',
   description:
     'Hitung bunga deposito bersih setelah PPh 20% dan cek status LPS dari 35 bank & BPR (BCA, Mandiri, SeaBank, Krom). Gratis tanpa iklan — coba sekarang.',
-  canonicalUrl: `${BASE_URL}/`,
+  canonicalUrl: `${BASE_URL}${RouteName.HOME}`,
   ogImage: DEFAULT_OG_IMAGE,
   ogType: 'website',
   keywords: [
@@ -371,11 +368,11 @@ export const getHomeSeo = (): SeoContract => ({
 })
 
 export const getAboutSeo = (): SeoContract => ({
-  path: '/tentang/',
+  path: RouteName.ABOUT,
   title: 'Tentang InvestCount – Kalkulator Deposito Independen Indonesia',
   description:
     'Mengenal prinsip dan pembuat InvestCount. Alat gratis tanpa iklan untuk menghitung bunga deposito bersih setelah pajak 20% dan membandingkan rate bank serta BPR.',
-  canonicalUrl: `${BASE_URL}/tentang/`,
+  canonicalUrl: `${BASE_URL}${RouteName.ABOUT}`,
   ogImage: DEFAULT_OG_IMAGE,
   ogType: 'website',
   keywords: [
@@ -391,11 +388,11 @@ export const getAboutSeo = (): SeoContract => ({
 })
 
 export const getTransparencySeo = (): SeoContract => ({
-  path: '/sumber-data/',
+  path: RouteName.TRANSPARENCY,
   title: 'Sumber Data & Formula Perhitungan Bunga Deposito | InvestCount',
   description:
     'Penjelasan formula perhitungan bunga deposito 30/365, rujukan RIPLAY resmi 35 bank & BPR, aturan PPh Final 20%, dan batas TBP LPS terbaru.',
-  canonicalUrl: `${BASE_URL}/sumber-data/`,
+  canonicalUrl: `${BASE_URL}${RouteName.TRANSPARENCY}`,
   ogImage: DEFAULT_OG_IMAGE,
   ogType: 'website',
   keywords: [
@@ -411,11 +408,11 @@ export const getTransparencySeo = (): SeoContract => ({
 })
 
 export const getBlogIndexSeo = (): SeoContract => ({
-  path: '/blog/',
+  path: RouteName.BLOG,
   title: 'Blog & Panduan Deposito Bank Indonesia 2026 | InvestCount',
   description:
     'Kumpulan panduan praktis menghitung bunga deposito bank, perbandingan suku bunga 2026, regulasi pajak PPh 20%, ARO vs Non-ARO, dan batas penjaminan LPS.',
-  canonicalUrl: `${BASE_URL}/blog/`,
+  canonicalUrl: `${BASE_URL}${RouteName.BLOG}`,
   ogImage: DEFAULT_OG_IMAGE,
   ogType: 'website',
   keywords: [
@@ -433,26 +430,24 @@ export const getBlogIndexSeo = (): SeoContract => ({
 
 export const getBankCalculatorSeo = (slug: string | undefined): SeoContract => {
   const pageConfig = slug ? getBankCalculatorPage(slug) : undefined
-  const isFound = Boolean(pageConfig && getTiersForBankPage(pageConfig).length > 0)
-  const canonicalPath = pageConfig
-    ? `/kalkulator-deposito/${pageConfig.slug}/`
-    : '/kalkulator-deposito/'
+  const hasTiers = Boolean(pageConfig && getTiersForBankPage(pageConfig).length > 0)
+  const canonicalPath = pageConfig ? `/kalkulator-deposito/${pageConfig.slug}/` : undefined
 
   return {
-    path: canonicalPath,
+    path: canonicalPath || RouteName.HOME,
     title: pageConfig?.title || 'Halaman Bank Tidak Ditemukan | InvestCount',
     description:
       pageConfig?.metaDescription ||
       'Simulasi bunga deposito bersih setelah pajak 20% dan cek status penjaminan LPS terbaru.',
-    canonicalUrl: `${BASE_URL}${canonicalPath}`,
+    canonicalUrl: canonicalPath ? `${BASE_URL}${canonicalPath}` : undefined,
     ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
     keywords: pageConfig?.keywords || ['kalkulator deposito'],
     exactTitle: true,
-    noIndex: !isFound,
-    schema: isFound && pageConfig ? buildBankSchema(pageConfig) : undefined,
+    noIndex: !hasTiers,
+    schema: hasTiers && pageConfig ? buildBankSchema(pageConfig) : undefined,
     sitemap:
-      isFound && pageConfig
+      hasTiers && pageConfig
         ? { priority: '0.85', changefreq: 'weekly', lastmod: '2026-11-25' }
         : undefined
   }
@@ -460,11 +455,11 @@ export const getBankCalculatorSeo = (slug: string | undefined): SeoContract => {
 
 export const getBlogPostSeo = (
   slug: string | undefined,
-  options: { available?: boolean } = {}
+  options: { hasContent?: boolean } = {}
 ): SeoContract => {
   const post = slug ? getBlogPost(slug) : undefined
-  const isFound = Boolean(post && options.available !== false)
-  const canonicalPath = slug ? `/blog/${slug}/` : '/blog/'
+  const isFound = Boolean(post && options.hasContent !== false)
+  const canonicalPath = slug ? `/blog/${slug}/` : RouteName.BLOG
 
   if (!post || !isFound) {
     return {
@@ -521,6 +516,8 @@ export const getAllSeoRoutes = (): SeoContract[] => [
   getAboutSeo(),
   getTransparencySeo(),
   getBlogIndexSeo(),
-  ...BANK_CALCULATOR_PAGES.map((page) => getBankCalculatorSeo(page.slug)),
-  ...blogPosts.map((post) => getBlogPostSeo(post.slug))
+  ...BANK_CALCULATOR_PAGES.map((page) => getBankCalculatorSeo(page.slug)).filter(
+    (route) => !route.noIndex
+  ),
+  ...blogPosts.map((post) => getBlogPostSeo(post.slug)).filter((route) => !route.noIndex)
 ]

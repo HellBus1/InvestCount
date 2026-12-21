@@ -68,9 +68,7 @@ export const useSEO = ({
     document.title = resolved.title
 
     setMetaTag("meta[name='description']", 'name', 'description', resolved.description)
-    if (resolved.keywords) {
-      setMetaTag("meta[name='keywords']", 'name', 'keywords', resolved.keywords)
-    }
+    setMetaTag("meta[name='keywords']", 'name', 'keywords', resolved.keywords)
     setMetaTag("meta[name='author']", 'name', 'author', author)
 
     const robotsEl = setMetaTag("meta[name='robots']", 'name', 'robots', resolved.robots)

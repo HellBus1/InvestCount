@@ -99,6 +99,10 @@ async function prerender() {
         /<meta\s+property=["']og:type["'][\s\S]*?\/>/i,
         `<meta property="og:type" content="${resolved.ogType}" />`
       )
+      .replace(
+        /<meta\s+name=["']robots["'][\s\S]*?\/>/i,
+        `<meta name="robots" content="${escapeHtmlAttr(resolved.robots)}" />`
+      )
 
     if (resolved.schemaPayload) {
       const schemaScript = `\n  <script id="dynamic-seo-schema" type="application/ld+json">\n${JSON.stringify(resolved.schemaPayload, null, 2)}\n  </script>`
@@ -119,6 +123,7 @@ async function prerender() {
   const notFoundSeo = resolveSeoHead(getNotFoundSeo())
   const notFoundTitle = escapeHtmlAttr(notFoundSeo.title)
   const notFoundDesc = escapeHtmlAttr(notFoundSeo.description)
+  const notFoundRobots = escapeHtmlAttr(notFoundSeo.robots)
   const notFoundPageHtml = template
     .replace(
       '<div id="root"></div>',
@@ -131,7 +136,7 @@ async function prerender() {
     )
     .replace(
       /<meta\s+name=["']robots["'][\s\S]*?\/>/i,
-      '<meta name="robots" content="noindex, follow" data-route-noindex="true" />'
+      `<meta name="robots" content="${notFoundRobots}" data-route-noindex="true" />`
     )
     .replace(/\s*<link\s+rel=["']canonical["'][\s\S]*?\/>/i, '')
     .replace(/\s*<link\s+rel=["']alternate["']\s+hreflang=["']id-ID["'][\s\S]*?\/>/i, '')

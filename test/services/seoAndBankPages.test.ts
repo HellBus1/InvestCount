@@ -20,7 +20,8 @@ import {
   getBankCalculatorSeo,
   getBlogPostSeo,
   getNotFoundSeo,
-  resolveSeoHead
+  resolveSeoHead,
+  BASE_URL
 } from '../../src/seo/seoContract'
 
 describe('SEO & Programmatic Bank Pages', () => {
@@ -45,6 +46,9 @@ describe('SEO & Programmatic Bank Pages', () => {
     const blogDir = path.resolve(__dirname, '../../src/content/blog')
     const files = fs.readdirSync(blogDir).filter((file) => file.endsWith('.mdx'))
     expect(files.length).toBeGreaterThan(0)
+    for (const post of blogPosts) {
+      expect(files).toContain(`${post.slug}.mdx`)
+    }
 
     const linkRegex = /\]\((\/[^)#?]+)\)/g
     for (const file of files) {
@@ -98,7 +102,6 @@ describe('SEO & Programmatic Bank Pages', () => {
 })
 
 describe('Shared SEO metadata and JSON-LD contract', () => {
-  const BASE_URL = 'https://investtcount.mattrmost.com'
 
   test('all indexable routes expose complete metadata and schema through the shared contract', () => {
     const routes = getAllSeoRoutes()
@@ -158,6 +161,14 @@ describe('Shared SEO metadata and JSON-LD contract', () => {
     expect(typeof howTo?.description).toBe('string')
     expect((howTo?.description as string).length).toBeGreaterThan(0)
     expect((faq?.mainEntity as unknown[]).length).toBe(homeFAQs.length)
+
+    const resolvedGraph = (resolveSeoHead(home).schemaPayload?.['@graph'] || []) as Array<
+      Record<string, unknown>
+    >
+    const resolvedSoftware = resolvedGraph.find((node) => node['@type'] === 'SoftwareApplication')
+    const resolvedHowTo = resolvedGraph.find((node) => node['@type'] === 'HowTo')
+    expect(Array.isArray(resolvedSoftware?.featureList)).toBe(true)
+    expect(typeof resolvedHowTo?.description).toBe('string')
   })
 
   test('client route getters and prerender route list share the same contract', () => {
@@ -201,5 +212,37 @@ describe('Shared SEO metadata and JSON-LD contract', () => {
     expect(notFound.exactTitle).toBe(true)
     expect(resolveSeoHead(notFound).robots).toBe('noindex, follow')
     expect(resolveSeoHead(notFound).schemaPayload).toBeNull()
+  })
+
+  test('every page delegates SEO to the shared contract and prerender consumes the same contract', () => {
+    const pages: Array<[string, string]> = [
+      ['src/pages/HomePage/HomePage.tsx', 'useSEO(getHomeSeo())'],
+      ['src/pages/AboutPage/AboutPage.tsx', 'useSEO(getAboutSeo())'],
+      ['src/pages/TransparencyPage/TransparencyPage.tsx', 'useSEO(getTransparencySeo())'],
+      ['src/pages/BlogPage/BlogPage.tsx', 'useSEO(getBlogIndexSeo())'],
+      [
+        'src/pages/BlogPage/BlogPost.tsx',
+        'useSEO(getBlogPostSeo(slug, { hasContent: Boolean(Content) }))'
+      ],
+      [
+        'src/pages/BankCalculatorPage/BankCalculatorPage.tsx',
+        'useSEO(getBankCalculatorSeo(bankSlug))'
+      ],
+      ['src/pages/NotFoundPage.tsx', 'useSEO(getNotFoundSeo())']
+    ]
+
+    for (const [file, expectedCall] of pages) {
+      const source = fs.readFileSync(path.resolve(__dirname, '../..', file), 'utf-8')
+      expect(source).toContain(expectedCall)
+      expect(source).not.toMatch(/useSEO\(\s*\{/)
+    }
+
+    const prerenderSource = fs.readFileSync(
+      path.resolve(__dirname, '../../scripts/prerender.js'),
+      'utf-8'
+    )
+    expect(prerenderSource).toContain('getAllSeoRoutes()')
+    expect(prerenderSource).toContain('resolveSeoHead(route)')
+    expect(prerenderSource).not.toContain('homeGraph')
   })
 })

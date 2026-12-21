@@ -26,9 +26,9 @@ const BlogPost = () => {
   const registryMeta = slug ? getBlogPost(slug) : undefined
   const module = slug ? blogModules[`/src/content/blog/${slug}.mdx`] : undefined
   const Content = module?.default
-  const meta = module?.meta || registryMeta
-  const coverImage = meta?.image || registryMeta?.image
-  useSEO(getBlogPostSeo(slug, { available: Boolean(Content) }))
+  const meta = registryMeta || module?.meta
+  const coverImage = meta?.image
+  useSEO(getBlogPostSeo(slug, { hasContent: Boolean(Content) }))
 
   if (!meta || !Content) {
     return (
