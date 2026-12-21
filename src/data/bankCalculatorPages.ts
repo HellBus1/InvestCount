@@ -45,9 +45,9 @@ export const BANK_CALCULATOR_PAGES: BankCalculatorPageConfig[] = [
     slug: 'bca',
     shortName: 'BCA',
     badgeLabel: 'Bank Konvensional & Digital (Grup BCA)',
-    title: 'Kalkulator Deposito BCA 2026: Bunga Bersih & Pajak 20%',
+    title: 'Simulasi Deposito BCA 2026: Bunga 2,5%–3,1% & Pajak 20%',
     metaDescription:
-      'Hitung bunga deposito BCA & blu by BCA Digital setelah pajak 20% (tenor 1–12 bulan). Cek tabel bunga terbaru 2026 & status penjaminan LPS gratis.',
+      'Hitung bunga bersih deposito BCA (2,50%–3,10% p.a., dijamin LPS) & blu by BCA Digital setelah PPh 20%. Cek simulasi 10 jt–1 M & tenor 1–12 bulan.',
     h1: 'Kalkulator Deposito BCA: Hitung Bunga Bersih & Suku Bunga 2026',
     directAnswer:
       'Suku bunga Deposito Berjangka BCA tahun 2026 berkisar 2,50%–3,10% p.a. (minimal Rp8 juta), seluruhnya dijamin penuh oleh LPS (≤ 3,75% p.a. hingga Rp2 Miliar). Untuk imbal hasil lebih tinggi di ekosistem BCA, bluDeposit menawarkan 3,50%–4,75% p.a. mulai Rp1 juta.',
@@ -196,9 +196,9 @@ export const BANK_CALCULATOR_PAGES: BankCalculatorPageConfig[] = [
     slug: 'bni',
     shortName: 'BNI',
     badgeLabel: 'Bank BUMN, Wondr & Hibank',
-    title: 'Kalkulator Deposito BNI 2026: Bunga Bersih & Wondr',
+    title: 'Simulasi Deposito BNI & Wondr 2026: Bunga 2,75% & LPS',
     metaDescription:
-      'Hitung bunga bersih Deposito BNI, Wondr by BNI, dan Hibank setelah pajak 20%. Bandingkan tenor 1–12 bulan beserta status penjaminan LPS 2026.',
+      'Hitung bunga bersih deposito BNI & Wondr (2,25%–2,75% p.a., dijamin LPS) serta Hibank setelah PPh 20%. Cek tabel tenor 1–12 bulan mulai Rp5 juta.',
     h1: 'Kalkulator Deposito BNI: Simulasi Bunga Bersih, Wondr & Hibank 2026',
     directAnswer:
       'Deposito Rupiah BNI dan Wondr by BNI menawarkan suku bunga 2,25%–2,75% p.a. yang 100% dijamin LPS (≤ 3,75% p.a.). Dalam grup BNI terdapat pula bank digital Hibank dengan bunga 5,75%–6,00% p.a. mulai Rp1 juta, namun bunganya tidak dijamin LPS karena melebihi batas TBP.',
@@ -247,9 +247,9 @@ export const BANK_CALCULATOR_PAGES: BankCalculatorPageConfig[] = [
     slug: 'seabank',
     shortName: 'SeaBank',
     badgeLabel: 'Bank Digital Populer',
-    title: 'Kalkulator Deposito SeaBank 2026: Bunga 6% & Cek LPS',
+    title: 'Simulasi Deposito SeaBank 2026: Bunga 4,75%–6% & Cek LPS',
     metaDescription:
-      'Hitung bunga bersih deposito SeaBank (4,75%–6,00% p.a.) setelah pajak 20% mulai Rp1 juta. Cek simulasi bulanan dan status penjaminan LPS terbaru.',
+      'Hitung bunga bersih deposito SeaBank 4,75%–6,00% p.a. setelah pajak 20% mulai Rp1 jt. Cek estimasi bulanan, tenor 1–12 bln, & status Non-LPS.',
     h1: 'Kalkulator Deposito SeaBank: Hitung Bunga Bersih 4,75%–6% & Status LPS',
     directAnswer:
       'Deposito SeaBank menawarkan suku bunga 4,75% p.a. (1 bulan) hingga 6,00% p.a. (12 bulan) dengan minimal penempatan Rp1.000.000. Setelah dipotong PPh Final 20%, imbal hasil bersihnya setara 3,80%–4,80% p.a. Karena melampaui TBP LPS Bank Umum (3,75% p.a.), deposito SeaBank tidak dijamin LPS.',
@@ -298,9 +298,9 @@ export const BANK_CALCULATOR_PAGES: BankCalculatorPageConfig[] = [
     slug: 'krom-bank',
     shortName: 'Krom Bank',
     badgeLabel: 'Bank Digital Bunga Tinggi',
-    title: 'Kalkulator Deposito Krom Bank 2026: Bunga 7,5% & LPS',
+    title: 'Simulasi Deposito Krom Bank 2026: Bunga 7,5% & Cek LPS',
     metaDescription:
-      'Simulasi bunga bersih deposito Krom Bank (6,75%–7,50% p.a.) setelah PPh 20% mulai Rp100 ribu. Cek hitungan bulanan & analisis risiko Non-LPS.',
+      'Hitung bunga bersih deposito Krom Bank 6,75%–7,50% p.a. setelah pajak 20% mulai Rp100 rb. Cek hasil per bulan, tenor 1–12 bln, dan status Non-LPS.',
     h1: 'Kalkulator Deposito Krom Bank: Simulasi Bunga 6,75%–7,50% & Cek LPS',
     directAnswer:
       'Krom Bank (PT Krom Bank Indonesia Tbk, bagian grup Kredivo/FinAccel) menawarkan bunga deposito berjangka 6,75% p.a. (1 bulan) hingga 7,50% p.a. (12 bulan) mulai Rp100.000 — setara 5,40%–6,00% bersih setelah PPh 20%. Karena jauh di atas TBP LPS 3,75%, produk ini tidak dijamin LPS.',
@@ -399,9 +399,9 @@ export const BANK_CALCULATOR_PAGES: BankCalculatorPageConfig[] = [
     slug: 'bank-jago',
     shortName: 'Bank Jago',
     badgeLabel: 'Kantong Deposito Bank Jago',
-    title: 'Kalkulator Deposito Bank Jago 2026: Bunga Bersih & LPS',
+    title: 'Simulasi Deposito Bank Jago 2026: Bunga 5%–6,25% & LPS',
     metaDescription:
-      'Simulasi Kantong Deposito Bank Jago (5,00%–6,25% p.a.) sesuai tier saldo Rp1 juta hingga Rp1 Miliar setelah pajak 20%. Cek tabel & status LPS.',
+      'Hitung bunga bersih Kantong Deposito Bank Jago 5%–6,25% p.a. setelah pajak 20% sesuai tier Rp1 jt–Rp1 M. Lihat simulasi bulanan & status Non-LPS.',
     h1: 'Kalkulator Deposito Bank Jago: Simulasi Tier Bunga 5%–6,25% & Status LPS',
     directAnswer:
       'Kantong Deposito Bank Jago menerapkan sistem berjenjang (tiered) dari 5,00% p.a. (mulai Rp1 juta) hingga 6,25% p.a. (mulai Rp1 Miliar) untuk tenor 1–12 bulan. Setelah pajak 20%, hasil bersihnya 4,00%–5,00% p.a. Karena seluruh tier di atas 3,75% p.a., deposito Jago berstatus Non-LPS.',
